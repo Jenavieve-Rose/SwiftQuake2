@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="270" viewBox="0 0 920 270" role="img" font-family="-apple-system, Segoe UI, Helvetica, sans-serif">
+<title>The files of the base game</title>
+<rect width="920" height="270" fill="#ffffff"/>
+<text x="20" y="28" font-size="15" fill="#22262a" text-anchor="start" font-weight="600">Files in the three archives of the base game, by kind</text>
+<text x="178" y="57" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">Textures</text>
+<rect x="190" y="44" width="640" height="18" rx="3" fill="#b4530a"/>
+<text x="838" y="58" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">2,188</text>
+<text x="178" y="85" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">Sounds</text>
+<rect x="190" y="72" width="159.707" height="18" rx="3" fill="#b4530a"/>
+<text x="357.707" y="86" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">546</text>
+<text x="178" y="113" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">PCX pictures</text>
+<rect x="190" y="100" width="112.029" height="18" rx="3" fill="#b4530a"/>
+<text x="310.029" y="114" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">383</text>
+<text x="178" y="141" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">Models</text>
+<rect x="190" y="128" width="34.808" height="18" rx="3" fill="#b4530a"/>
+<text x="232.808" y="142" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">119</text>
+<text x="178" y="169" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">TGA skies</text>
+<rect x="190" y="156" width="17.5503" height="18" rx="3" fill="#b4530a"/>
+<text x="215.55" y="170" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">60</text>
+<text x="178" y="197" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">Maps</text>
+<rect x="190" y="184" width="13.7477" height="18" rx="3" fill="#b4530a"/>
+<text x="211.748" y="198" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">47</text>
+<text x="178" y="225" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">Sprites</text>
+<rect x="190" y="212" width="2.34004" height="18" rx="3" fill="#b4530a"/>
+<text x="200.34" y="226" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">8</text>
+<text x="178" y="253" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">Demos</text>
+<rect x="190" y="240" width="2" height="18" rx="3" fill="#b4530a"/>
+<text x="200" y="254" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">2</text>
+</svg>

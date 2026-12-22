@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# The source of SwiftQuake2.xcodeproj. Change this file, run `xcodegen generate` and commit both;
+# Scripts/verify.sh fails when the project isn't what this file gives.
+name: SwiftQuake2
+options:
+  bundleIdPrefix: org.swiftquake2
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: "27.0"
+packages:
+  SwiftQuake2Engine:
+    path: Engine
+settings:
+  base:
+    # The contract of design doc section 5.1, the same as strictSettings in Engine/Package.swift.
+    ARCHS: arm64
+    ONLY_ACTIVE_ARCH: NO
+    MACOSX_DEPLOYMENT_TARGET: "27.0"
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_STRICT_MEMORY_SAFETY: YES
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    SWIFT_UPCOMING_FEATURE_EXISTENTIAL_ANY: YES
+    SWIFT_UPCOMING_FEATURE_INFER_ISOLATED_CONFORMANCES: YES
+    SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+    SWIFT_UPCOMING_FEATURE_NONISOLATED_NONSENDING_BY_DEFAULT: YES
+    # Players build the app themselves, so it is signed to run on the Mac that built it.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: 1
+targets:
+  SwiftQuake2:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+      # The licence and the notice travel inside every built app.
+      - path: COPYING
+        buildPhase: resources
+      - path: NOTICE
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.swiftquake2.SwiftQuake2
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.action-games
+        INFOPLIST_KEY_NSHumanReadableCopyright: "Based on Quake II, copyright 1997-2001 id Software, Inc. GPL-2.0-or-later."
+        ENABLE_HARDENED_RUNTIME: YES
+        # The player chooses where the game's data is, which the App Sandbox would not let the app read.
+        ENABLE_APP_SANDBOX: NO
+    dependencies:
+      - package: SwiftQuake2Engine
+        product: Quake2Foundation
+  SwiftQuake2Tests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: AppTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.swiftquake2.SwiftQuake2Tests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: SwiftQuake2
+schemes:
+  SwiftQuake2:
+    build:
+      targets:
+        SwiftQuake2: all
+        SwiftQuake2Tests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      environmentVariables:
+        MTL_DEBUG_LAYER: "1"
+        MTL_SHADER_VALIDATION: "1"
+      targets:
+        - SwiftQuake2Tests
+        # Every test target of the package; Scripts/check-test-targets.sh fails when one is missing.
+        - package: SwiftQuake2Engine/Quake2FoundationTests
+        - package: SwiftQuake2Engine/Quake2TestSupportTests
+    archive:
+      config: Release

@@ -1,0 +1,19 @@
+g_local.h declares the three armour indexes extern and g_items.c defines them static. Visual C++ 6 accepted
+that; C does not. The definitions lose their static. No result changes: g_items.c is the only file that uses
+the three names.
+
+--- a/game/g_items.c
++++ b/game/g_items.c
+@@ -40,9 +40,9 @@
+ gitem_armor_t combatarmor_info	= { 50, 100, .60, .30, ARMOR_COMBAT};
+ gitem_armor_t bodyarmor_info	= {100, 200, .80, .60, ARMOR_BODY};
+ 
+-static int	jacket_armor_index;
+-static int	combat_armor_index;
+-static int	body_armor_index;
++int	jacket_armor_index;
++int	combat_armor_index;
++int	body_armor_index;
+ static int	power_screen_index;
+ static int	power_shield_index;
+ 

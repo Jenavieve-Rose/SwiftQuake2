@@ -1,0 +1,26 @@
+SwiftQuake2
+Copyright (C) 2026 the SwiftQuake2 contributors
+
+SwiftQuake2 is a port of Quake II to Swift. It is derived from the source code that id Software released under
+the GNU General Public License:
+
+    Quake II, version 3.19
+    Copyright (C) 1997-2001 Id Software, Inc.
+
+This program is free software; you can redistribute it and/or modify it under the terms of the GNU General
+Public License as published by the Free Software Foundation; either version 2 of the License, or (at your
+option) any later version. The licence is in the file COPYING. There is no warranty.
+
+The patches in Reference/patches quote a few lines of id Software's source around each change, under the same
+licence. No other file of that source is in this repository.
+
+Game data. This repository and the app hold none of the game's maps, models, textures, sounds, music or
+artwork, which are not covered by the licence above. Players need their own copy of the game. Files in the
+tests' Fixtures folders are measurements that our own programs made.
+
+Mission packs. The game source of The Reckoning and Ground Zero, by Xatrix Entertainment and Rogue
+Entertainment, will be the basis of two modules of a later phase. The copies used for the plan carry no licence
+text, so nothing derived from them will be added before their release under the GPL is confirmed.
+
+Trademarks. Quake, Quake II and id Software are trademarks of id Software LLC. SwiftQuake2 is not made or
+endorsed by id Software or its owners.

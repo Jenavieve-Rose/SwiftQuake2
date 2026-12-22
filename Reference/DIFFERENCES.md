@@ -1,0 +1,31 @@
+# How the reference differs from the retail game
+
+The reference is id's own C, built for arm64 by `build.py`. This file lists everything about it that isn't what a player ran in 1998, and why each difference is safe or what it costs.
+
+## Changes to id's code
+
+Each is a diff in `patches`, applied to a copy. id's folders are never changed, and `sources.sha256` pins the exact files.
+
+| Patch | Why | Effect on results |
+| --- | --- | --- |
+| `01-armour-index-linkage` | `g_items.c` defines as `static` what `g_local.h` declares `extern`. Visual C++ 6 allowed it; C doesn't | None |
+| `02-brush-side-without-texture` | Bug B-0.8: a brush side without a texture pointed at the memory in front of an array | None in twenty maps of 600 frames, where that memory held zeros. Retail may have held something else |
+| `03-md4-word-size` | Bug B-0.9: `md4.c` used 64-bit words on arm64 | Gives back the checksums of the 32-bit retail game |
+
+## Differences without a patch
+
+| Difference | Why | Effect on results |
+| --- | --- | --- |
+| `rand` is Microsoft's sequence, in a stream each for the server, the client and the game | Retail was built with Microsoft's library, whose sequence isn't macOS's. Nothing ever seeds it. The port's server and client run at the same time, so they can't share a stream | Retail's client and server shared one stream, so a local game's random sparks and its spawn count differ from retail's. The game's own stream is retail's |
+| Floating point is IEEE 754 single and double precision, with no fused operations (`-ffp-contract=off`) | arm64 has no x87 unit | Retail's x87 kept some values at higher precision, so the last bits can differ |
+| `C_ONLY`: id's C versions of the functions that also exist as x86 assembly | There is no x86 | The software renderer's pixels, from Phase 11 |
+| `-fwrapv` and `-fno-strict-aliasing` | id's code counts on integers that wrap and on reading memory as another type | Gives the code the meaning its compiler gave it |
+| Files are never searched for by pattern, and there is no network | No capture needs them yet | None in the captures there are. Phases 2 and 6 add what theirs need |
+| The clock moves only when the capture program says so | A capture has to be the same every time | A steady 100 ms for each server frame |
+
+## The sanitizers
+
+`parity.sh` also runs every capture under the address and undefined-behaviour sanitizers. Three checks are off:
+
+- `null` and `object-size`, because id's `FOFS` and `STRUCT_FROM_LINK` work out a field's offset from a null pointer without reading it. A real read through a null pointer still stops the run.
+- `detect_odr_violation`, because the server and the game library each have their own copy of `q_shared.c`, as in retail.

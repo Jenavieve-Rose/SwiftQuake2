@@ -1,0 +1,29 @@
+# Build products
+.build/
+.swiftpm/
+DerivedData/
+Reference/build/
+*.xcresult
+xcuserdata/
+__pycache__/
+.DS_Store
+
+# The game's data belongs to its owner and is never committed (design doc, section 2)
+Game2/
+baseq2/
+xatrix/
+rogue/
+ctf/
+*.pak
+*.pkz
+*.bsp
+*.cin
+*.dm2
+*.md2
+*.pcx
+*.sp2
+*.sv2
+*.wal
+
+# Fixtures made for the tests are ours, whatever their type
+!Engine/Tests/**/Fixtures/**

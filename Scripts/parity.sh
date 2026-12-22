@@ -1,0 +1,87 @@
+#!/bin/zsh
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Build the reference from id's C and check that the captures in the repository are what it still gives.
+#
+#     Scripts/parity.sh [--phase N] [--update]
+#
+# --phase N   Check only phase N's captures. Without it, every phase's captures are checked.
+# --update    Write the captures into the test targets instead of comparing them.
+#
+# Each capture is made twice by the plain build, and once by the build with the address and
+# undefined-behaviour sanitizers. All three must be the same, byte for byte. The Swift tests compare the port
+# with the captures; they need neither the reference nor id's source.
+#
+# QUAKE2_SOURCE names the folder that holds Quake-2, and SWIFTQUAKE2_DATA the one that holds baseq2. The
+# defaults are the folder above the project and its Game2 folder.
+set -euo pipefail
+cd "${0:A:h}/.."
+
+only_phase=''
+update=false
+while (( $# )); do
+    case $1 in
+        --phase) [[ ${2:-} == <-> ]] || { print -u2 "parity.sh: --phase needs a number"; exit 2 }
+                 only_phase=$2; shift 2 ;;
+        --update) update=true; shift ;;
+        *) print -u2 "parity.sh: unknown argument $1"; exit 2 ;;
+    esac
+done
+
+root=$PWD
+data=${SWIFTQUAKE2_DATA:-$root/../Game2}
+[[ -d $data/baseq2 ]] || { print -u2 "parity.sh: no game data at $data; set SWIFTQUAKE2_DATA"; exit 1 }
+Reference/build.py
+
+# The reference sees id's archives and nothing else that is in the player's folder.
+staged=$root/Reference/build/data
+mkdir -p $staged/baseq2
+for archive in pak0 pak1 pak2; do
+    ln -sfn ${data:A}/baseq2/$archive.pak $staged/baseq2/$archive.pak
+done
+
+# Game libraries are loaded beside the program, each with its own copy of id's shared code. That is how retail
+# works too, so the sanitizer's check for a name defined twice is off.
+export ASAN_OPTIONS=detect_odr_violation=0
+
+captures=$root/Reference/build/captures
+mkdir -p $captures
+checked=0
+
+# capture PHASE FIXTURE PROGRAM ARGUMENTS...: makes one capture three times and checks it. The word LIBRARY
+# in the arguments stands for the base game's library from the same build as the program.
+capture() {
+    local phase=$1 fixture=$2 program=$3
+    shift 3
+    [[ -z $only_phase || $only_phase == $phase ]] || return 0
+    local name=${fixture:t:r} run variant
+    for run in first second sanitized; do
+        variant=plain
+        [[ $run == sanitized ]] && variant=sanitized
+        local build=$root/Reference/build/$variant
+        if ! $build/$program "${@/#%LIBRARY/$build/game-base.dylib}" \
+            > $captures/$name.$run.tsv 2> $captures/$name.$run.log; then
+            tail -20 $captures/$name.$run.log >&2
+            print -u2 "parity.sh: $name: the $run run failed"
+            return 1
+        fi
+        cmp $captures/$name.first.tsv $captures/$name.$run.tsv
+    done
+    if $update; then
+        mkdir -p ${fixture:h}
+        cp $captures/$name.first.tsv $fixture
+        print "parity.sh: $name: written"
+    else
+        cmp $fixture $captures/$name.first.tsv
+        print "parity.sh: $name: matches"
+    fi
+    (( checked += 1 ))
+}
+
+capture 0 Engine/Tests/Quake2TestSupportTests/Fixtures/reference-server-base1.tsv \
+    refserver $staged LIBRARY base1 100
+
+capture 0 Engine/Tests/Quake2TestSupportTests/Fixtures/reference-checksums.tsv refverbs checksums
+
+(( checked )) || { print -u2 "parity.sh: phase $only_phase has no captures"; exit 1 }
+print "parity.sh: $checked captures checked"

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="352" viewBox="0 0 920 352" role="img" font-family="-apple-system, Segoe UI, Helvetica, sans-serif">
+<title>Lines of id&#x27;s C to port</title>
+<rect width="920" height="352" fill="#ffffff"/>
+<text x="20" y="28" font-size="15" fill="#22262a" text-anchor="start" font-weight="600">The engine: 66,622 lines</text>
+<text x="178" y="57" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">Client</text>
+<rect x="190" y="44" width="220.189" height="18" rx="3" fill="#b4530a"/>
+<text x="418.189" y="58" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">24,689</text>
+<text x="178" y="85" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">Software renderer</text>
+<rect x="190" y="72" width="146.629" height="18" rx="3" fill="#b4530a"/>
+<text x="344.629" y="86" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">16,441</text>
+<text x="178" y="113" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">OpenGL renderer</text>
+<rect x="190" y="100" width="93.3588" height="18" rx="3" fill="#b4530a"/>
+<text x="291.359" y="114" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">10,468</text>
+<text x="178" y="141" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">Common code</text>
+<rect x="190" y="128" width="81.0245" height="18" rx="3" fill="#b4530a"/>
+<text x="279.025" y="142" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">9,085</text>
+<text x="178" y="169" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">Server</text>
+<rect x="190" y="156" width="52.9669" height="18" rx="3" fill="#b4530a"/>
+<text x="250.967" y="170" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">5,939</text>
+<text x="20" y="212" font-size="15" fill="#22262a" text-anchor="start" font-weight="600">The four games: 203,691 lines, much of it shared</text>
+<text x="178" y="241" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">Ground Zero</text>
+<rect x="190" y="228" width="640" height="18" rx="3" fill="#3f6b35"/>
+<text x="838" y="242" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">71,761</text>
+<text x="178" y="269" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">The Reckoning</text>
+<rect x="190" y="256" width="486.896" height="18" rx="3" fill="#3f6b35"/>
+<text x="684.896" y="270" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">54,594</text>
+<text x="178" y="297" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">Quake II</text>
+<rect x="190" y="284" width="418.045" height="18" rx="3" fill="#3f6b35"/>
+<text x="616.045" y="298" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">46,874</text>
+<text x="178" y="325" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">Capture the Flag</text>
+<rect x="190" y="312" width="271.675" height="18" rx="3" fill="#3f6b35"/>
+<text x="469.675" y="326" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">30,462</text>
+</svg>

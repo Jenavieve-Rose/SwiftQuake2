@@ -1,0 +1,132 @@
+#!/bin/zsh
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# The gate: everything that must hold before a phase is committed, apart from Scripts/parity.sh.
+#
+#     Scripts/verify.sh [--all | --since REV]
+#
+# It checks the formatting, the licence lines, the Xcode project, the imports and the test targets; builds the
+# package and the app from nothing, for Debug and for Release, without a warning; runs the phase's tests twice,
+# optimised with Metal's validation on and then under the Thread Sanitizer; and runs the app's tests.
+#
+# The builds and tests run side by side, so their lines can come in any order.
+#
+# --all        Run every test, not only this phase's.
+# --since REV  Count the test files changed since REV as this phase's.
+#
+# The logs are in .build/verify. A step that fails ends its lane, and the run with a non-zero exit code.
+set -euo pipefail
+cd "${0:A:h}/.."
+
+all=false
+since=''
+while (( $# )); do
+    case $1 in
+        --all) all=true; shift ;;
+        --since) since=${2:?--since needs a commit}; shift 2 ;;
+        *) print -u2 "verify.sh: unknown argument $1"; exit 2 ;;
+    esac
+done
+
+output=$PWD/.build/verify
+rm -rf -- "${output:?}"
+mkdir -p $output
+
+# The one warning that doesn't count: Xcode's remark that an app without App Intents has none.
+harmless='warning: Metadata extraction skipped, no AppIntents.framework dependency found'
+
+# step NAME COMMAND...: runs a command with its output in a log. It fails if the command does, or if the log
+# holds a warning: some of the tools' warnings aren't errors even when the compiler's are.
+step() {
+    local name=$1 log=$output/${1// /-}.log started=$SECONDS
+    shift
+    if ! "$@" > $log 2>&1; then
+        tail -40 $log >&2
+        print -u2 "verify.sh: FAILED: $name (all of it is in $log)"
+        exit 1
+    fi
+    if grep -E '(^|[: ])warning: ' $log | grep -vF $harmless >&2; then
+        print -u2 "verify.sh: FAILED: $name gave the warnings above ($log)"
+        exit 1
+    fi
+    print "verify.sh: $name: ok ($(( SECONDS - started )) s)"
+}
+
+licence_lines() {
+    local file bad=0
+    git ls-files --cached --others --exclude-standard -- '*.swift' '*.metal' '*.[ch]' '*.py' '*.sh' '*.yml' \
+        | while IFS= read -r file; do
+            [[ -e $file ]] || continue
+            head -3 $file | grep -q 'SPDX-License-Identifier: GPL-2.0-or-later' || { print "$file"; bad=1 }
+        done
+    (( ! bad )) || { print 'The files above have no SPDX line.'; return 1 }
+}
+
+# XcodeGen writes paths relative to the project, so the project is made again in place and compared with a copy.
+xcode_project() {
+    cp -R SwiftQuake2.xcodeproj $output/committed.xcodeproj
+    xcodegen generate --quiet
+    diff -r -x xcuserdata -x project.xcworkspace $output/committed.xcodeproj SwiftQuake2.xcodeproj
+}
+
+app() {
+    xcodebuild -project SwiftQuake2.xcodeproj -scheme SwiftQuake2 -destination 'platform=macOS,arch=arm64' \
+        -derivedDataPath $output/app "$@"
+}
+
+# Every filter must be a test that ran: a filter that matches nothing would pass without testing anything.
+tests() {
+    local log=$output/${1// /-}.log name=$1
+    shift
+    step $name "$@"
+    grep -qE 'Test run with [1-9][0-9]* tests?' $log \
+        || { print -u2 "verify.sh: FAILED: $name ran no test ($log)"; exit 1 }
+}
+
+step 'formatting' swift format lint --strict --recursive App AppTests Engine/Package.swift Engine/Sources Engine/Tests
+step 'licence lines' licence_lines
+step 'Xcode project' xcode_project
+step 'import check itself' Scripts/check-imports.sh --self-test
+step 'imports' Scripts/check-imports.sh
+step 'test targets' Scripts/check-test-targets.sh
+
+filters=()
+if ! $all; then
+    names=("${(@f)$(Scripts/phase-tests.sh $since)}")
+    [[ -n $names[1] ]] || { print -u2 'verify.sh: FAILED: no test file has changed in this phase'; exit 1 }
+    for name in $names; do filters+=(--filter $name); done
+fi
+package=(--package-path Engine)
+release=(-c release -Xswiftc -enable-testing)
+
+# The rest doesn't depend on each other's results, so it runs in three lanes at once. Each build has a folder of
+# its own; two builds in one folder would wait for each other or fail.
+debug_lane() {
+    step 'package Debug' swift build $package --scratch-path $output/debug --build-tests
+    step 'q2tool' swift run $package --scratch-path $output/debug --skip-build q2tool
+    grep -q '3.19, protocol 34' $output/q2tool.log || { print -u2 'verify.sh: FAILED: q2tool has no banner'; exit 1 }
+    tests 'tests with Thread Sanitizer' \
+        swift test $package --scratch-path $output/threads --sanitize thread $filters
+}
+
+release_lane() {
+    step 'package Release' swift build $package --scratch-path $output/release --build-tests $release
+    tests 'tests with Metal validation' env MTL_DEBUG_LAYER=1 MTL_SHADER_VALIDATION=1 \
+        swift test $package --scratch-path $output/release $release $filters
+}
+
+app_lane() {
+    step 'app Debug' app -quiet -configuration Debug build
+    tests 'app tests' app -configuration Debug -only-testing:SwiftQuake2Tests test
+    step 'app Release' app -quiet -configuration Release build
+}
+
+lanes=()
+for lane in debug_lane release_lane app_lane; do
+    ( $lane ) &
+    lanes+=($!)
+done
+failed=false
+for lane in $lanes; do wait $lane || failed=true; done
+$failed && { print -u2 'verify.sh: FAILED: see above'; exit 1 }
+print 'verify.sh: passed'

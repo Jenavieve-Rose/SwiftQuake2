@@ -1,0 +1,15 @@
+Bug B-0.9 (Docs/id-bugs.md): MD4 works on 32-bit words, but id declared them unsigned long, which has 64 bits
+on arm64, so every checksum came out wrong. id already used unsigned int on the DEC Alpha; arm64 now takes the
+same path. The owner chose this on 22 December 2026. It gives back the checksums of the 32-bit retail game.
+
+--- a/qcommon/md4.c
++++ b/qcommon/md4.c
+@@ -9,7 +9,7 @@
+ typedef unsigned short int UINT2;
+ 
+ /* UINT4 defines a four byte word */
+-#ifdef __alpha__
++#if defined(__alpha__) || defined(__LP64__)
+ typedef unsigned int UINT4;
+ #else
+ typedef unsigned long int UINT4;

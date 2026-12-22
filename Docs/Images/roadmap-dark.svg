@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="610" viewBox="0 0 920 610" role="img" font-family="-apple-system, Segoe UI, Helvetica, sans-serif">
+<title>Progress of the twenty phases</title>
+<rect width="920" height="610" fill="#0d1117"/>
+<text x="20" y="28" font-size="15" fill="#e8ebee" text-anchor="start" font-weight="600">14 of 366 chunks, tests and audit checks done</text>
+<text x="358" y="57" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">0 · Project foundation</text>
+<rect x="370" y="44" width="460" height="18" rx="3" fill="#2a3138"/>
+<rect x="370" y="44" width="460" height="18" rx="3" fill="#86b86f"/>
+<text x="838" y="58" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">14 of 14</text>
+<text x="358" y="85" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">1 · Core runtime</text>
+<rect x="370" y="72" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="86" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 21</text>
+<text x="358" y="113" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">2 · File system and PAK</text>
+<rect x="370" y="100" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="114" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 13</text>
+<text x="358" y="141" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">3 · Game data</text>
+<rect x="370" y="128" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="142" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 22</text>
+<text x="358" y="169" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">4 · Collision and movement</text>
+<rect x="370" y="156" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="170" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 18</text>
+<text x="358" y="197" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">5 · Network messages</text>
+<rect x="370" y="184" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="198" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 16</text>
+<text x="358" y="225" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">6 · Server and game boundary</text>
+<rect x="370" y="212" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="226" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 19</text>
+<text x="358" y="253" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">7 · Native game I: world</text>
+<rect x="370" y="240" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="254" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 20</text>
+<text x="358" y="281" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">8 · Native game II: player</text>
+<rect x="370" y="268" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="282" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 18</text>
+<text x="358" y="309" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">9 · Native game III: monsters and saves</text>
+<rect x="370" y="296" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="310" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 19</text>
+<text x="358" y="337" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">10 · Client and demos</text>
+<rect x="370" y="324" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="338" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 24</text>
+<text x="358" y="365" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">11 · Software renderer</text>
+<rect x="370" y="352" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="366" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 20</text>
+<text x="358" y="393" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">12 · Renderer I: Metal 4, images, 2D</text>
+<rect x="370" y="380" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="394" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 18</text>
+<text x="358" y="421" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">13 · Renderer II: the world</text>
+<rect x="370" y="408" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="422" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 17</text>
+<text x="358" y="449" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">14 · Renderer III: models and effects</text>
+<rect x="370" y="436" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="450" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 15</text>
+<text x="358" y="477" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">15 · Audio on PHASE</text>
+<rect x="370" y="464" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="478" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 17</text>
+<text x="358" y="505" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">16 · Playable game</text>
+<rect x="370" y="492" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="506" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 18</text>
+<text x="358" y="533" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">17 · Multiplayer</text>
+<rect x="370" y="520" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="534" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 18</text>
+<text x="358" y="561" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">18 · Player experience</text>
+<rect x="370" y="548" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="562" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 15</text>
+<text x="358" y="589" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">19 · Mission packs, CTF and release</text>
+<rect x="370" y="576" width="460" height="18" rx="3" fill="#2a3138"/>
+<text x="838" y="590" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 24</text>
+</svg>

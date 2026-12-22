@@ -1,0 +1,16 @@
+Bug B-0.8 (Docs/id-bugs.md): the map compiler gives a brush side without a texture the index -1, and id
+pointed such a side at the memory in front of map_surfaces. It now gets id's own empty surface, which has no
+name and no flags. The owner chose this on 22 December 2026. The memory held zeros in every capture tried
+(twenty maps, 600 frames each), so no result changed.
+
+--- a/qcommon/cmodel.c
++++ b/qcommon/cmodel.c
+@@ -432,7 +432,7 @@
+ 		j = LittleShort (in->texinfo);
+ 		if (j >= numtexinfo)
+ 			Com_Error (ERR_DROP, "Bad brushside texinfo");
+-		out->surface = &map_surfaces[j];
++		out->surface = j < 0 ? &nullsurface : &map_surfaces[j];
+ 	}
+ }
+ 
