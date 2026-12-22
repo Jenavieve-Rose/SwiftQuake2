@@ -12,7 +12,14 @@ extern const char *reference_game_path;
 /* The game library's count of random calls, found when the library is loaded. */
 extern unsigned long long *reference_game_calls;
 
-/* The other two streams' counts. */
+/* Takes what id's code prints. While it isn't set, that goes to standard error. */
+extern void (*reference_console)(char *text);
+
+/* What Sys_GetClipboardData gives id's code, or NULL. */
+extern const char *reference_clipboard;
+
+/* The server's stream, and the counts of both. */
+int reference_server_rand(void);
 extern unsigned long long reference_server_rand_calls;
 extern unsigned long long reference_client_rand_calls;
 

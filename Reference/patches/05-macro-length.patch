@@ -1,0 +1,15 @@
+Bug B-1.7 (Docs/id-bugs.md): the length after a $name is replaced left out that the name itself is gone, so the
+scan ran past the end of the line into text from an earlier one. The owner chose this fix on 22 December 2026.
+The 1,024-character limit now applies to the line as it really is.
+
+--- a/qcommon/cmd.c
++++ b/qcommon/cmd.c
+@@ -577,7 +577,7 @@
+ 		token = Cvar_VariableString (token);
+ 
+ 		j = strlen(token);
+-		len += j;
++		len = i + j + strlen (start);
+ 		if (len >= MAX_STRING_CHARS)
+ 		{
+ 			Com_Printf ("Expanded line exceeded %i chars, discarded.\n", MAX_STRING_CHARS);

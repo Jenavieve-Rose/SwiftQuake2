@@ -1,0 +1,158 @@
+# id's cmd.c and cvar.c
+step	kind	text
+12	variable	userlatch=a latched=- flags=18 modified=1 value=00000000
+12	variable	both=x latched=- flags=6 modified=1 value=00000000
+12	variable	latch=0 latched=- flags=16 modified=1 value=00000000
+12	variable	fixed=here latched=- flags=8 modified=1 value=00000000
+12	variable	server=dm latched=- flags=4 modified=1 value=00000000
+12	variable	user=bitterman latched=- flags=2 modified=1 value=00000000
+12	variable	archived=2.5 latched=- flags=1 modified=1 value=40200000
+12	variable	plain=1 latched=- flags=0 modified=1 value=3f800000
+19	info	\\userlatch\\a\\both\\x\\user\\tank
+19	userinfo modified	1
+23	print	fixed is write protected.\n
+26	variable	userlatch=a latched=- flags=18 modified=0 value=00000000
+26	variable	both=x latched=- flags=6 modified=0 value=00000000
+26	variable	latch=1 latched=- flags=16 modified=0 value=3f800000
+26	variable	fixed=there latched=- flags=8 modified=1 value=00000000
+26	variable	server=coop latched=- flags=4 modified=1 value=00000000
+26	variable	user=tank latched=- flags=2 modified=1 value=00000000
+26	variable	archived=3 latched=- flags=1 modified=1 value=40400000
+26	variable	plain=1.0 latched=- flags=0 modified=1 value=3f800000
+29	print	latch will be changed for next game.\n
+31	print	latch will be changed for next game.\n
+33	print	latch will be changed for next game.\n
+34	print	userlatch will be changed for next game.\n
+35	variable	userlatch=a latched=b flags=18 modified=0 value=00000000
+35	variable	both=x latched=- flags=6 modified=0 value=00000000
+35	variable	latch=1 latched=3 flags=16 modified=0 value=3f800000
+35	variable	fixed=there latched=- flags=8 modified=0 value=00000000
+35	variable	server=coop latched=- flags=4 modified=0 value=00000000
+35	variable	user=tank latched=- flags=2 modified=0 value=00000000
+35	variable	archived=3 latched=- flags=1 modified=0 value=40400000
+35	variable	plain=1.0 latched=- flags=0 modified=0 value=3f800000
+36	info	\\userlatch\\a\\both\\x\\user\\tank
+36	userinfo modified	0
+37	info	\\both\\x\\server\\coop
+39	variable	userlatch=b latched=- flags=18 modified=0 value=00000000
+39	variable	both=x latched=- flags=6 modified=0 value=00000000
+39	variable	latch=3 latched=- flags=16 modified=0 value=40400000
+39	variable	fixed=there latched=- flags=8 modified=0 value=00000000
+39	variable	server=coop latched=- flags=4 modified=0 value=00000000
+39	variable	user=tank latched=- flags=2 modified=0 value=00000000
+39	variable	archived=3 latched=- flags=1 modified=0 value=40400000
+39	variable	plain=1.0 latched=- flags=0 modified=0 value=3f800000
+41	print	latch will be changed for next game.\n
+43	variable	userlatch=b latched=- flags=18 modified=0 value=00000000
+43	variable	both=x latched=- flags=6 modified=0 value=00000000
+43	variable	latch=5 latched=- flags=16 modified=1 value=40a00000
+43	variable	fixed=there latched=- flags=8 modified=0 value=00000000
+43	variable	server=coop latched=- flags=4 modified=0 value=00000000
+43	variable	user=tank latched=- flags=2 modified=0 value=00000000
+43	variable	archived=3 latched=- flags=1 modified=0 value=40400000
+43	variable	plain=1.0 latched=- flags=0 modified=0 value=3f800000
+45	variable	userlatch=b latched=- flags=18 modified=0 value=00000000
+45	variable	both=x latched=- flags=6 modified=0 value=00000000
+45	variable	latch=5 latched=- flags=16 modified=1 value=40a00000
+45	variable	fixed=there latched=- flags=8 modified=0 value=00000000
+45	variable	server=coop latched=- flags=4 modified=0 value=00000000
+45	variable	user=tank latched=- flags=2 modified=0 value=00000000
+45	variable	archived=3 latched=- flags=1 modified=0 value=40400000
+45	variable	plain=1.0 latched=- flags=0 modified=0 value=3f800000
+50	variable	userlatch=b latched=- flags=18 modified=0 value=00000000
+50	variable	both=x latched=- flags=6 modified=0 value=00000000
+50	variable	latch=6 latched=- flags=16 modified=0 value=40c00000
+50	variable	fixed=there latched=- flags=8 modified=0 value=00000000
+50	variable	server=coop latched=- flags=4 modified=0 value=00000000
+50	variable	user=tank latched=- flags=2 modified=0 value=00000000
+50	variable	archived=3 latched=- flags=1 modified=0 value=40400000
+50	variable	plain=1.0 latched=- flags=0 modified=0 value=3f800000
+52	variable	created=7 latched=- flags=0 modified=1 value=40e00000
+52	variable	userlatch=b latched=- flags=18 modified=0 value=00000000
+52	variable	both=x latched=- flags=6 modified=0 value=00000000
+52	variable	latch=6 latched=- flags=16 modified=0 value=40c00000
+52	variable	fixed=there latched=- flags=8 modified=0 value=00000000
+52	variable	server=coop latched=- flags=4 modified=0 value=00000000
+52	variable	user=tank latched=- flags=2 modified=0 value=00000000
+52	variable	archived=3 latched=- flags=1 modified=0 value=40400000
+52	variable	plain=1.0 latched=- flags=0 modified=0 value=3f800000
+55	variable	nothing= latched=- flags=0 modified=1 value=00000000
+55	variable	created=7 latched=- flags=1 modified=1 value=40e00000
+55	variable	userlatch=b latched=- flags=18 modified=0 value=00000000
+55	variable	both=x latched=- flags=6 modified=0 value=00000000
+55	variable	latch=6 latched=- flags=16 modified=0 value=40c00000
+55	variable	fixed=there latched=- flags=8 modified=0 value=00000000
+55	variable	server=coop latched=- flags=4 modified=0 value=00000000
+55	variable	user=tank latched=- flags=2 modified=0 value=00000000
+55	variable	archived=3 latched=- flags=1 modified=0 value=40400000
+55	variable	plain=1.0 latched=- flags=0 modified=0 value=3f800000
+56	print	invalid info cvar value\n
+57	print	invalid info cvar value\n
+58	print	invalid info cvar value\n
+60	print	invalid info cvar name\n
+61	print	invalid info cvar value\n
+65	info	\\userlatch\\b\\both\\x\\user\\bad;value\\plain\\9
+65	userinfo modified	1
+67	variable	fresh=10 latched=- flags=4 modified=1 value=41200000
+67	variable	nothing= latched=- flags=0 modified=1 value=00000000
+67	variable	created=7 latched=- flags=1 modified=1 value=40e00000
+67	variable	userlatch=b latched=- flags=18 modified=0 value=00000000
+67	variable	both=x latched=- flags=6 modified=0 value=00000000
+67	variable	latch=6 latched=- flags=16 modified=0 value=40c00000
+67	variable	fixed=there latched=- flags=8 modified=0 value=00000000
+67	variable	server=coop latched=- flags=4 modified=0 value=00000000
+67	variable	user=good latched=- flags=2 modified=1 value=00000000
+67	variable	archived=3 latched=- flags=1 modified=0 value=40400000
+67	variable	plain=9 latched=- flags=2 modified=1 value=41100000
+73	variable	fresh=10 latched=- flags=4 modified=1 value=41200000
+73	variable	nothing= latched=- flags=0 modified=1 value=00000000
+73	variable	created=7 latched=- flags=1 modified=1 value=40e00000
+73	variable	userlatch=b latched=- flags=18 modified=0 value=00000000
+73	variable	both=x latched=- flags=6 modified=0 value=00000000
+73	variable	latch=6 latched=- flags=16 modified=0 value=40c00000
+73	variable	fixed=there latched=- flags=8 modified=0 value=00000000
+73	variable	server=coop latched=- flags=4 modified=0 value=00000000
+73	variable	user=good latched=- flags=2 modified=1 value=00000000
+73	variable	archived=3 latched=- flags=1 modified=0 value=40400000
+73	variable	plain=0.100000 latched=- flags=2 modified=1 value=3dcccccd
+81	variable	fresh=- latched=- flags=4 modified=1 value=00000000
+81	variable	nothing= latched=- flags=0 modified=1 value=00000000
+81	variable	created=5. latched=- flags=1 modified=1 value=40a00000
+81	variable	userlatch=b latched=- flags=18 modified=0 value=00000000
+81	variable	both=+3 latched=- flags=6 modified=1 value=40400000
+81	variable	latch=6 latched=- flags=16 modified=0 value=40c00000
+81	variable	fixed=there latched=- flags=8 modified=0 value=00000000
+81	variable	server=  -7.25e1xyz latched=- flags=4 modified=1 value=c2910000
+81	variable	user=.5 latched=- flags=2 modified=1 value=3f000000
+81	variable	archived=abc latched=- flags=1 modified=1 value=00000000
+81	variable	plain=12abc latched=- flags=2 modified=1 value=41400000
+88	variable	fresh=3.4e39 latched=- flags=4 modified=1 value=7f800000
+88	variable	nothing= latched=- flags=0 modified=1 value=00000000
+88	variable	created=16777217 latched=- flags=1 modified=1 value=4b800000
+88	variable	userlatch=b latched=- flags=18 modified=0 value=00000000
+88	variable	both=0.1 latched=- flags=6 modified=1 value=3dcccccd
+88	variable	latch=6 latched=- flags=16 modified=0 value=40c00000
+88	variable	fixed=there latched=- flags=8 modified=0 value=00000000
+88	variable	server=1e-3 latched=- flags=4 modified=1 value=3a83126f
+88	variable	user=.5 latched=- flags=2 modified=1 value=3f000000
+88	variable	archived=1e+ latched=- flags=1 modified=1 value=3f800000
+88	variable	plain=1e latched=- flags=2 modified=1 value=3f800000
+89	print	usage: set <variable> <value> [u / s]\n
+90	print	usage: set <variable> <value> [u / s]\n
+94	print	flags can only be 'u' or 's'\n
+95	print	usage: set <variable> <value> [u / s]\n
+96	print	"one" is "1"\n
+98	print	"one" is "5"\n
+100	print	Unknown command "One"\n
+101	print	  S  three "3"\n U   two "2"\n     one "two words"\n  S  fresh "3.4e39"\n     nothing ""\n*    created "16777217"\n U L userlatch "b"\n US  both "0.1"\n   L latch "6"\n   - fixed "there"\n  S  server "1e-3"\n U   user ".5"\n*    archived "1e+"\n U   plain "1e"\n14 cvars\n
+102	print	usage: set <variable> <value> [u / s]\n
+103	print	"one" is "two words"\n
+104	info	\\two\\2\\userlatch\\b\\both\\0.1\\user\\.5\\plain\\1e
+104	userinfo modified	1
+105	info	\\three\\3\\fresh\\3.4e39\\both\\0.1\\server\\1e-3
+106	completion	plain
+107	completion	plain
+108	completion	-
+109	completion	-
+110	completion	three
+111	print	Cmd_AddCommand: plain already defined as a var\n

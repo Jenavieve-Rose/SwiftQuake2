@@ -83,5 +83,17 @@ capture 0 Engine/Tests/Quake2TestSupportTests/Fixtures/reference-server-base1.ts
 
 capture 0 Engine/Tests/Quake2TestSupportTests/Fixtures/reference-checksums.tsv refverbs checksums
 
+foundation=Engine/Tests/Quake2FoundationTests/Fixtures
+console=Engine/Tests/Quake2CommandsTests/Fixtures
+capture 1 $foundation/reference-checksums.tsv refverbs checksums
+capture 1 $foundation/reference-movement-checks.tsv refverbs movement-checks
+capture 1 $foundation/reference-random.tsv refverbs random
+capture 1 $foundation/reference-math.tsv refverbs math
+capture 1 $foundation/reference-text.tsv refverbs text $root/$foundation/text.script
+for script in commands variables exec; do
+    capture 1 $console/reference-$script.tsv refverbs commands $root/$console/$script.script
+done
+capture 1 $console/reference-keys.tsv refkeys $root/$console/keys.script
+
 (( checked )) || { print -u2 "parity.sh: phase $only_phase has no captures"; exit 1 }
 print "parity.sh: $checked captures checked"

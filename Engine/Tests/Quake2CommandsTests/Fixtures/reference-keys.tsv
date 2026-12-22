@@ -1,0 +1,191 @@
+# id's keys.c
+step	kind	text
+4	key	97
+5	key	65
+6	key	9
+7	key	200
+8	key	59
+9	key	-1
+10	key	-1
+11	key	146
+12	key	a
+13	key	SPACE
+14	key	;
+15	key	"
+16	key	MOUSE1
+17	key	AUX32
+18	key	<UNKNOWN KEYNUM>
+19	key	<KEY NOT FOUND>
+20	key	BACKSPACE
+21	print	bind <key> [command] : attach a command to a key\n
+22	print	"a" is not bound\n
+24	print	"a" = "+attack"\n
+27	print	"nothing" isn't a valid key\n
+32	print	A "+use"\na "+attack"\nb "say hello there"\nc "say hello there"\nSHIFT "+use"\nMOUSE1 "+attack"\nMWHEELUP "sizeup"\n
+33	written	bind A "+use"\n
+33	written	bind a "+attack"\n
+33	written	bind b "say hello there"\n
+33	written	bind c "say hello there"\n
+33	written	bind SHIFT "+use"\n
+33	written	bind MOUSE1 "+attack"\n
+33	written	bind MWHEELUP "sizeup"\n
+34	print	unbind <key> : remove commands from a key\n
+35	print	"nothing" isn't a valid key\n
+38	print	"c" = ""\n
+39	print	A "+use"\na "+attack"\nb "say hello there"\nSHIFT "+use"\nMOUSE1 "+attack"\nMWHEELUP "sizeup"\n
+42	buffer	+attack 97 100\n
+44	any key down	1
+45	buffer	-attack 97 120\n-use 97 120\n
+46	any key down	0
+47	buffer	-attack 97 130\n-use 97 130\n
+48	buffer	say hello there\n
+50	buffer	+attack 200 160\n
+51	print	MOUSE2 is unbound, hit F4 to set.\n
+53	buffer	-attack 200 180\n
+54	buffer	sizeup\n
+56	buffer	+attack 97 -1\n
+57	buffer	-attack 97 0\n-use 97 0\n
+58	any key down	0
+59	client	toggle console
+61	client	toggle console
+62	client	main menu
+65	buffer	cmd putaway\n
+69	menu key	27
+71	menu key	97
+72	buffer	-attack 97 0\n-use 97 0\n
+73	menu key	128
+77	buffer	screenshot\n
+80	line	]hello
+81	line	]hel
+82	line	]help!
+83	print	]help!\n
+83	buffer	help!\n
+83	line	]
+84	line	]
+85	line	]help!
+86	line	]help!
+87	line	]
+88	line	]
+89	buffer	-attack 97 0\n-use 97 0\n
+89	line	]/say 1
+90	print	]/say 1\n
+90	buffer	say 1\n
+90	line	]
+91	line	]
+92	buffer	-attack 97 0\n-use 97 0\n
+92	line	]\\say 2
+93	print	]\\say 2\n
+93	buffer	say 2\n
+93	line	]
+94	line	]
+95	line	]\\say 2
+96	line	]\\say 2
+97	line	]/say 1
+98	line	]/say 1
+99	line	]help!
+100	line	]help!
+101	line	]
+102	line	]
+103	line	]help!
+104	line	]help!
+105	line	]/say 1
+106	line	]/say 1
+107	line	]/say 1x
+108	line	]/say 1
+109	line	]/say 1
+110	line	]/say 1
+111	buffer	-attack 97 0\n-use 97 0\n
+111	line	]/say 1A!_+{:"?Z
+112	buffer	-use 134 0\n
+112	line	]/say 1A!_+{:"?Z
+113	line	]/say 1A!_+{:"?Zb
+114	print	]/say 1A!_+{:"?Zb\n
+114	buffer	say 1A!_+{:"?Zb\n
+114	line	]
+115	line	]
+116	line	]scr
+117	line	]/screenshot 
+118	line	]/screenshot 
+119	print	]/screenshot \n
+119	buffer	screenshot \n
+119	line	]
+120	line	]
+121	line	]/sens
+122	line	]/sensitivity 
+123	line	]/sensitivity 
+124	print	]/sensitivity \n
+124	buffer	sensitivity \n
+124	line	]
+125	line	]
+126	line	]zzz
+127	line	]zzz
+128	line	]zzz
+129	line	]zzz
+130	line	]zz
+131	line	]/sensitivity 
+132	line	]
+133	buffer	clear\n
+133	line	]
+134	line	]
+135	print	]\n
+135	buffer	\n
+135	line	]
+136	line	]
+137	line	]/
+138	line	]/
+139	line	]/7
+140	line	]/7
+141	line	]/7.
+142	line	]/7.
+143	line	]/7.+
+144	line	]/7.+
+145	where	console 0
+146	line	]/7.+
+147	line	]/7.+
+148	line	]/7.+
+149	where	console -4
+150	line	]/7.+
+151	line	]/7.+
+152	where	console -2
+153	line	]/7.+
+154	line	]/7.+
+155	where	console -390
+156	line	]/7.+
+157	line	]/7.+
+158	where	console 0
+159	print	]/7.+\n
+159	buffer	7.+\n
+159	line	]
+160	line	]
+162	line	]
+163	line	]pasted text
+164	line	]pasted text
+165	line	]pasted text
+166	line	]pasted textpasted text
+167	line	]pasted textpasted text
+168	buffer	-use 134 0\n
+168	line	]pasted textpasted text
+169	print	]pasted textpasted text\n
+169	buffer	pasted textpasted text\n
+169	line	]
+170	line	]
+171	buffer	+attack 200 0\n
+171	line	]
+172	buffer	-attack 200 0\n
+172	line	]
+174	print	]\n
+174	client	update screen
+174	buffer	\n
+174	line	]
+175	line	]
+178	chat	hi there
+179	chat	hi ther
+180	buffer	say "hi ther"\n
+184	buffer	-attack 97 0\n-use 97 0\n
+184	chat	team
+185	buffer	say_team "team"\n
+186	where	game 0
+189	chat	gone
+192	where	game 0
+195	client	main menu
+201	line	]qw

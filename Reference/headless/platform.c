@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /*
- * The platform layer of the headless reference server: what win32/ and linux/ are to the retail game.
+ * The platform layer of the headless reference programs: what win32/ and linux/ are to the retail game.
  *
  * It opens no window, no sound device and no socket. Time moves only when the capture loop says so, which
  * makes every run the same. The client is id's own null/cl_null.c.
@@ -21,6 +21,8 @@ DEFINE_RANDOM_STREAM(reference_client_rand)
 
 int curtime;
 unsigned sys_frame_time;
+void (*reference_console)(char *text);
+const char *reference_clipboard;
 
 /* ---- Errors and the console ---- */
 
@@ -41,9 +43,16 @@ void Sys_Init(void) {}
 void Sys_AppActivate(void) {}
 void Sys_SendKeyEvents(void) {}
 void Sys_CopyProtect(void) {}
-char *Sys_GetClipboardData(void) { return NULL; }
+char *Sys_GetClipboardData(void) { return reference_clipboard ? strdup(reference_clipboard) : NULL; }
 char *Sys_ConsoleInput(void) { return NULL; }
-void Sys_ConsoleOutput(char *string) { fputs(string, stderr); }
+
+void Sys_ConsoleOutput(char *string)
+{
+    if (reference_console)
+        reference_console(string);
+    else
+        fputs(string, stderr);
+}
 
 /* ---- Time ---- */
 

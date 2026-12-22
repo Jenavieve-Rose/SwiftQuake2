@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="#roadmap-and-progress"><img src="https://img.shields.io/badge/roadmap-1%20of%2020%20phases%20closed-e67e22" alt="Roadmap: 1 of 20 phases closed"></a>
+  <a href="#roadmap-and-progress"><img src="https://img.shields.io/badge/roadmap-2%20of%2020%20phases%20closed-e67e22" alt="Roadmap: 2 of 20 phases closed"></a>
   <a href="https://swift.org"><img src="https://img.shields.io/badge/Swift-6.4%20strict-F05138?logo=swift&amp;logoColor=white" alt="Swift 6.4, strict"></a>
   <a href="https://www.apple.com/macos/"><img src="https://img.shields.io/badge/macOS-27%2C%20Apple%20Silicon-000000?logo=apple&amp;logoColor=white" alt="macOS 27, Apple Silicon"></a>
   <a href="https://developer.apple.com/metal/"><img src="https://img.shields.io/badge/renderers-Metal%204%20%2B%20software-2980b9" alt="Renderers: Metal 4 and software"></a>
@@ -25,7 +25,7 @@
 > **You need your own copy of the game.** No game data is included in this repository, and none ever will be.
 
 > [!NOTE]
-> **There is nothing to play yet.** The project's foundation is done: the strict empty engine, its checks, and a build of id's own C to measure the port against. The game becomes playable in Phase 16. The whole plan is the design document, [Docs/DesignDoc.html](Docs/DesignDoc.html); download it and open it in a browser.
+> **There is nothing to play yet.** The foundation and the core runtime are done: the checks, a build of id's own C to measure the port against, and the console's language, settings, keys, text and math in Swift. The game becomes playable in Phase 16. The whole plan is the design document, [Docs/DesignDoc.html](Docs/DesignDoc.html); download it and open it in a browser.
 
 ---
 
@@ -56,7 +56,7 @@
 | | |
 | --- | --- |
 | **Version** | 0.1.0 in the Xcode project; 1.0 is the end of Phase 19 |
-| **Status** | Phase 0, the foundation, is done. Phase 1, the core runtime, is next |
+| **Status** | Phase 0, the foundation, and Phase 1, the core runtime, are done. Phase 2, the file system, is next |
 | **Behaviour target** | *Quake II* 3.19, as in id's GPL source. What that code really does decides what is right |
 | **Games** | *Quake II*, *The Reckoning*, *Ground Zero* and *Capture the Flag*, all before 1.0 |
 | **Platform** | macOS 27 on Apple Silicon only (arm64), built with Xcode 27 and Swift 6.4 |
@@ -73,6 +73,7 @@
 **Working today**
 
 - **The engine package:** sixteen modules in layers that the compiler enforces, each with the strictest settings Swift has. Most are still empty, waiting for their phase.
+- **The core runtime:** the console's language with its aliases, macros and scripts, the console variables, the key bindings and the console's line, and beneath them id's text parser, vector math, checksums, clock and random numbers. Each is checked against what id's own C does with the same input, bit for bit where it is a number.
 - **The app:** a window that says what it will be. It builds for Debug and Release without a warning.
 - **The gate:** one script that checks formatting, licences, imports and test coverage, builds everything from nothing, and runs the tests optimised and under the Thread Sanitizer.
 - **The reference:** id's own server and game, built for arm64 without a window, a network or a sound card. It loads `base1`, runs it, and writes down a fingerprint of every entity after each frame, the same every time. The same run under the address and undefined-behaviour sanitizers is clean.
@@ -80,7 +81,7 @@
 
 **Not yet**
 
-- Everything you would call a game: that is Phases 1 to 16.
+- Everything you would call a game: that is Phases 2 to 16.
 
 ---
 
@@ -381,7 +382,7 @@ Twenty phases, 0 to 19. Each is split into chunks, each chunk has its tests, and
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/roadmap-dark.svg">
-  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the twenty phases. Phase 0 is complete and the others have not started.">
+  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the twenty phases. Phases 0 and 1 are complete and the others have not started.">
 </picture>
 
 ```mermaid
@@ -460,13 +461,13 @@ flowchart LR
 
 ### The gate
 
-`Scripts/verify.sh` has to pass before a phase closes. It lints, checks licences, imports and test coverage, and that the Xcode project is current; builds Debug and Release from nothing without a warning; then runs the phase's tests optimised under Metal's validation, again under the Thread Sanitizer, and the app's own. A written audit follows, such as [the one for Phase 0](Docs/audit-phase0.md).
+`Scripts/verify.sh` has to pass before a phase closes. It lints, checks licences, imports and test coverage, and that the Xcode project is current; builds Debug and Release from nothing without a warning; then runs the phase's tests optimised under Metal's validation, again under the Thread Sanitizer, and the app's own. A written audit follows, such as [the one for Phase 1](Docs/audit-phase1.md).
 
 ---
 
 ## Bugs in id's code
 
-Reading and running a 1997 engine turns up bugs. Each one is written down in [Docs/id-bugs.md](Docs/id-bugs.md) with where it is, whether the game ever reaches it, what was decided and which test holds it. The first nine range from a server that can be made to send its own memory, to a brush with no texture whose surface is read from outside an array: 100 of the 104 retail maps have those.
+Reading and running a 1997 engine turns up bugs. Each one is written down in [Docs/id-bugs.md](Docs/id-bugs.md) with where it is, whether the game ever reaches it, what was decided and which test holds it. The first twenty-six range from a server that can be made to send its own memory or its password, to two aliases that freeze the game, to a brush with no texture whose surface is read from outside an array: 100 of the 104 retail maps have those.
 
 ---
 

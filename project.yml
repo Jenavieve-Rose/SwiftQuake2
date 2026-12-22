@@ -82,6 +82,7 @@ schemes:
         - SwiftQuake2Tests
         # Every test target of the package; Scripts/check-test-targets.sh fails when one is missing.
         - package: SwiftQuake2Engine/Quake2FoundationTests
+        - package: SwiftQuake2Engine/Quake2CommandsTests
         - package: SwiftQuake2Engine/Quake2TestSupportTests
     archive:
       config: Release

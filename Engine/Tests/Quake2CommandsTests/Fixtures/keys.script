@@ -1,0 +1,204 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# What T1.7 compares: bindings, key events, the console line and its history.
+# Reference/headless/script.h says how a script is written.
+number	a
+number	A
+number	TAB
+number	mouse1
+number	SEMICOLON
+number	nothing
+number	
+number	F12
+name	97
+name	32
+name	59
+name	34
+name	200
+name	238
+name	153
+name	-1
+name	127
+run	bind
+run	bind a
+run	bind a +attack
+run	bind a
+run	bind b "say hello there"
+run	bind c say hello there
+run	bind nothing quit
+run	bind SHIFT +use
+run	bind mouse1 +attack
+run	bind MWHEELUP sizeup
+run	bind A +use
+run	bindlist
+write
+run	unbind
+run	unbind nothing
+run	unbind c
+run	unbind d
+run	bind c
+run	bindlist
+destination	game
+connected	1
+down	97	100
+down	97	110
+any
+up	97	120
+any
+up	97	130
+down	98	140
+up	98	150
+down	200	160
+down	201	170
+up	201	175
+up	200	180
+down	240	190
+up	240	190
+down	97	4294967295
+release-all
+any
+down	96	0
+up	96	0
+down	126	0
+down	27	0
+up	27	0
+layouts	1
+down	27	0
+up	27	0
+layouts	0
+destination	menu
+down	27	0
+up	27	0
+down	97	0
+up	97	0
+down	128	0
+down	128	0
+up	128	0
+run	bind F5 screenshot
+down	139	0
+up	139	0
+destination	console
+press	hello
+press	\x7f\x7f
+press	p!
+down	13	0
+up	13	0
+down	128	0
+up	128	0
+down	129	0
+up	129	0
+press	/say 1
+down	13	0
+up	13	0
+press	\\say 2
+down	169	0
+up	169	0
+down	128	0
+up	128	0
+down	128	0
+up	128	0
+down	128	0
+up	128	0
+down	128	0
+up	128	0
+down	129	0
+up	129	0
+down	129	0
+up	129	0
+press	x
+down	130	0
+up	130	0
+down	134	0
+press	a1-=[;'/z
+up	134	0
+press	b
+down	13	0
+up	13	0
+press	scr
+down	9	0
+up	9	0
+down	13	0
+up	13	0
+press	/sens
+down	9	0
+up	9	0
+down	13	0
+up	13	0
+press	zzz
+down	9	0
+up	9	0
+down	133	0
+press	h
+press	p
+press	n
+press	l
+up	133	0
+down	13	0
+up	13	0
+down	172	0
+up	172	0
+down	160	0
+up	160	0
+down	171	0
+up	171	0
+down	174	0
+up	174	0
+where
+down	150	0
+down	150	0
+up	150	0
+where
+down	149	0
+up	149	0
+where
+down	151	0
+up	151	0
+where
+down	152	0
+up	152	0
+where
+down	13	0
+up	13	0
+clipboard	pasted text\nsecond line
+down	133	0
+press	v
+up	133	0
+down	134	0
+down	147	0
+up	147	0
+up	134	0
+down	13	0
+up	13	0
+down	200	0
+up	200	0
+connected	0
+down	13	0
+up	13	0
+destination	message
+connected	1
+press	hi there
+press	\x7f
+down	13	0
+up	13	0
+destination	message
+team-chat	1
+press	team
+down	13	0
+where
+up	13	0
+destination	message
+press	gone
+down	27	0
+up	27	0
+where
+destination	game
+demo-loop	1
+down	98	0
+up	98	0
+demo-loop	0
+connected	0
+press	q
+destination	console
+press	w
+run	unbindall
+run	bindlist
+write

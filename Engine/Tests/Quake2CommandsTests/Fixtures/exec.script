@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# What T1.1 compares: script files and the text that the command line gives.
+# Reference/headless/script.h says how a script is written.
+register	show
+register	connect
+register	map
+file	one.cfg	show in one\nshow still in one\n
+file	nested.cfg	show outer\nexec one.cfg\nshow outer again\n
+file	windows.cfg	show a\r\nshow b // comment\r\n\r\n
+file	empty.cfg	
+now	exec
+now	exec one.cfg two
+now	exec missing.cfg
+now	exec one.cfg
+add	show waiting\n
+frame
+add	exec nested.cfg\nshow last\n
+frame
+add	exec windows.cfg\nexec empty.cfg\nshow end\n
+frame
+early	quake2	+set	first	1	+map	base1	+set	second	2
+frame
+early	quake2	+set	third
+frame
+late	quake2	+map	base1	+show	a	b
+frame
+late	quake2	base1
+frame
+late	quake2
+frame
+late	quake2	+show	one	+show	two	three	+
+frame
+late	quake2	words	first	+connect	server
+frame

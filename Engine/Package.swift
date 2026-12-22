@@ -67,7 +67,7 @@ let engineModules = layers.flatMap(\.modules)
 /// The engine modules that have a test target, `Tests/<Module>Tests`.
 ///
 /// A module joins the list with its first code; `Scripts/check-test-targets.sh` fails until it does.
-let testedModules = ["Quake2Foundation"]
+let testedModules = ["Quake2Foundation", "Quake2Commands"]
 
 /// Returns the modules that a module may import: all of the layers below it, less the forbidden ones.
 ///
@@ -98,7 +98,7 @@ let testTargets: [Target] =
     testedModules.map { module in
         .testTarget(
             name: "\(module)Tests", dependencies: [.byName(name: module), "Quake2TestSupport"],
-            swiftSettings: strictSettings)
+            exclude: ["Fixtures"], swiftSettings: strictSettings)
     } + [
         .testTarget(
             name: "Quake2TestSupportTests", dependencies: ["Quake2TestSupport"], exclude: ["Fixtures"],

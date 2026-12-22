@@ -1,0 +1,15 @@
+Bug B-1.6 (Docs/id-bugs.md): Info_RemoveKey moves the rest of the string down with strcpy, which C leaves
+undefined when the two overlap, as they do here. memmove does what the code means. No result changes: the C
+libraries of 1998 copied from the front, and so did what they do now.
+
+--- a/game/q_shared.c
++++ b/game/q_shared.c
+@@ -1331,7 +1331,7 @@
+ 
+ 		if (!strcmp (key, pkey) )
+ 		{
+-			strcpy (start, s);	// remove this part
++			memmove (start, s, strlen (s) + 1);	// remove this part
+ 			return;
+ 		}
+ 

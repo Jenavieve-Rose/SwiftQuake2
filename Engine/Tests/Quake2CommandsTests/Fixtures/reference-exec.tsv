@@ -1,0 +1,73 @@
+# id's cmd.c and cvar.c
+step	kind	text
+11	print	exec <filename> : execute a script file\n
+12	print	exec <filename> : execute a script file\n
+13	print	couldn't exec missing.cfg\n
+14	print	execing one.cfg\n
+16	command	show
+16	argument	in
+16	argument	one
+16	arguments	in one
+16	command	show
+16	argument	still
+16	argument	in
+16	argument	one
+16	arguments	still in one
+16	command	show
+16	argument	waiting
+16	arguments	waiting
+18	print	execing nested.cfg\n
+18	command	show
+18	argument	outer
+18	arguments	outer
+18	print	execing one.cfg\n
+18	command	show
+18	argument	in
+18	argument	one
+18	arguments	in one
+18	command	show
+18	argument	still
+18	argument	in
+18	argument	one
+18	arguments	still in one
+18	command	show
+18	argument	outer
+18	argument	again
+18	arguments	outer again
+18	command	show
+18	argument	last
+18	arguments	last
+20	print	execing windows.cfg\n
+20	command	show
+20	argument	ar
+20	arguments	ar
+20	command	show
+20	argument	b
+20	arguments	b // commentr
+20	print	Unknown command "r"\nexecing empty.cfg\n
+20	command	show
+20	argument	end
+20	arguments	end
+24	print	usage: set <variable> <value> [u / s]\n
+25	late	1
+26	command	map
+26	argument	base1
+26	arguments	base1
+26	command	show
+26	argument	a
+26	argument	b
+26	arguments	a b
+27	late	0
+29	late	0
+31	late	1
+32	command	show
+32	argument	one
+32	arguments	one
+32	command	show
+32	argument	two
+32	argument	three
+32	arguments	two three
+33	late	1
+34	command	connect
+34	argument	server
+34	arguments	server

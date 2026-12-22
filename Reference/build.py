@@ -31,6 +31,14 @@ FOLDERS = ['Quake-2/qcommon', 'Quake-2/server', 'Quake-2/game', 'Quake-2/client'
 # off, so that floating-point results are those of the operations as written.
 FLAGS = ['-arch', 'arm64', '-mmacosx-version-min=27.0', '-std=gnu89', '-fgnu89-inline', '-fcommon',
          '-fno-strict-aliasing', '-fwrapv', '-ffp-contract=off', '-DC_ONLY', '-g', '-w']
+# The programs, each with the files that only it has: ours from headless/, and those of id's client that it runs.
+# refkeys has its own stand-in for the client, so it goes without id's null/cl_null.c.
+PROGRAMS = {
+    'refserver': ['headless/refserver.c', 'null/cl_null.c'],
+    'refverbs': ['headless/refverbs.c', 'headless/core_verbs.c', 'headless/math_verb.c', 'headless/script.c',
+                 'null/cl_null.c'],
+    'refkeys': ['headless/refkeys.c', 'headless/core_verbs.c', 'headless/script.c', 'client/keys.c'],
+}
 VARIANTS = {
     'plain': ['-O2'],
     # Any fault stops the program. The null and object-size checks are off because id's FOFS and
@@ -102,13 +110,12 @@ def build(variant):
     for path in sorted((source / 'qcommon').glob('*.c')):
         add(path, program, 'reference_client_rand')  # frand and crand, which only the client calls
     add(source / 'game/q_shared.c', program, 'reference_client_rand')
-    add(source / 'null/cl_null.c', program, 'reference_client_rand')
     add(source / 'null/cd_null.c', program, None)
     add(source / 'headless/platform.c', program, None)
-    tools = {}
-    for name in ('refserver', 'refverbs'):
-        tools[name] = objects / f'{name}.o'
-        jobs.append((source / f'headless/{name}.c', tools[name], []))
+    own = {}
+    for name in sorted({name for names in PROGRAMS.values() for name in names}):
+        group = own[name] = []
+        add(source / name, group, None if name.startswith('headless/') else 'reference_client_rand')
     for path in sorted((source / 'game').glob('*.c')):
         if path.name != 'q_shared.c':
             add(path, game, 'reference_game_rand')
@@ -121,9 +128,9 @@ def build(variant):
     clang = compiler()
     compile_all(clang, jobs, flags)
     run([clang, *flags, '-dynamiclib', *game, '-o', root / 'game-base.dylib'])
-    for name, main_object in tools.items():
-        run([clang, *flags, *program, main_object, '-o', root / name])
-    print(f'build.py: {variant}: {", ".join(tools)} and game-base.dylib from {len(jobs)} files')
+    for name, files in PROGRAMS.items():
+        run([clang, *flags, *program, *(own[file][0] for file in files), '-o', root / name])
+    print(f'build.py: {variant}: {", ".join(PROGRAMS)} and game-base.dylib from {len(jobs)} files')
 
 
 def main(arguments):

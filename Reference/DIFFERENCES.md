@@ -11,6 +11,8 @@ Each is a diff in `patches`, applied to a copy. id's folders are never changed, 
 | `01-armour-index-linkage` | `g_items.c` defines as `static` what `g_local.h` declares `extern`. Visual C++ 6 allowed it; C doesn't | None |
 | `02-brush-side-without-texture` | Bug B-0.8: a brush side without a texture pointed at the memory in front of an array | None in twenty maps of 600 frames, where that memory held zeros. Retail may have held something else |
 | `03-md4-word-size` | Bug B-0.9: `md4.c` used 64-bit words on arm64 | Gives back the checksums of the 32-bit retail game |
+| `04-info-string-overlap` | Bug B-1.6: `strcpy` onto itself | None |
+| `05-macro-length` | Bug B-1.7: a wrong length after a `$name` | Lines that retail wrongly discarded now run |
 
 ## Differences without a patch
 
@@ -21,6 +23,7 @@ Each is a diff in `patches`, applied to a copy. id's folders are never changed, 
 | `C_ONLY`: id's C versions of the functions that also exist as x86 assembly | There is no x86 | The software renderer's pixels, from Phase 11 |
 | `-fwrapv` and `-fno-strict-aliasing` | id's code counts on integers that wrap and on reading memory as another type | Gives the code the meaning its compiler gave it |
 | Files are never searched for by pattern, and there is no network | No capture needs them yet | None in the captures there are. Phases 2 and 6 add what theirs need |
+| `refkeys` runs id's `keys.c` with a stand-in for the rest of the client, which only writes down what it is asked to do | The real client needs a window and a renderer | None on the keys. What the client then does isn't shown |
 | The clock moves only when the capture program says so | A capture has to be the same every time | A steady 100 ms for each server frame |
 
 ## The sanitizers

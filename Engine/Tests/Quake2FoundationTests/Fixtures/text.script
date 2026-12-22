@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# What T1.3 and T1.4 compare: tokens, paths and info strings.
+# Reference/headless/script.h says how a script is written.
+parse	one two  three
+parse	
+parse	   \n\t
+parse	"two words" next
+parse	"" after an empty token
+parse	a"b c"d
+parse	"a"b"c d"
+parse	word // a comment\nnext // another
+parse	// only a comment
+parse	//\n//\nlast
+parse	/single / slash
+parse	word//not a comment
+parse	{ "classname" "worldspawn" }
+parse	"line\nbreak" "tab\there"
+parse	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa next
+parse	bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb next
+parse	cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc next
+parse	"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" next
+parse	"caf\xe9 bar" next
+parse	\x01\x02word\x7f end
+parse	semi;colon $macro
+strip	maps/base1.bsp
+strip	maps/base1
+strip	a.b/c.pcx
+strip	.cfg
+strip	
+directory	maps/base1.bsp
+directory	base1.bsp
+directory	a/b/c
+directory	/root
+directory	folder/
+compare	Attack	aTTACK
+compare	attack	attacks
+compare	attacks	attack
+compare	[	{
+compare		
+set	name	Bitterman
+set	skin	male/grunt
+set	rate	25000
+get	name
+get	skin
+get	nam
+get	names
+get	missing
+get	
+set	name	Tank
+get	name
+list
+remove	skin
+remove	skin
+remove	missing
+set	rate	
+get	rate
+set	bad\\key	value
+set	key	bad\\value
+set	bad;key	value
+set	key	semi;colon
+set	bad"key	value
+set	key	bad"value
+set	key	tab\there\x7f
+set	key	\xc1\xc2\x81
+set	kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk	vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+set	kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk	v
+set	k	vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+clear
+set	k0	000000000000000000000000000000000000000000000000000000000000000
+set	k1	111111111111111111111111111111111111111111111111111111111111111
+set	k2	222222222222222222222222222222222222222222222222222222222222222
+set	k3	333333333333333333333333333333333333333333333333333333333333333
+set	k4	444444444444444444444444444444444444444444444444444444444444444
+set	k5	555555555555555555555555555555555555555555555555555555555555555
+set	k6	666666666666666666666666666666666666666666666666666666666666666
+set	last	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+get	last
+set	last	yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+get	last
+remove	k3
+set	last	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+list
+valid	plain
+valid	\\name\\x
+valid	a;b
+valid	a"b
+get	k6

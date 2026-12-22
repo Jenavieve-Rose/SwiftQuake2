@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# What T1.2 compares: the flags of the console variables.
+# Reference/headless/script.h says how a script is written.
+get	plain	1	0
+get	archived	2.5	1
+get	user	bitterman	2
+get	server	dm	4
+get	fixed	here	8
+get	latch	0	16
+get	both	x	6
+get	userlatch	a	18
+dump
+seen
+sent
+set	plain	1
+set	plain	1.0
+set	archived	3
+set	user	tank
+userinfo
+sent
+set	user	tank
+set	server	coop
+set	fixed	there
+force	fixed	there
+set	latch	1
+dump
+seen
+server	1
+set	latch	2
+set	latch	2
+set	latch	1
+set	latch	1
+set	latch	3
+set	userlatch	b
+dump
+userinfo
+serverinfo
+latched
+dump
+latched
+set	latch	4
+force	latch	5
+dump
+latched
+dump
+server	0
+seen
+set	latch	6
+set	latch	6
+dump
+set	created	7
+dump
+get	created	8	1
+get	nothing		0
+dump
+set	user	bad;value
+set	user	bad"value
+set	user	bad\\value
+set	plain	bad;value
+get	bad;name	1	2
+get	newuser	bad\\value	2
+full	plain	9	2
+full	fresh	10	4
+full	user	bad;value	2
+userinfo
+full	user	good	2
+dump
+number	plain	3
+number	plain	3.5
+number	plain	-0.25
+number	plain	100000
+number	plain	0.1
+dump
+set	plain	12abc
+set	archived	abc
+set	server	  -7.25e1xyz
+set	user	.5
+set	created	5.
+set	both	+3
+set	fresh	-
+dump
+set	plain	1e
+set	archived	1e+
+set	server	1e-3
+set	created	16777217
+set	both	0.1
+set	fresh	3.4e39
+dump
+now	set
+now	set one
+now	set one 1
+now	set two 2 u
+now	set three 3 s
+now	set four 4 x
+now	set one 1 2 3
+now	one
+now	one 5
+now	one
+now	one "two words" ignored
+now	One
+now	cvarlist
+now	set one $two$three
+now	one
+userinfo
+serverinfo
+complete-variable	pl
+complete-variable	plain
+complete-variable	zz
+complete-variable	
+complete-variable	t
+register	plain
+register	nothing
