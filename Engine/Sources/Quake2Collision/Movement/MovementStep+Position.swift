@@ -88,7 +88,8 @@ extension MovementStep {
     /// Lets a swimmer rise.
     ///
     /// id's code asks whether the liquid is water and nothing else, so in water with a current, or in water that one
-    /// can see through, a swimmer rises only as fast as in lava. That is kept (bug B-4.5).
+    /// can see through, a swimmer rises only as fast as in lava. That is kept (bug B-4.5). A server's world also counts
+    /// the player's own box, as ``Contents/monster``, so there everyone always rises at the slow speed (bug B-4.11).
     private mutating func swimUp() {
         result.ground = nil
         guard velocity.z > MovementRules.sinkingTooFast else { return }

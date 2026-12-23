@@ -50,13 +50,28 @@ The tests run about 98 in 100 lines of the collision module. Two that they never
 | S8 | Limits, damaged data and extreme numbers are tested. The deferred-test ledger is empty |
 | S9 | `verify.sh` checks the licence lines. The captures hold counts, names and SHA-256 sums, and nothing of the maps themselves |
 | S10 | `check-imports.sh` passes. Comments cite id's files |
-| S11 | `com_parallel` 0 and 1 give the same traces. B-4.1 to B-4.10 are recorded in `id-bugs.md` with their decisions and tests |
+| S11 | `com_parallel` 0 and 1 give the same traces. B-4.1 to B-4.12 are recorded in `id-bugs.md` with their decisions, and with their tests or the phase that brings them |
 
 ## Found in this phase
 
-Ten bugs, B-4.1 to B-4.10, listed in [id-bugs.md](id-bugs.md) and all decided by the owner. B-4.4 and B-4.9 are fixed in the reference too, with a patch each, so that it and the port still agree.
+Twelve bugs, B-4.1 to B-4.12, listed in [id-bugs.md](id-bugs.md) and all decided by the owner. B-4.4 and B-4.9 are fixed in the reference too, with a patch each, so that it and the port still agree.
 
-The retail game couldn't be checked (D-20): no Windows copy of *Quake II* was found on this Mac.
+## The retail game
+
+The retail game, version 3.20 for Windows from GOG, was checked in CrossOver (D-20) on 23 December 2026, after the phase was committed. It played scripts on copies of retail maps with another list of entities, and recorded demos, which hold the player's place and speed to an eighth of a unit.
+
+| Bug | What the retail game did |
+| --- | --- |
+| B-4.4 | Confirmed. A blaster bolt that hit a box turned two or three ways sent the wrong direction of id's source in all four cases, 10 to 60 degrees off. Turned one way or not at all, the direction was right |
+| B-4.5 | Corrected. The rise is always the slow one, 59.25 units a second, in water, in slime and in water that one can see through, because the server counts the player's own box (B-4.11) |
+| B-4.7 | Confirmed. Pushes of 4,000, 4,090, 4,100, 5,000, 9,200 and 10,000 units a second gave 4,000, 4,090, -4,092, -3,192, 1,008 and 1,808 |
+| B-4.8 | Confirmed. With OpenGL and frames of 1, 8, 11, 12, 25 and 50 ms, all 115 recorded places and speeds in the air were bit for bit those of id's code built for arm64 |
+| B-4.11 | New. The game's own `cl_showmiss` reported a wrong prediction in every frame of a swim in water and in slime, and none in water that one can see through |
+| B-4.12 | New. With the software renderer, commands were 1 ms short. All 83 places and speeds at 8, 12, 25 and 50 ms fit that; at 11 ms only 5 of 28 did, so its rounding touches more than the length; at 1 ms the player couldn't move |
+
+B-4.1 to B-4.3, B-4.6, B-4.9 and B-4.10 weren't tried: they need a damaged map, a server's setting, a changed client or a spectator.
+
+id's released source is 3.19 and lacks fixes of 3.20. The port will include them (D-23), so a difference from the retail game isn't always a mistake.
 
 ## Differences from id's code that aren't bugs
 
@@ -69,4 +84,5 @@ The retail game couldn't be checked (D-20): no Windows copy of *Quake II* was fo
 ## Left for later
 
 - B-4.1: the console's message, with the server (Phase 6).
+- B-4.11 and B-4.12: the prediction that expects the slow rise, and commands of the full length (Phase 10).
 - B-4.8: the limit of 90 commands a second, with prediction (Phase 10), and how the view is drawn between them (Phase 16, Q-7).

@@ -57,7 +57,7 @@
 | --- | --- |
 | **Version** | 0.1.0 in the Xcode project; 1.0 is the end of Phase 19 |
 | **Status** | Phase 0, the foundation, Phase 1, the core runtime, Phase 2, the file system, Phase 3, the game's data, and Phase 4, collision and movement, are done. Phase 5, network messages, is next |
-| **Behaviour target** | *Quake II* 3.19, as in id's GPL source. What that code really does decides what is right |
+| **Behaviour target** | *Quake II* 3.19, as in id's GPL source, with the fixes of the retail game's 3.20. What that code really does decides what is right |
 | **Games** | *Quake II*, *The Reckoning*, *Ground Zero* and *Capture the Flag*, all before 1.0 |
 | **Platform** | macOS 27 on Apple Silicon only (arm64), built with Xcode 27 and Swift 6.4 |
 | **Renderers** | Metal 4 by default; id's software renderer in Swift, checked pixel for pixel |
@@ -470,7 +470,7 @@ flowchart LR
 
 ## Bugs in id's code
 
-Reading and running a 1997 engine turns up bugs. Each one is written down in [Docs/id-bugs.md](Docs/id-bugs.md) with where it is, whether the game ever reaches it, what was decided and which test holds it. The first fifty-nine range from a server that can be made to send its own memory or its password, to two aliases that freeze the game, to a brush with no texture whose surface is read from outside an array: 100 of the 104 retail maps have those.
+Reading and running a 1997 engine turns up bugs. Each one is written down in [Docs/id-bugs.md](Docs/id-bugs.md) with where it is, whether the game ever reaches it, what was decided and which test holds it. The first sixty-one range from a server that can be made to send its own memory or its password, to two aliases that freeze the game, to a brush with no texture whose surface is read from outside an array: 100 of the 104 retail maps have those.
 
 ---
 

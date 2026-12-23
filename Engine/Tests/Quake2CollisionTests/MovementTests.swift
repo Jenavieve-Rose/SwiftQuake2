@@ -148,10 +148,10 @@ struct MovementTests {
     }
 
     @Test(
-        "B-4.5: a swimmer rises slower in water that isn't only water",
+        "B-4.5, B-4.11: a swimmer rises slower in a liquid that isn't only that, as on a server",
         arguments: [
             (.water, 953), (.slime, 801), (.lava, 572), ([.water, .translucent], 572),
-            ([.water, .detail], 572),
+            ([.water, .detail], 572), ([.water, .monster], 572), ([.slime, .monster], 572),
         ] as [(Contents, Int16)])
     func swimmingUp(liquid: Contents, speed: Int16) {
         var yard = Yard()
