@@ -114,5 +114,10 @@ for kind in images models sounds maps cinematics; do
     capture 3 $assets/reference-$kind.tsv refassets $kind $staged
 done
 
+collision=Engine/Tests/Quake2CollisionTests/Fixtures
+for kind in maps traces areas movement edges; do
+    capture 4 $collision/reference-$kind.tsv refcollision $kind $staged
+done
+
 (( checked )) || { print -u2 "parity.sh: phase $only_phase has no captures"; exit 1 }
 print "parity.sh: $checked captures checked"

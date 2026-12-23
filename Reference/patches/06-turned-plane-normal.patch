@@ -1,0 +1,26 @@
+Bug B-4.4 (Docs/id-bugs.md): a trace against something that is turned gives the normal of the plane it hit. id
+turned it back with the axes of the negated angles, which undo the turn only when one of the three angles isn't
+zero. A gun turret turns by two, and its normals were wrong by up to 60 degrees. The normal is now turned back
+with the axes that turned the points. The owner chose this on 22 December 2026. Results for one angle are the same,
+but for the sign of a zero.
+
+--- a/qcommon/cmodel.c
++++ b/qcommon/cmodel.c
+@@ -1491,14 +1491,10 @@
+ 
+ 	if (rotated && trace.fraction != 1.0)
+ 	{
+-		// FIXME: figure out how to do this with existing angles
+-		VectorNegate (angles, a);
+-		AngleVectors (a, forward, right, up);
+-
+ 		VectorCopy (trace.plane.normal, temp);
+-		trace.plane.normal[0] = DotProduct (temp, forward);
+-		trace.plane.normal[1] = -DotProduct (temp, right);
+-		trace.plane.normal[2] = DotProduct (temp, up);
++		trace.plane.normal[0] = temp[0]*forward[0] - temp[1]*right[0] + temp[2]*up[0];
++		trace.plane.normal[1] = temp[0]*forward[1] - temp[1]*right[1] + temp[2]*up[1];
++		trace.plane.normal[2] = temp[0]*forward[2] - temp[1]*right[2] + temp[2]*up[2];
+ 	}
+ 
+ 	trace.endpos[0] = start[0] + trace.fraction * (end[0] - start[0]);

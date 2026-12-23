@@ -14,11 +14,11 @@
  * environment writes a row for every file, to find the one that differs.
  */
 #include <dirent.h>
-#include <unistd.h>
 
 #include "asset_files.h"
 #include "../client/snd_loc.h"
 #include "reference.h"
+#include "retail.h"
 
 int reference_clock;
 const char *reference_game_path;
@@ -69,36 +69,6 @@ void end_file(const char *name)
 }
 
 /* ---- The archives ---- */
-
-static const struct { const char *game, *archive; } archives[] = {
-    {"baseq2", "pak0"}, {"baseq2", "pak1"}, {"baseq2", "pak2"}, {"xatrix", "pak0"}, {"rogue", "pak0"},
-};
-
-/* Calls a function with each file of an archive that has an extension, in the archive's order. */
-static void each_file(int archive, const char *extension, void (*visit)(char *name))
-{
-    FILE *file = fopen(va("%s/%s.pak", archives[archive].game, archives[archive].archive), "rb");
-    dpackheader_t header;
-    int index;
-
-    if (!file)
-        Sys_Error("no archive %d", archive);
-    fread(&header, sizeof(header), 1, file);
-    for (index = 0; index < header.dirlen / (int)sizeof(dpackfile_t); index++) {
-        dpackfile_t entry;
-        int length;
-
-        fseek(file, header.dirofs + index * (long)sizeof(entry), SEEK_SET);
-        fread(&entry, sizeof(entry), 1, file);
-        length = (int)strlen(entry.name);
-        if (length > 4 && !Q_stricmp(entry.name + length - 4, (char *)extension))
-            visit(entry.name);
-    }
-    fclose(file);
-}
-
-/* Puts a game on top of the base game, whose files it then hides. */
-static void choose_game(const char *game) { FS_SetGamedir(strcmp(game, "baseq2") ? (char *)game : ""); }
 
 static void census(const char *kind, void (*visit)(char *name))
 {
@@ -177,19 +147,10 @@ static void con_printf(int level, char *format, ...)
     va_end(arguments);
 }
 
-/* Starts as much of id's qcommon as the loaders use, with the data folder as the current one. */
+/* Starts id's qcommon, and gives the renderer's loaders the functions they call. */
 static void start(char *folder)
 {
-    extern void *z_chain[]; /* common.c's zone: two links to itself while it is empty */
-
-    if (chdir(folder))
-        Sys_Error("there is no folder %s", folder);
-    z_chain[0] = z_chain[1] = z_chain;
-    Swap_Init();
-    Cbuf_Init();
-    Cmd_Init();
-    Cvar_Init();
-    FS_InitFilesystem();
+    start_qcommon(folder);
     s_loadas8bit = Cvar_Get("s_loadas8bit", "0", 0);
     ri.Sys_Error = sys_error;
     ri.Con_Printf = con_printf;

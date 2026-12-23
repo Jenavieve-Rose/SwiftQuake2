@@ -71,7 +71,7 @@ extension BSPFile {
         }
     }
 
-    /// Checks the nodes and the models, and that no branch leads back to one above it.
+    /// Checks the nodes, the models and the shape of the tree.
     ///
     /// - Parameter lumps: The file's lumps.
     /// - Throws: `MalformedDataError` for the first wrong record.
@@ -86,20 +86,41 @@ extension BSPFile {
                 throw lumps.malformed(.models, index, "its faces or its tree are not there")
             }
         }
-        // Taking away the nodes that nothing leads to, over and over, leaves only those on a circle.
-        var parentCounts = Array(repeating: 0, count: nodes.count)
-        for case .node(let child) in nodes.lazy.flatMap({ [$0.front, $0.back] }) { parentCounts[child] += 1 }
-        var roots = nodes.indices.filter { parentCounts[$0] == 0 }
-        var visitedCount = 0
-        while let node = roots.popLast() {
-            visitedCount += 1
-            for case .node(let child) in [nodes[node].front, nodes[node].back] {
-                parentCounts[child] -= 1
-                if parentCounts[child] == 0 { roots.append(child) }
+        try validateDepth(lumps)
+    }
+
+    /// The most nodes that may lie one below the other.
+    ///
+    /// The deepest map of the retail game has 80.
+    private static let maximumDepth = 1024
+
+    /// Checks that every node has one place in the tree, and that no branch is too long.
+    ///
+    /// id's code calls itself for every level, so a long branch used up the stack, and a tree whose branches come
+    /// together again takes twice as long with every level (bug B-4.2).
+    ///
+    /// - Parameter lumps: The file's lumps.
+    /// - Throws: `MalformedDataError` for the first node that is in the wrong place.
+    private func validateDepth(_ lumps: BSPLumpReader) throws(MalformedDataError) {
+        var hasParent = Array(repeating: false, count: nodes.count)
+        for (index, node) in nodes.enumerated() {
+            for case .node(let child) in [node.front, node.back] {
+                guard !hasParent[child] else { throw lumps.malformed(.nodes, index, "node \(child) has two parents") }
+                hasParent[child] = true
             }
         }
-        if visitedCount < nodes.count, let index = parentCounts.firstIndex(where: { $0 > 0 }) {
-            throw lumps.malformed(.nodes, index, "it is below itself")
+        var waiting = nodes.indices.filter { !hasParent[$0] }.map { (node: $0, depth: 1) }
+        var visitedCount = 0
+        while let (index, depth) = waiting.popLast() {
+            guard depth <= Self.maximumDepth else {
+                throw lumps.malformed(.nodes, index, "it is more than \(Self.maximumDepth) levels down")
+            }
+            visitedCount += 1
+            for case .node(let child) in [nodes[index].front, nodes[index].back] { waiting.append((child, depth + 1)) }
+        }
+        // Nothing above leads to the nodes that are left: they lie on a circle.
+        guard visitedCount == nodes.count else {
+            throw lumps.malformed(.nodes, 0, "\(nodes.count - visitedCount) nodes are below themselves")
         }
     }
 

@@ -13,6 +13,8 @@ Each is a diff in `patches`, applied to a copy. id's folders are never changed, 
 | `03-md4-word-size` | Bug B-0.9: `md4.c` used 64-bit words on arm64 | Gives back the checksums of the 32-bit retail game |
 | `04-info-string-overlap` | Bug B-1.6: `strcpy` onto itself | None |
 | `05-macro-length` | Bug B-1.7: a wrong length after a `$name` | Lines that retail wrongly discarded now run |
+| `06-turned-plane-normal` | Bug B-4.4: a wrong direction for the surface of something turned two ways or more | The direction that a trace gives for such a thing. For one angle only the sign of a zero can differ |
+| `07-view-limit` | Bug B-4.9: looking up wasn't limited | A player's view and movement after a command that looks more than 89 degrees up |
 
 ## Differences without a patch
 
@@ -27,6 +29,8 @@ Each is a diff in `patches`, applied to a copy. id's folders are never changed, 
 | There is no network | No capture needs one yet | None in the captures there are. Phase 6 adds what its captures need |
 | `refkeys` runs id's `keys.c` with a stand-in for the rest of the client, which only writes down what it is asked to do | The real client needs a window and a renderer | None on the keys. What the client then does isn't shown |
 | `refassets` runs the loaders of both renderers without a window, with a stand-in for OpenGL's headers | The sky pictures' loader is only in `ref_gl` | None on what the loaders read. What OpenGL then does isn't shown |
+| `refcollision` calls the collision and movement code without a server or a client, and puts doors and monsters into the player's way as `cl_pred.c` does | Only so can the queries be seeded | None on what the functions answer |
+| `refcollision` doesn't ask whether a box in a single leaf can be seen by its node | id's code would then look at leaf 0. The server asks only about a box in many leafs | None: the game never asks |
 | `refassets` leaves out the bytes after the zero of a model's names | id's tools left stray bytes there in more than half of the models. The game never reads them | None |
 | The clock moves only when the capture program says so | A capture has to be the same every time | A steady 100 ms for each server frame |
 

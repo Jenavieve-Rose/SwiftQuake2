@@ -1,0 +1,17 @@
+Bug B-4.9 (Docs/id-bugs.md): nobody can look more than 89 degrees up or down. id looked for a view that is too far
+up between 180 and 271 degrees, but the angle has just been cut to 16 bits and lies between -180 and 180, so only
+the view down was limited. The owner chose this fix on 23 December 2026.
+
+--- a/qcommon/pmove.c
++++ b/qcommon/pmove.c
+@@ -1224,8 +1224,8 @@
+ 		// don't let the player look up or down more than 90 degrees
+ 		if (pm->viewangles[PITCH] > 89 && pm->viewangles[PITCH] < 180)
+ 			pm->viewangles[PITCH] = 89;
+-		else if (pm->viewangles[PITCH] < 271 && pm->viewangles[PITCH] >= 180)
+-			pm->viewangles[PITCH] = 271;
++		else if (pm->viewangles[PITCH] < -89)
++			pm->viewangles[PITCH] = -89;
+ 	}
+ 	AngleVectors (pm->viewangles, pml.forward, pml.right, pml.up);
+ }

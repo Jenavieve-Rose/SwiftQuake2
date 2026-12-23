@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="#roadmap-and-progress"><img src="https://img.shields.io/badge/roadmap-4%20of%2020%20phases%20closed-e67e22" alt="Roadmap: 4 of 20 phases closed"></a>
+  <a href="#roadmap-and-progress"><img src="https://img.shields.io/badge/roadmap-5%20of%2020%20phases%20closed-e67e22" alt="Roadmap: 5 of 20 phases closed"></a>
   <a href="https://swift.org"><img src="https://img.shields.io/badge/Swift-6.4%20strict-F05138?logo=swift&amp;logoColor=white" alt="Swift 6.4, strict"></a>
   <a href="https://www.apple.com/macos/"><img src="https://img.shields.io/badge/macOS-27%2C%20Apple%20Silicon-000000?logo=apple&amp;logoColor=white" alt="macOS 27, Apple Silicon"></a>
   <a href="https://developer.apple.com/metal/"><img src="https://img.shields.io/badge/renderers-Metal%204%20%2B%20software-2980b9" alt="Renderers: Metal 4 and software"></a>
@@ -56,7 +56,7 @@
 | | |
 | --- | --- |
 | **Version** | 0.1.0 in the Xcode project; 1.0 is the end of Phase 19 |
-| **Status** | Phase 0, the foundation, Phase 1, the core runtime, Phase 2, the file system, and Phase 3, the game's data, are done. Phase 4, collision and movement, is next |
+| **Status** | Phase 0, the foundation, Phase 1, the core runtime, Phase 2, the file system, Phase 3, the game's data, and Phase 4, collision and movement, are done. Phase 5, network messages, is next |
 | **Behaviour target** | *Quake II* 3.19, as in id's GPL source. What that code really does decides what is right |
 | **Games** | *Quake II*, *The Reckoning*, *Ground Zero* and *Capture the Flag*, all before 1.0 |
 | **Platform** | macOS 27 on Apple Silicon only (arm64), built with Xcode 27 and Swift 6.4 |
@@ -385,14 +385,14 @@ Twenty phases, 0 to 19. Each is split into chunks, each chunk has its tests, and
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/roadmap-dark.svg">
-  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the twenty phases. Phases 0 to 3 are complete and the others have not started.">
+  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the twenty phases. Phases 0 to 4 are complete and the others have not started.">
 </picture>
 
 ```mermaid
 flowchart LR
     P0["0 Project<br/>foundation"]:::done --> P1["1 Core<br/>runtime"]:::done
-    P1 --> P2["2 Files<br/>and PAK"]:::done --> P3["3 Game<br/>data"]:::done --> P4["4 Collision,<br/>movement"]:::next
-    P1 --> P5["5 Network<br/>messages"]
+    P1 --> P2["2 Files<br/>and PAK"]:::done --> P3["3 Game<br/>data"]:::done --> P4["4 Collision,<br/>movement"]:::done
+    P1 --> P5["5 Network<br/>messages"]:::next
     P4 --> P6["6 Server"]
     P5 --> P6
     P6 --> P7["7 Game:<br/>world"] --> P8["8 Game:<br/>player"] --> P9["9 Game:<br/>monsters"]
@@ -464,13 +464,13 @@ flowchart LR
 
 ### The gate
 
-`Scripts/verify.sh` has to pass before a phase closes. It lints, checks licences, imports and test coverage, and that the Xcode project is current; builds Debug and Release from nothing without a warning; then runs the phase's tests optimised under Metal's validation, again under the Thread Sanitizer, and the app's own. A written audit follows, such as [the one for Phase 3](Docs/audit-phase3.md).
+`Scripts/verify.sh` has to pass before a phase closes. It lints, checks licences, imports and test coverage, and that the Xcode project is current; builds Debug and Release from nothing without a warning; then runs the phase's tests optimised under Metal's validation, again under the Thread Sanitizer, and the app's own. A written audit follows, such as [the one for Phase 4](Docs/audit-phase4.md).
 
 ---
 
 ## Bugs in id's code
 
-Reading and running a 1997 engine turns up bugs. Each one is written down in [Docs/id-bugs.md](Docs/id-bugs.md) with where it is, whether the game ever reaches it, what was decided and which test holds it. The first forty-nine range from a server that can be made to send its own memory or its password, to two aliases that freeze the game, to a brush with no texture whose surface is read from outside an array: 100 of the 104 retail maps have those.
+Reading and running a 1997 engine turns up bugs. Each one is written down in [Docs/id-bugs.md](Docs/id-bugs.md) with where it is, whether the game ever reaches it, what was decided and which test holds it. The first fifty-nine range from a server that can be made to send its own memory or its password, to two aliases that freeze the game, to a brush with no texture whose surface is read from outside an array: 100 of the 104 retail maps have those.
 
 ---
 

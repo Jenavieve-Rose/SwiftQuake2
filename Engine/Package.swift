@@ -67,7 +67,7 @@ let engineModules = layers.flatMap(\.modules)
 /// The engine modules that have a test target, `Tests/<Module>Tests`.
 ///
 /// A module joins the list with its first code; `Scripts/check-test-targets.sh` fails until it does.
-let testedModules = ["Quake2Foundation", "Quake2Commands", "Quake2FileSystem", "Quake2Assets"]
+let testedModules = ["Quake2Foundation", "Quake2Commands", "Quake2FileSystem", "Quake2Assets", "Quake2Collision"]
 
 /// Returns the modules that a module may import: all of the layers below it, less the forbidden ones.
 ///

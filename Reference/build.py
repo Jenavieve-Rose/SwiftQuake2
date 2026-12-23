@@ -39,8 +39,10 @@ PROGRAMS = {
     'refverbs': ['headless/refverbs.c', 'headless/core_verbs.c', 'headless/math_verb.c', 'headless/files_verb.c',
                  'headless/script.c', 'null/cl_null.c'],
     'refassets': ['headless/refassets.c', 'headless/asset_files.c', 'headless/image_loader.c',
-                  'headless/model_loader.c', 'headless/tga_loader.c', 'ref_soft/r_model.c',
-                  'client/snd_mem.c', 'client/cl_cin.c', 'null/cl_null.c'],
+                  'headless/model_loader.c', 'headless/tga_loader.c', 'headless/retail.c',
+                  'ref_soft/r_model.c', 'client/snd_mem.c', 'client/cl_cin.c', 'null/cl_null.c'],
+    'refcollision': ['headless/refcollision.c', 'headless/collision_queries.c', 'headless/collision_movement.c',
+                     'headless/collision_spots.c', 'headless/retail.c', 'null/cl_null.c'],
     'refkeys': ['headless/refkeys.c', 'headless/core_verbs.c', 'headless/script.c', 'client/keys.c'],
 }
 VARIANTS = {

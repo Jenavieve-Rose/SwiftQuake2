@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="610" viewBox="0 0 920 610" role="img" font-family="-apple-system, Segoe UI, Helvetica, sans-serif">
 <title>Progress of the twenty phases</title>
 <rect width="920" height="610" fill="#ffffff"/>
-<text x="20" y="28" font-size="15" fill="#22262a" text-anchor="start" font-weight="600">70 of 366 chunks, tests and audit checks done</text>
+<text x="20" y="28" font-size="15" fill="#22262a" text-anchor="start" font-weight="600">88 of 366 chunks, tests and audit checks done</text>
 <text x="358" y="57" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">0 · Project foundation</text>
 <rect x="370" y="44" width="460" height="18" rx="3" fill="#e4e7ea"/>
 <rect x="370" y="44" width="460" height="18" rx="3" fill="#3f6b35"/>
@@ -20,7 +20,8 @@
 <text x="838" y="142" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">22 of 22</text>
 <text x="358" y="169" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">4 · Collision and movement</text>
 <rect x="370" y="156" width="460" height="18" rx="3" fill="#e4e7ea"/>
-<text x="838" y="170" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">0 of 18</text>
+<rect x="370" y="156" width="460" height="18" rx="3" fill="#3f6b35"/>
+<text x="838" y="170" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">18 of 18</text>
 <text x="358" y="197" font-size="14" fill="#22262a" text-anchor="end" font-weight="400">5 · Network messages</text>
 <rect x="370" y="184" width="460" height="18" rx="3" fill="#e4e7ea"/>
 <text x="838" y="198" font-size="13" fill="#626a72" text-anchor="start" font-weight="400">0 of 16</text>
