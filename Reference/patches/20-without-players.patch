@@ -1,0 +1,26 @@
+A switch of the reference, not a fix (design doc, D-24): with reference_players 0 the game leaves out the players' own
+part of each frame, which is ported in Phase 8, while a capture program moves a player itself. The switch is 1 unless
+a capture program sets it, and then nothing changes.
+
+--- a/game/g_main.c
++++ b/game/g_main.c
+@@ -177,6 +177,9 @@
+ {
+ 	int		i;
+ 	edict_t	*ent;
++
++	if (!gi.cvar ("reference_players", "1", 0)->value)
++		return;
+ 
+ 	// calc the player views now that all pushing
+ 	// and damage has been added
+@@ -395,7 +398,8 @@
+ 
+ 		if (i > 0 && i <= maxclients->value)
+ 		{
+-			ClientBeginServerFrame (ent);
++			if (gi.cvar ("reference_players", "1", 0)->value)
++				ClientBeginServerFrame (ent);
+ 			continue;
+ 		}
+ 

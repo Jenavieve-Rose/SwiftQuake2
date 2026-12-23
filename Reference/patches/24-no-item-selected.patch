@@ -1,0 +1,14 @@
+ValidateSelectedItem looks up how many the player has of the selected item, also when none is selected, which is -1.
+It then reads the number before the inventory. That is the selection itself, so the answer was always "valid".
+
+--- a/game/g_cmds.c
++++ b/game/g_cmds.c
+@@ -133,7 +133,7 @@
+ 
+ 	cl = ent->client;
+ 
+-	if (cl->pers.inventory[cl->pers.selected_item])
++	if (cl->pers.selected_item == -1 || cl->pers.inventory[cl->pers.selected_item])
+ 		return;		// valid
+ 
+ 	SelectNextItem (ent, -1);

@@ -1,0 +1,14 @@
+SV_Push notes the turn of the mover's own view, which it never has, and not that of the player it pushes. When
+something blocks the mover, the player's turn is then put back to 0, or to what an earlier push left there.
+
+--- a/game/g_phys.c
++++ b/game/g_phys.c
+@@ -483,6 +483,8 @@
+ 			pushed_p->ent = check;
+ 			VectorCopy (check->s.origin, pushed_p->origin);
+ 			VectorCopy (check->s.angles, pushed_p->angles);
++			if (check->client)
++				pushed_p->deltayaw = check->client->ps.pmove.delta_angles[YAW];
+ 			pushed_p++;
+ 
+ 			// try moving the contacted entity 

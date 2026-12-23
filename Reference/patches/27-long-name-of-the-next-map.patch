@@ -1,0 +1,15 @@
+The name of the next map is copied from the map's text into 64 bytes without a check. A longer one is ignored.
+
+--- a/game/g_spawn.c
++++ b/game/g_spawn.c
+@@ -831,7 +831,9 @@
+ 	// set configstrings for items
+ 	SetItemNames ();
+ 
+-	if (st.nextmap)
++	if (st.nextmap && strlen(st.nextmap) >= sizeof(level.nextmap))
++		gi.dprintf ("The name of the next map is too long.\n");
++	else if (st.nextmap)
+ 		strcpy (level.nextmap, st.nextmap);
+ 
+ 	// make some data visible to the server

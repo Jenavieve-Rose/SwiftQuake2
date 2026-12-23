@@ -26,6 +26,18 @@ Each is a diff in `patches`, applied to a copy. id's folders are never changed, 
 | `16-old-entities` | Bug B-6.21: the ring with the entities of old frames was too small when a player saw more than 64 | A frame that is described from an old one is described from what was really sent, as in the port |
 | `17-body-without-player` | Bug B-6.24: a player who reconnected and then left before entering again left a body behind | The body goes with the player, and a message to it no longer ends the program |
 | `18-real-address` | Bug B-6.25: a player could hide the address by which the game bans | The real address is in the settings after every change, and settings that hide it are refused |
+| `19-without-monsters` | Not a bug: a switch for the captures of Phase 7 (design doc, D-24). Monsters are ported in Phase 9 | None unless a capture sets `reference_monsters` to 0. Monsters, actors, insane marines and turret drivers are then removed as they spawn |
+| `20-without-players` | Not a bug: a switch for the captures of Phase 7 (design doc, D-24). The players' own frames are ported in Phase 8 | None unless a capture sets `reference_players` to 0. `ClientBeginServerFrame` and `ClientEndServerFrames` are then left out |
+| `21-pointers-to-removed-entities` | Bug B-7.1: pointers to a removed entity lead to whatever comes to its place next | They are null from then on, except the ground, which the game checks by a count |
+| `22-spawned-and-removed` | Bug B-7.2: `target_spawner` goes on with an entity that removed itself as it was made | It stops there. Retail's `fact2` reaches it in a deathmatch |
+| `23-turn-of-a-pushed-player` | Bug B-7.3: `SV_Push` puts a player's view back to a turn it never saved | The turn is saved with the rest |
+| `24-no-item-selected` | Bug B-7.10: `ValidateSelectedItem` reads the number before the inventory if nothing is selected | None: that number always made the answer "valid" |
+| `25-everyone-in-a-trigger-hurt` | Bug B-7.6: a `trigger_hurt` hurts one victim at a time | Everyone in it is hurt when it goes off, each once |
+| `26-map-settings` | Bugs B-7.7 to B-7.9: `target_blaster`, `trigger_gravity` and barrels ignore or cut what the map says | They do as it says |
+| `27-long-name-of-the-next-map` | Bug B-7.5: the name of the next map is copied unchecked into 64 bytes | A longer one is ignored |
+| `28-broken-steps` | Bug B-7.4: steps that lead through a null pointer, or to an entity that is gone | They do nothing, as in the port. No retail map reaches them in the captures; the made-up rooms of `refgame rooms` do |
+| `29-pain-of-a-dead-soldier` | Bug B-7.4: a dead soldier with the key `health` has no function for pain | Nothing is called |
+| `30-turning-with-a-mover` | Bug B-7.11: a player hardly turns with what turns under the feet | The view turns by the same angle |
 
 ## Differences without a patch
 
@@ -42,6 +54,7 @@ Each is a diff in `patches`, applied to a copy. id's folders are never changed, 
 | `refnetwork demos` runs the files of the client that take messages apart, with stand-ins for the console, the sound, the screen and the renderer, and writes down each value as it is read (`traced_reads.h`) | The real client needs a window, a renderer and sound | None on the values. What the client then shows isn't seen |
 | `refkeys` runs id's `keys.c` with a stand-in for the rest of the client, which only writes down what it is asked to do | The real client needs a window and a renderer | None on the keys. What the client then does isn't shown |
 | `refassets` runs the loaders of both renderers without a window, with a stand-in for OpenGL's headers | The sky pictures' loader is only in `ref_gl` | None on what the loaders read. What OpenGL then does isn't shown |
+| `refgame` sets off, touches, hits and picks up things with a scripted player (`game_script.c`), and writes down what the game library knows (`game_state.c`) | The players' own code comes in Phase 8 | None on what the game then does |
 | `refcollision` calls the collision and movement code without a server or a client, and puts doors and monsters into the player's way as `cl_pred.c` does | Only so can the queries be seeded | None on what the functions answer |
 | `refcollision` doesn't ask whether a box in a single leaf can be seen by its node | id's code would then look at leaf 0. The server asks only about a box in many leafs | None: the game never asks |
 | `refassets` leaves out the bytes after the zero of a model's names | id's tools left stray bytes there in more than half of the models. The game never reads them | None |

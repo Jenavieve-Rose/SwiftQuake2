@@ -148,6 +148,12 @@ public struct ServerWorld: Sendable {
         links[number.index] = nil
     }
 
+    /// Returns whether an entity is in the world, where others can touch or notice it.
+    ///
+    /// - Parameter number: The entity.
+    /// - Returns: `true` if it is.
+    public func isLinked(_ number: EntityNumber) -> Bool { links[number.index] != nil }
+
     /// Puts an entity where its state says it is (`SV_LinkEdict`).
     ///
     /// The map itself and places without an entity are only unlinked.

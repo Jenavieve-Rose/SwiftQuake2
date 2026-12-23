@@ -1,0 +1,43 @@
+A switch of the reference, not a fix (design doc, D-24): with reference_monsters 0 the game removes monsters,
+actors, insane marines and turret drivers as they spawn. They are ported in Phase 9, and Phase 7 compares the
+rest of the retail maps without them. The switch is 1 unless a capture program sets it, and then nothing changes.
+
+--- a/game/g_spawn.c
++++ b/game/g_spawn.c
+@@ -270,6 +270,23 @@
+ 
+ /*
+ ===============
++ED_IsLeftOut
++
++Whether the reference runs without this entity (reference_monsters 0)
++===============
++*/
++static qboolean ED_IsLeftOut (edict_t *ent)
++{
++	if (gi.cvar ("reference_monsters", "1", 0)->value)
++		return false;
++	if (!strcmp (ent->classname, "monster_commander_body"))
++		return false;	// scenery, in g_misc.c
++	return !strncmp (ent->classname, "monster_", 8) || !strcmp (ent->classname, "misc_actor")
++		|| !strcmp (ent->classname, "misc_insane") || !strcmp (ent->classname, "turret_driver");
++}
++
++/*
++===============
+ ED_CallSpawn
+ 
+ Finds the spawn function for the entity and calls it
+@@ -287,6 +304,12 @@
+ 		return;
+ 	}
+ 
++	if (ED_IsLeftOut (ent))
++	{
++		G_FreeEdict (ent);
++		return;
++	}
++
+ 	// check item spawn functions
+ 	for (i=0,item=itemlist ; i<game.num_items ; i++,item++)
+ 	{

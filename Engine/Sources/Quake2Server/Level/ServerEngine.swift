@@ -171,6 +171,12 @@ public struct ServerEngine: GameEngine, Sendable {
     /// - Parameter number: The entity.
     public mutating func unlink(_ number: EntityNumber) { world.unlink(number) }
 
+    /// Returns whether an entity is in the world, where others can touch or notice it.
+    ///
+    /// - Parameter number: The entity.
+    /// - Returns: `true` if it is.
+    public func isLinked(_ number: EntityNumber) -> Bool { world.isLinked(number) }
+
     /// Gives an entity a model; one of the map's own, such as `*3`, also gives it its box and links it (`setmodel`).
     ///
     /// - Parameters:

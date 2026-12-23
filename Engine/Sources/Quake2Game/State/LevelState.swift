@@ -1,0 +1,113 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// level_locals_t and game_locals_t of id's game/g_local.h.
+
+/// What the game knows of the map that is played, which starts anew with every map (`level_locals_t`).
+///
+/// ```swift
+/// world[door].nextThink = world.level.time(after: 3)
+/// ```
+public struct LevelState: Sendable {
+    /// How many seconds a frame lasts (`FRAMETIME`).
+    public static let frameTime = 0.1
+
+    /// How many frames have run.
+    public var frameNumber: Int32 = 0
+
+    /// How many seconds the level has lasted.
+    public var time: Float = 0
+
+    /// The name that players read (`level_name`).
+    public var title = ""
+
+    /// The name of the map's file, without folder and extension (`mapname`).
+    public var mapName = ""
+
+    /// The map that follows when the frags or minutes are used up (`nextmap`).
+    public var nextMap = ""
+
+    /// When the pause between two maps began, or 0 while the map is played (`intermissiontime`).
+    public var intermissionStart: Float = 0
+
+    /// The map to change to (`changemap`).
+    public var exitMap: String?
+
+    /// A Boolean value that indicates whether a player wants to go on to the next map (`exitintermission`).
+    public var leavesIntermission = false
+
+    /// The player that monsters look for in this frame (`sight_client`).
+    public var sightClient: EntityReference?
+
+    /// The picture for the health (`pic_health`).
+    public var healthPicture: UInt8 = 0
+
+    /// How many secrets the map has.
+    public var secretCount: Int32 = 0
+
+    /// How many secrets were found.
+    public var foundSecretCount: Int32 = 0
+
+    /// How many goals the map has.
+    public var goalCount: Int32 = 0
+
+    /// How many goals were reached.
+    public var reachedGoalCount: Int32 = 0
+
+    /// How many monsters the map has.
+    public var monsterCount: Int32 = 0
+
+    /// How many monsters were killed.
+    public var killedMonsterCount: Int32 = 0
+
+    /// The entity whose turn it is in this frame (`current_entity`).
+    public var currentEntity: EntityReference?
+
+    /// How many power cubes the map has, which tells them apart in co-operative games (`power_cubes`).
+    public var powerCubeCount: Int32 = 0
+
+    /// Creates a level that hasn't begun.
+    public init() {}
+
+    /// Returns the time a while from now, as id's code works it out.
+    ///
+    /// The sum is made in double precision and rounded once.
+    ///
+    /// - Parameter seconds: How long from now.
+    /// - Returns: The time in seconds of the level.
+    public func time(after seconds: Double) -> Float {
+        Float(Double(time) + seconds)
+    }
+}
+
+/// What the game knows from its first map to its last (`game_locals_t`).
+///
+/// ```swift
+/// world.session.crossLevelFlags |= 1
+/// ```
+public struct SessionState: Sendable {
+    /// The bits of ``crossLevelFlags`` that triggers of one map set for another (`SFL_CROSS_TRIGGER_MASK`).
+    public static let crossTriggerMask: Int32 = 0xFF
+
+    /// The first text of the mission computer (`helpmessage1`).
+    public var primaryObjective = ""
+
+    /// The second text of the mission computer (`helpmessage2`).
+    public var secondaryObjective = ""
+
+    /// How often the mission texts have changed (`helpchanged`).
+    public var objectiveChangeCount: Int32 = 0
+
+    /// The name of the place where players arrive (`spawnpoint`).
+    public var spawnPoint = ""
+
+    /// The most players.
+    public var maximumPlayers = 1
+
+    /// The most entities.
+    public var maximumEntities = 1024
+
+    /// What was set off on other maps of the unit (`serverflags`).
+    public var crossLevelFlags: Int32 = 0
+
+    /// Creates a game that hasn't begun.
+    public init() {}
+}

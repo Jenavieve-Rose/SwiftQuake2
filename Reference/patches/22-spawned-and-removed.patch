@@ -1,0 +1,14 @@
+target_spawner goes on with an entity that removed itself while it was made, as monsters and some others do in a
+deathmatch: it links the empty place and gives it a velocity, which the next entity there then has.
+
+--- a/game/g_target.c
++++ b/game/g_target.c
+@@ -386,6 +386,8 @@
+ 	VectorCopy (self->s.origin, ent->s.origin);
+ 	VectorCopy (self->s.angles, ent->s.angles);
+ 	ED_CallSpawn (ent);
++	if (!ent->inuse)
++		return;
+ 	gi.unlinkentity (ent);
+ 	KillBox (ent);
+ 	gi.linkentity (ent);

@@ -12,6 +12,12 @@ extern const char *reference_game_path;
 /* The game library's count of random calls, found when the library is loaded. */
 extern unsigned long long *reference_game_calls;
 
+/* Called with the game's functions after each time that the library is loaded, or NULL. */
+extern void (*reference_game_loaded)(void *functions);
+
+/* The game library that is loaded, for dlsym. */
+extern void *reference_game_library;
+
 /* Takes what id's code prints. While it isn't set, that goes to standard error. */
 extern void (*reference_console)(char *text);
 

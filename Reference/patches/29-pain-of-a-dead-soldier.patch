@@ -1,0 +1,14 @@
+A dead soldier passes for a monster, but has no function for pain. With the key health in the map, a shot that isn't
+the last one leads id's game through a null pointer.
+
+--- a/game/g_combat.c
++++ b/game/g_combat.c
+@@ -508,7 +508,7 @@
+ 	if (targ->svflags & SVF_MONSTER)
+ 	{
+ 		M_ReactToDamage (targ, attacker);
+-		if (!(targ->monsterinfo.aiflags & AI_DUCKED) && (take))
++		if (!(targ->monsterinfo.aiflags & AI_DUCKED) && (take) && targ->pain)
+ 		{
+ 			targ->pain (targ, attacker, knockback, take);
+ 			// nightmare mode monsters don't go into pain frames often

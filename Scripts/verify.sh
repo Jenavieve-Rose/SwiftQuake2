@@ -90,11 +90,20 @@ step 'import check itself' Scripts/check-imports.sh --self-test
 step 'imports' Scripts/check-imports.sh
 step 'test targets' Scripts/check-test-targets.sh
 
+# The long tests of the game on retail maps have processes of their own under the Thread Sanitizer, which would
+# take one process many minutes. Each of the six gets every sixth map (SWIFTQUAKE2_PART).
+long='Quake2ServerTests\.RetailGameTests/'
+shares=6
+has_long=$all
+
 filters=()
 if ! $all; then
     names=("${(@f)$(Scripts/phase-tests.sh $since)}")
     [[ -n $names[1] ]] || { print -u2 'verify.sh: FAILED: no test file has changed in this phase'; exit 1 }
-    for name in $names; do filters+=(--filter $name); done
+    for name in $names; do
+        filters+=(--filter $name)
+        case $name in '^Quake2ServerTests\.' | '^Quake2ServerTests\.RetailGameTests/') has_long=true ;; esac
+    done
 fi
 package=(--package-path Engine)
 release=(-c release -Xswiftc -enable-testing)
@@ -105,8 +114,30 @@ debug_lane() {
     step 'package Debug' swift build $package --scratch-path $output/debug --build-tests
     step 'q2tool' swift run $package --scratch-path $output/debug --skip-build q2tool
     grep -q '3.19, protocol 34' $output/q2tool.log || { print -u2 'verify.sh: FAILED: q2tool has no banner'; exit 1 }
-    tests 'tests with Thread Sanitizer' \
-        swift test $package --scratch-path $output/threads --sanitize thread $filters
+    step 'package with Thread Sanitizer' \
+        swift build $package --scratch-path $output/threads --build-tests --sanitize thread
+    thread_tests
+}
+
+# Runs the tests under the Thread Sanitizer, the long ones side by side with the others. All of them run, each once.
+thread_tests() {
+    local name='tests with Thread Sanitizer' running=() failed=false part job
+    local run=(swift test $package --scratch-path $output/threads --sanitize thread --skip-build --ignore-lock)
+    if ! $has_long; then
+        tests $name $run $filters
+        return
+    fi
+    ( tests $name $run $filters --skip $long ) &
+    running+=($!)
+    ( tests "$name, long but the maps" $run --filter $long --skip ${long}every ) &
+    running+=($!)
+    for part in {1..$shares}; do
+        ( tests "$name, maps $part of $shares" env SWIFTQUAKE2_PART=$part/$shares $run --filter ${long}every ) &
+        running+=($!)
+    done
+    for job in $running; do wait $job || failed=true; done
+    $failed && exit 1
+    return 0
 }
 
 release_lane() {

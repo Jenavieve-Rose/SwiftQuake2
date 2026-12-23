@@ -1,0 +1,23 @@
+SV_Push adds the degrees by which a mover turns to a player's view, which counts 65,536ths of a circle, so the player
+hardly turns with it. If the player can stay behind, the turn is now undone with the move.
+
+--- a/game/g_phys.c
++++ b/game/g_phys.c
+@@ -491,7 +491,7 @@
+ 			VectorAdd (check->s.origin, move, check->s.origin);
+ 			if (check->client)
+ 			{	// FIXME: doesn't rotate monsters?
+-				check->client->ps.pmove.delta_angles[YAW] += amove[YAW];
++				check->client->ps.pmove.delta_angles[YAW] += ANGLE2SHORT(amove[YAW]);
+ 			}
+ 
+ 			// figure movement due to the pusher's amove
+@@ -522,6 +522,8 @@
+ 			if (!block)
+ 			{
+ 				pushed_p--;
++				if (check->client)
++					check->client->ps.pmove.delta_angles[YAW] = pushed_p->deltayaw;
+ 				continue;
+ 			}
+ 		}

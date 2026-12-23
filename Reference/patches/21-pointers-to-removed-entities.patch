@@ -1,0 +1,37 @@
+When an entity is removed, the pointers of other entities to it go on pointing at its place, and lead to whatever
+comes there next: a laser aims at it, and a delayed trigger names it as the one who set it off. Here they become null,
+as the port's references do. The ground is left as it is, because the game checks it by the count of its links.
+
+--- a/game/g_utils.c
++++ b/game/g_utils.c
+@@ -449,6 +449,22 @@
+ Marks the edict as free
+ =================
+ */
++static void G_ForgetEdict (edict_t *ed)
++{
++	int		i, j;
++	edict_t	*e;
++
++	for (i=0, e=g_edicts ; i<globals.num_edicts ; i++, e++)
++	{
++		edict_t	**refs[] = {&e->owner, &e->target_ent, &e->goalentity, &e->movetarget, &e->chain, &e->enemy,
++			&e->oldenemy, &e->activator, &e->teamchain, &e->teammaster, &e->mynoise, &e->mynoise2};
++
++		for (j=0 ; j<sizeof(refs)/sizeof(refs[0]) ; j++)
++			if (*refs[j] == ed)
++				*refs[j] = NULL;
++	}
++}
++
+ void G_FreeEdict (edict_t *ed)
+ {
+ 	gi.unlinkentity (ed);		// unlink from world
+@@ -459,6 +475,7 @@
+ 		return;
+ 	}
+ 
++	G_ForgetEdict (ed);
+ 	memset (ed, 0, sizeof(*ed));
+ 	ed->classname = "freed";
+ 	ed->freetime = level.time;

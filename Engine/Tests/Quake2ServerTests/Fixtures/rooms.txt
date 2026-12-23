@@ -1,0 +1,11703 @@
+room r00 0
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*10"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "7"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*30"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*12"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "81"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "1"
+"spawnflags" "2"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*8"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*6"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*30"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*17"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*4"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*14"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "43 -65 16"
+"wait" "0"
+"speed" "150"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "55 78 119"
+"wait" "0"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "-18 84 -136"
+"wait" "0"
+"pathtarget" "a4"
+"spawnflags" "1"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "279 -134 -103"
+"wait" "0"
+}
+{
+"classname" "turret_base"
+"model" "*16"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*29"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "63 -1 -68"
+}
+{
+"classname" "light_mine1"
+"targetname" "a3"
+"target" "a4"
+"origin" "-399 869 -77"
+"angle" "45"
+"speed" "20"
+"distance" "180"
+"count" "1"
+"style" "3"
+"attenuation" "-1"
+}
+{
+"classname" "target_goal"
+"targetname" "kill"
+"target" "a3"
+"origin" "-373 872 -78"
+"angle" "0"
+"speed" "20"
+"wait" "1"
+"delay" "2"
+"distance" "180"
+"count" "2"
+"mass" "200"
+"style" "1"
+"attenuation" "-1"
+"message" "text 2"
+}
+{
+"classname" "func_door_rotating"
+"targetname" "kill"
+"spawnflags" "218"
+"model" "*31"
+"angle" "45"
+"speed" "200"
+"dmg" "40"
+"distance" "180"
+"count" "1"
+"style" "3"
+"attenuation" "-1"
+}
+{
+"classname" "func_timer"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "0"
+"origin" "-366 811 -63"
+"angle" "0"
+"speed" "200"
+"accel" "50"
+"wait" "1"
+"height" "100"
+"dmg" "1"
+"distance" "90"
+"mass" "50"
+"attenuation" "3"
+"team" "team1"
+}
+{
+"classname" "target_help"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "1"
+"origin" "-369 858 -73"
+"angle" "180"
+"speed" "20"
+"accel" "400"
+"wait" "3"
+"delay" "0.5"
+"lip" "16"
+"height" "100"
+"health" "20"
+"sounds" "3"
+"count" "5"
+"mass" "200"
+"style" "3"
+"attenuation" "2"
+"message" "go on"
+}
+{
+"classname" "func_door_rotating"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "26"
+"model" "*31"
+"angle" "0"
+"speed" "50"
+"lip" "16"
+"distance" "180"
+"style" "3"
+"attenuation" "2"
+"message" "text 5"
+}
+{
+"classname" "func_explosive"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "2"
+"model" "*13"
+"angle" "180"
+"speed" "20"
+"accel" "50"
+"decel" "50"
+"height" "100"
+"dmg" "1"
+"distance" "30"
+"style" "1"
+"volume" "1"
+"attenuation" "2"
+}
+{
+"classname" "func_door_secret"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "0"
+"model" "*27"
+"angle" "-1"
+"accel" "400"
+"decel" "50"
+"wait" "-1"
+"height" "100"
+"sounds" "3"
+"attenuation" "1"
+}
+{
+"classname" "target_crosslevel_target"
+"targetname" "kill"
+"origin" "-387 827 -89"
+"angle" "-1"
+"speed" "20"
+}
+{
+"classname" "target_splash"
+"targetname" "a3"
+"origin" "-386 812 -83"
+"angle" "180"
+"speed" "200"
+"sounds" "4"
+"mass" "50"
+}
+{
+"classname" "misc_explobox"
+"targetname" "a4"
+"origin" "-367 831 -62"
+"angle" "180"
+"speed" "100"
+"decel" "400"
+"wait" "2"
+"sounds" "2"
+"distance" "180"
+"count" "1"
+"mass" "200"
+}
+{
+"classname" "item_health_mega"
+"targetname" "a2"
+"origin" "-367 822 -74"
+"angle" "0"
+"speed" "200"
+"accel" "400"
+"decel" "50"
+"wait" "-1"
+"delay" "1"
+"height" "32"
+"dmg" "150"
+"health" "20"
+"distance" "180"
+"mass" "200"
+"style" "3"
+"volume" "1"
+"attenuation" "-1"
+}
+{
+"classname" "target_crosslevel_trigger"
+"targetname" "a4"
+"spawnflags" "224"
+"origin" "-412 863 -61"
+"angle" "270"
+"speed" "100"
+"accel" "400"
+"decel" "400"
+"lip" "4"
+"dmg" "150"
+}
+{
+"classname" "func_wall"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "20"
+"model" "*17"
+"angle" "-1"
+"speed" "100"
+"dmg" "150"
+"sounds" "2"
+"count" "2"
+"mass" "200"
+"random" "1"
+}
+{
+"classname" "info_null"
+"targetname" "a4"
+"origin" "-374 803 -67"
+"angle" "45"
+"decel" "100"
+"wait" "2"
+"dmg" "1"
+"health" "20"
+"sounds" "1"
+"volume" "0.5"
+}
+{
+"classname" "target_crosslevel_target"
+"targetname" "a1"
+"target" "a2"
+"origin" "-411 808 -99"
+"angle" "180"
+"speed" "20"
+"decel" "20"
+"health" "60"
+"mass" "800"
+}
+{
+"classname" "misc_banner"
+"targetname" "a3"
+"origin" "-373 863 -95"
+"angle" "-1"
+"dmg" "1"
+"health" "20"
+"count" "2"
+"mass" "800"
+"volume" "0.5"
+}
+{
+"classname" "misc_easterchick2"
+"targetname" "a3"
+"target" "a4"
+"origin" "-373 824 -94"
+"angle" "180"
+"decel" "20"
+"distance" "90"
+"random" "1"
+"attenuation" "2"
+}
+{
+"classname" "target_explosion"
+"targetname" "a2"
+"spawnflags" "0"
+"origin" "-414 873 -99"
+"angle" "0"
+"speed" "20"
+"accel" "400"
+"delay" "0.5"
+"dmg" "1"
+"distance" "30"
+"attenuation" "3"
+"message" "text 6"
+}
+{
+"classname" "info_null"
+"targetname" "a1"
+"target" "a2"
+"origin" "-365 826 -96"
+"angle" "180"
+"accel" "50"
+"decel" "400"
+"dmg" "40"
+"sounds" "1"
+"distance" "180"
+"count" "1"
+"random" "1"
+"style" "3"
+"volume" "0.5"
+"message" "text 3"
+}
+{
+"classname" "func_explosive"
+"targetname" "a4"
+"model" "*16"
+"angle" "-1"
+"speed" "20"
+"decel" "20"
+"wait" "2"
+"lip" "16"
+"height" "64"
+"dmg" "1"
+"health" "60"
+"sounds" "3"
+"distance" "180"
+"count" "5"
+"mass" "50"
+"killtarget" "kill"
+}
+{
+"classname" "light_mine2"
+"targetname" "a2"
+"origin" "-418 830 -94"
+"angle" "90"
+"lip" "16"
+"sounds" "1"
+"distance" "90"
+"mass" "200"
+"style" "3"
+"volume" "0.5"
+}
+room r01 1
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*13"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "5"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*30"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*4"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "33"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "2"
+"spawnflags" "6"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*19"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*32"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*14"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*22"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*29"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*5"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-39 -103 -136"
+"wait" "0"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "-104 183 33"
+"wait" "0"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "-87 -236 140"
+"wait" "-1"
+"pathtarget" "a4"
+"speed" "150"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "36 -27 104"
+"wait" "-1"
+"pathtarget" "a4"
+"speed" "150"
+}
+{
+"classname" "turret_base"
+"model" "*27"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*1"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "18 -45 36"
+}
+{
+"classname" "target_secret"
+"targetname" "a2"
+"target" "a3"
+"origin" "-372 819 -75"
+"angle" "180"
+"wait" "1"
+"distance" "30"
+"count" "5"
+"mass" "800"
+"volume" "1"
+"message" "text 3"
+}
+{
+"classname" "misc_deadsoldier"
+"targetname" "a4"
+"origin" "-412 810 -91"
+"angle" "0"
+"speed" "20"
+"accel" "100"
+"wait" "2"
+"delay" "0.5"
+"lip" "4"
+"dmg" "40"
+"health" "60"
+"count" "5"
+"mass" "800"
+"attenuation" "2"
+}
+{
+"classname" "item_health_small"
+"targetname" "a3"
+"target" "a4"
+"origin" "-361 817 -82"
+"angle" "0"
+"wait" "1"
+"lip" "16"
+"height" "64"
+"dmg" "1"
+"mass" "800"
+"style" "3"
+}
+{
+"classname" "target_earthquake"
+"targetname" "kill"
+"origin" "-407 858 -81"
+"angle" "270"
+"speed" "20"
+"decel" "400"
+"wait" "-1"
+"count" "2"
+}
+{
+"classname" "func_rotating"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "44"
+"model" "*29"
+"angle" "0"
+"speed" "20"
+"accel" "400"
+"decel" "20"
+"wait" "1"
+"sounds" "2"
+"distance" "30"
+"message" "text 9"
+}
+{
+"classname" "target_lightramp"
+"targetname" "a2"
+"target" "lamp"
+"spawnflags" "0"
+"origin" "-413 814 -98"
+"angle" "45"
+"height" "32"
+"dmg" "1"
+"sounds" "2"
+"distance" "90"
+"mass" "800"
+"attenuation" "2"
+"message" "az"
+"speed" "2"
+}
+{
+"classname" "func_wall"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "12"
+"model" "*18"
+"angle" "270"
+"speed" "50"
+"accel" "20"
+"decel" "100"
+"wait" "3"
+"delay" "2"
+"random" "0.5"
+"attenuation" "-1"
+"killtarget" "kill"
+}
+{
+"classname" "trigger_always"
+"targetname" "a1"
+"target" "a2"
+"origin" "-406 800 -76"
+"angle" "-2"
+"speed" "200"
+"wait" "3"
+"health" "60"
+"sounds" "2"
+"volume" "0.5"
+"message" "text 8"
+}
+{
+"classname" "func_plat"
+"targetname" "a3"
+"target" "a4"
+"model" "*16"
+"angle" "270"
+"speed" "200"
+"decel" "400"
+"wait" "-1"
+"health" "20"
+"distance" "180"
+"volume" "0.5"
+"team" "team1"
+}
+{
+"classname" "trigger_multiple"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "3"
+"model" "*6"
+"angle" "-2"
+"speed" "400"
+"accel" "400"
+"decel" "50"
+"wait" "2"
+"delay" "0.5"
+"lip" "8"
+"dmg" "40"
+"sounds" "3"
+"distance" "30"
+"count" "2"
+"mass" "200"
+"random" "0.5"
+}
+{
+"classname" "misc_satellite_dish"
+"targetname" "a3"
+"target" "a4"
+"origin" "-364 849 -80"
+"angle" "-2"
+"speed" "100"
+"wait" "1"
+"lip" "4"
+"dmg" "5"
+"health" "60"
+"count" "1"
+"attenuation" "1"
+}
+{
+"classname" "item_health_small"
+"targetname" "kill"
+"origin" "-381 845 -61"
+"angle" "-1"
+"accel" "100"
+"wait" "-1"
+"mass" "200"
+"random" "1"
+}
+{
+"classname" "trigger_relay"
+"targetname" "a4"
+"origin" "-398 804 -60"
+"angle" "0"
+"speed" "20"
+"accel" "100"
+"wait" "3"
+"lip" "4"
+"height" "100"
+"dmg" "5"
+"sounds" "1"
+"count" "5"
+}
+{
+"classname" "info_null"
+"targetname" "a2"
+"target" "a3"
+"origin" "-417 803 -81"
+"angle" "0"
+"accel" "100"
+"wait" "2"
+"delay" "2"
+"lip" "8"
+"height" "32"
+"dmg" "1"
+"sounds" "4"
+"distance" "90"
+"message" "text 2"
+}
+{
+"classname" "trigger_relay"
+"targetname" "a1"
+"target" "a2"
+"origin" "-411 802 -86"
+"angle" "45"
+"speed" "20"
+"decel" "100"
+"wait" "3"
+"sounds" "2"
+"distance" "30"
+"style" "33"
+}
+{
+"classname" "item_health"
+"targetname" "a2"
+"target" "a3"
+"origin" "-387 805 -66"
+"angle" "-2"
+"speed" "200"
+"accel" "400"
+"decel" "50"
+"wait" "2"
+"dmg" "150"
+"health" "60"
+"count" "5"
+"mass" "800"
+"volume" "1"
+"attenuation" "1"
+}
+{
+"classname" "func_object"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "3"
+"model" "*31"
+"angle" "-1"
+"speed" "50"
+"wait" "3"
+"delay" "2"
+"dmg" "40"
+"health" "60"
+"style" "1"
+"volume" "0.5"
+}
+{
+"classname" "target_spawner"
+"targetname" "a3"
+"target" "misc_explobox"
+"origin" "-380 807 -92"
+"angle" "180"
+"speed" "200"
+"decel" "20"
+"lip" "8"
+"dmg" "5"
+"sounds" "4"
+"distance" "180"
+"count" "1"
+"style" "1"
+"volume" "1"
+}
+{
+"classname" "misc_gib_leg"
+"targetname" "a3"
+"target" "a4"
+"origin" "-404 853 -85"
+"angle" "45"
+"speed" "400"
+"delay" "0.5"
+"lip" "16"
+"sounds" "3"
+"distance" "180"
+"count" "5"
+"mass" "50"
+"volume" "0.5"
+}
+{
+"classname" "func_door_secret"
+"targetname" "a4"
+"model" "*19"
+"angle" "90"
+"speed" "20"
+"wait" "-1"
+"delay" "1"
+"lip" "4"
+"distance" "30"
+"style" "3"
+}
+{
+"classname" "item_health_large"
+"targetname" "a2"
+"target" "a3"
+"origin" "-389 814 -85"
+"angle" "0"
+"wait" "2"
+"distance" "90"
+"count" "5"
+"random" "0.5"
+}
+{
+"classname" "trigger_counter"
+"targetname" "a4"
+"origin" "-401 866 -93"
+"angle" "90"
+"speed" "20"
+"accel" "100"
+"height" "64"
+"dmg" "40"
+}
+room r02 3
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*10"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "5"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*11"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*12"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "81"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "2"
+"spawnflags" "13"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*3"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*34"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*34"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*12"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*25"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*29"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-68 222 -169"
+"wait" "0"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "289 152 213"
+"wait" "0"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "202 121 190"
+"wait" "0"
+"pathtarget" "a4"
+"speed" "150"
+"spawnflags" "1"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "-101 222 137"
+"wait" "-1"
+"speed" "150"
+}
+{
+"classname" "turret_base"
+"model" "*11"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*24"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "-47 -82 50"
+}
+{
+"classname" "func_door_secret"
+"targetname" "a4"
+"spawnflags" "7"
+"model" "*33"
+"angle" "180"
+"speed" "50"
+"dmg" "150"
+"health" "60"
+"distance" "30"
+"message" "text 6"
+}
+{
+"classname" "target_blaster"
+"targetname" "a4"
+"spawnflags" "3"
+"origin" "-386 829 -100"
+"angle" "-1"
+"speed" "100"
+"accel" "20"
+"wait" "2"
+"dmg" "5"
+"count" "1"
+"message" "text 2"
+}
+{
+"classname" "target_speaker"
+"targetname" "a4"
+"spawnflags" "7"
+"origin" "-412 800 -84"
+"angle" "0"
+"speed" "50"
+"dmg" "5"
+"health" "20"
+"count" "1"
+"style" "33"
+"noise" "world/drip_amb"
+}
+{
+"classname" "func_killbox"
+"targetname" "a2"
+"target" "a3"
+"model" "*30"
+"angle" "180"
+"speed" "50"
+"decel" "100"
+"delay" "1"
+"height" "32"
+"distance" "180"
+"random" "1"
+"style" "33"
+}
+{
+"classname" "target_earthquake"
+"targetname" "a1"
+"target" "a2"
+"origin" "-368 826 -91"
+"angle" "270"
+"speed" "50"
+"decel" "400"
+"wait" "2"
+"lip" "8"
+"dmg" "150"
+"sounds" "1"
+"count" "2"
+"message" "text 8"
+"killtarget" "kill"
+}
+{
+"classname" "misc_eastertank"
+"targetname" "a3"
+"target" "a4"
+"origin" "-419 807 -70"
+"angle" "270"
+"accel" "50"
+"wait" "1"
+"lip" "8"
+"mass" "50"
+"random" "1"
+"style" "33"
+"attenuation" "-1"
+}
+{
+"classname" "trigger_gravity"
+"targetname" "a3"
+"model" "*1"
+"angle" "-2"
+"height" "64"
+"dmg" "1"
+"sounds" "3"
+"mass" "200"
+"random" "1"
+"gravity" "2"
+}
+{
+"classname" "func_door"
+"targetname" "a1"
+"model" "*19"
+"angle" "-1"
+"speed" "200"
+"delay" "1"
+"lip" "8"
+"health" "20"
+"sounds" "3"
+"attenuation" "-1"
+}
+{
+"classname" "func_wall"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "6"
+"model" "*16"
+"angle" "0"
+"speed" "50"
+"decel" "20"
+"wait" "2"
+"delay" "0.5"
+"health" "60"
+"mass" "800"
+"style" "1"
+}
+{
+"classname" "target_help"
+"targetname" "a2"
+"spawnflags" "1"
+"origin" "-367 819 -67"
+"angle" "-2"
+"speed" "400"
+"dmg" "5"
+"random" "1"
+"message" "go on"
+}
+{
+"classname" "func_explosive"
+"targetname" "a1"
+"target" "a2"
+"model" "*25"
+"angle" "0"
+"speed" "100"
+"wait" "2"
+"lip" "8"
+"health" "60"
+"distance" "90"
+"count" "5"
+"random" "1"
+}
+{
+"classname" "trigger_counter"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "1"
+"origin" "-389 870 -99"
+"angle" "-1"
+"accel" "50"
+"wait" "3"
+"dmg" "1"
+"style" "3"
+"attenuation" "3"
+}
+{
+"classname" "func_door"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "18"
+"model" "*14"
+"angle" "-2"
+"speed" "50"
+"wait" "3"
+"height" "64"
+"distance" "30"
+"mass" "50"
+}
+{
+"classname" "target_splash"
+"targetname" "a3"
+"target" "a4"
+"origin" "-393 851 -63"
+"angle" "180"
+"lip" "4"
+"height" "100"
+"health" "20"
+"mass" "200"
+"style" "33"
+"attenuation" "-1"
+}
+{
+"classname" "target_crosslevel_target"
+"targetname" "a2"
+"target" "a3"
+"origin" "-395 821 -86"
+"angle" "270"
+"speed" "20"
+"wait" "2"
+"dmg" "40"
+"distance" "90"
+"count" "5"
+}
+{
+"classname" "trigger_gravity"
+"targetname" "a2"
+"model" "*16"
+"angle" "0"
+"speed" "200"
+"dmg" "150"
+"health" "20"
+"distance" "180"
+"count" "5"
+"random" "1"
+"style" "3"
+"volume" "1"
+"gravity" "2"
+}
+{
+"classname" "target_earthquake"
+"targetname" "a2"
+"origin" "-398 841 -65"
+"angle" "45"
+"speed" "200"
+"accel" "20"
+"wait" "3"
+"health" "20"
+"distance" "30"
+}
+{
+"classname" "misc_banner"
+"targetname" "a3"
+"origin" "-399 879 -88"
+"angle" "45"
+"wait" "2"
+"dmg" "150"
+"sounds" "2"
+"mass" "800"
+"random" "0.5"
+"message" "text 7"
+"killtarget" "kill"
+}
+{
+"classname" "misc_blackhole"
+"targetname" "a1"
+"origin" "-366 838 -82"
+"angle" "-2"
+"speed" "100"
+"accel" "100"
+"decel" "50"
+"wait" "2"
+"dmg" "40"
+"sounds" "1"
+"count" "2"
+"mass" "50"
+"style" "3"
+"message" "text 3"
+}
+{
+"classname" "func_timer"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "0"
+"origin" "-398 874 -73"
+"angle" "-2"
+"random" "1"
+"wait" "1"
+}
+{
+"classname" "misc_gib_leg"
+"targetname" "a4"
+"origin" "-393 836 -79"
+"angle" "270"
+"speed" "400"
+"delay" "2"
+"dmg" "150"
+"sounds" "3"
+"mass" "200"
+"killtarget" "kill"
+}
+{
+"classname" "trigger_always"
+"targetname" "a3"
+"origin" "-378 808 -92"
+"angle" "180"
+"speed" "20"
+"count" "2"
+"volume" "0.5"
+"attenuation" "-1"
+"killtarget" "kill"
+}
+room r03 4
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*30"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "3"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*5"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*8"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "81"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "1"
+"spawnflags" "2"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*32"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*6"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*9"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*15"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*2"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*3"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-70 -191 -170"
+"wait" "1"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "294 124 -68"
+"wait" "0"
+"pathtarget" "a4"
+"speed" "150"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "-77 222 186"
+"wait" "1"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "240 170 241"
+"wait" "0"
+"speed" "150"
+}
+{
+"classname" "turret_base"
+"model" "*31"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*10"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "-67 7 31"
+}
+{
+"classname" "func_wall"
+"targetname" "a4"
+"spawnflags" "7"
+"model" "*7"
+"angle" "180"
+"speed" "20"
+"wait" "3"
+"height" "32"
+"dmg" "40"
+"mass" "200"
+"random" "0.5"
+}
+{
+"classname" "misc_banner"
+"targetname" "a2"
+"target" "a3"
+"origin" "-391 839 -75"
+"angle" "-2"
+"speed" "100"
+"dmg" "5"
+"distance" "30"
+"mass" "800"
+"random" "1"
+}
+{
+"classname" "trigger_gravity"
+"targetname" "kill"
+"model" "*17"
+"angle" "0"
+"speed" "200"
+"lip" "8"
+"mass" "200"
+"volume" "1"
+"gravity" "0.5"
+}
+{
+"classname" "target_help"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "0"
+"origin" "-387 844 -97"
+"angle" "270"
+"wait" "-1"
+"dmg" "5"
+"random" "1"
+"style" "3"
+"message" "go on"
+}
+{
+"classname" "target_temp_entity"
+"targetname" "a4"
+"origin" "-372 806 -83"
+"angle" "45"
+"speed" "50"
+"dmg" "1"
+"health" "60"
+"mass" "200"
+"volume" "1"
+"style" "7"
+}
+{
+"classname" "trigger_monsterjump"
+"targetname" "a3"
+"target" "a4"
+"model" "*34"
+"angle" "0"
+"wait" "1"
+"lip" "4"
+"style" "1"
+}
+{
+"classname" "misc_bigviper"
+"targetname" "a4"
+"origin" "-386 824 -77"
+"angle" "0"
+"speed" "100"
+"accel" "100"
+"height" "64"
+"dmg" "5"
+"health" "60"
+"attenuation" "1"
+"message" "text 4"
+}
+{
+"classname" "misc_deadsoldier"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "21"
+"origin" "-375 835 -86"
+"angle" "90"
+"speed" "200"
+"height" "100"
+"dmg" "40"
+"sounds" "3"
+"distance" "180"
+"mass" "50"
+"attenuation" "1"
+"message" "text 9"
+}
+{
+"classname" "func_object"
+"targetname" "a2"
+"target" "a3"
+"model" "*4"
+"angle" "45"
+"decel" "400"
+"delay" "1"
+"dmg" "1"
+"distance" "180"
+"count" "1"
+"style" "33"
+"attenuation" "2"
+"message" "text 7"
+}
+{
+"classname" "misc_easterchick"
+"targetname" "a1"
+"origin" "-373 866 -83"
+"angle" "-2"
+"accel" "400"
+"decel" "50"
+"wait" "3"
+"lip" "8"
+"height" "100"
+"dmg" "40"
+}
+{
+"classname" "func_plat"
+"targetname" "a2"
+"target" "a3"
+"model" "*21"
+"angle" "-1"
+"speed" "200"
+"wait" "3"
+"distance" "180"
+"random" "1"
+}
+{
+"classname" "target_temp_entity"
+"targetname" "kill"
+"origin" "-360 867 -89"
+"angle" "90"
+"speed" "400"
+"height" "32"
+"dmg" "5"
+"health" "20"
+"sounds" "4"
+"count" "5"
+"style" "20"
+}
+{
+"classname" "misc_easterchick"
+"targetname" "a1"
+"target" "a2"
+"origin" "-377 843 -72"
+"angle" "270"
+"speed" "400"
+"accel" "20"
+"decel" "400"
+"wait" "2"
+"lip" "8"
+"dmg" "40"
+"distance" "90"
+"volume" "0.5"
+}
+{
+"classname" "trigger_multiple"
+"targetname" "a1"
+"spawnflags" "5"
+"model" "*27"
+"angle" "180"
+"speed" "400"
+"accel" "50"
+"wait" "-1"
+"lip" "16"
+"distance" "30"
+"count" "5"
+"mass" "200"
+"message" "text 6"
+}
+{
+"classname" "func_plat"
+"targetname" "a4"
+"spawnflags" "0"
+"model" "*12"
+"angle" "0"
+"accel" "100"
+"wait" "3"
+"height" "100"
+"health" "20"
+"distance" "90"
+"count" "5"
+"volume" "0.5"
+}
+{
+"classname" "misc_gib_head"
+"targetname" "a3"
+"target" "a4"
+"origin" "-383 817 -67"
+"angle" "0"
+"lip" "16"
+"height" "64"
+"dmg" "1"
+"health" "20"
+"distance" "90"
+}
+{
+"classname" "misc_gib_leg"
+"targetname" "a4"
+"origin" "-381 826 -80"
+"angle" "-1"
+"distance" "90"
+"mass" "200"
+"volume" "0.5"
+}
+{
+"classname" "target_earthquake"
+"targetname" "a4"
+"origin" "-361 809 -72"
+"angle" "180"
+"speed" "20"
+"decel" "400"
+"wait" "3"
+"delay" "0.5"
+"sounds" "1"
+"distance" "30"
+"count" "5"
+"random" "1"
+"style" "33"
+"message" "text 2"
+}
+{
+"classname" "light_mine2"
+"targetname" "kill"
+"target" "a2"
+"origin" "-401 832 -86"
+"angle" "-1"
+"decel" "400"
+"sounds" "2"
+"distance" "30"
+"count" "1"
+"mass" "800"
+"volume" "0.5"
+"attenuation" "1"
+"message" "text 1"
+}
+{
+"classname" "misc_gib_leg"
+"targetname" "a2"
+"target" "a3"
+"origin" "-362 808 -100"
+"angle" "-2"
+"speed" "20"
+"accel" "400"
+"wait" "-1"
+"delay" "2"
+"height" "64"
+"mass" "200"
+"attenuation" "1"
+"message" "text 7"
+}
+{
+"classname" "info_player_intermission"
+"targetname" "a3"
+"origin" "-371 852 -66"
+"angle" "90"
+"wait" "2"
+"lip" "16"
+"dmg" "150"
+"sounds" "2"
+"mass" "800"
+"random" "0.5"
+"volume" "1"
+"attenuation" "-1"
+}
+{
+"classname" "func_killbox"
+"targetname" "a1"
+"target" "a2"
+"model" "*8"
+"angle" "-1"
+"speed" "20"
+"lip" "4"
+"height" "32"
+"health" "20"
+"count" "5"
+"mass" "200"
+"attenuation" "2"
+"team" "team2"
+}
+room r04 0
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*2"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "3"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*15"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*26"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "9"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "2"
+"spawnflags" "5"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*2"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*11"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*7"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*10"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*8"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*5"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "37 77 -238"
+"wait" "0"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "30 -125 6"
+"wait" "-1"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "-51 -36 -116"
+"wait" "0"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "-133 -42 275"
+"wait" "-1"
+"pathtarget" "a4"
+"speed" "150"
+}
+{
+"classname" "turret_base"
+"model" "*13"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*7"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "-90 84 70"
+}
+{
+"classname" "target_explosion"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "0"
+"origin" "-410 827 -61"
+"angle" "45"
+"speed" "50"
+"accel" "50"
+"wait" "-1"
+"sounds" "4"
+"distance" "180"
+"count" "5"
+"message" "text 1"
+}
+{
+"classname" "func_explosive"
+"targetname" "a4"
+"spawnflags" "3"
+"model" "*16"
+"angle" "90"
+"speed" "400"
+"decel" "50"
+"lip" "16"
+"distance" "30"
+"count" "1"
+}
+{
+"classname" "trigger_key"
+"targetname" "a4"
+"spawnflags" "0"
+"origin" "-420 809 -82"
+"angle" "90"
+"speed" "50"
+"wait" "3"
+"sounds" "2"
+"count" "5"
+"style" "33"
+"volume" "0.5"
+"attenuation" "3"
+"message" "text 3"
+"item" "key_red_key"
+}
+{
+"classname" "target_blaster"
+"targetname" "a3"
+"spawnflags" "2"
+"origin" "-420 808 -72"
+"angle" "0"
+"speed" "400"
+"decel" "20"
+"wait" "2"
+"distance" "180"
+"count" "5"
+"mass" "50"
+"style" "3"
+"message" "text 4"
+}
+{
+"classname" "target_lightramp"
+"targetname" "a1"
+"origin" "-384 818 -91"
+"angle" "-2"
+"decel" "50"
+"delay" "1"
+"dmg" "40"
+"health" "60"
+"count" "2"
+"mass" "800"
+"random" "1"
+"volume" "0.5"
+"message" "az"
+"speed" "2"
+"target" "lamp"
+}
+{
+"classname" "target_earthquake"
+"targetname" "a4"
+"origin" "-377 841 -70"
+"angle" "180"
+"speed" "200"
+"wait" "-1"
+"health" "20"
+"style" "1"
+}
+{
+"classname" "func_areaportal"
+"targetname" "a1"
+"origin" "-372 804 -83"
+"angle" "-1"
+"speed" "20"
+"accel" "400"
+"dmg" "1"
+"health" "20"
+"sounds" "1"
+"distance" "30"
+"style" "1"
+"attenuation" "2"
+}
+{
+"classname" "info_player_intermission"
+"targetname" "kill"
+"target" "a3"
+"origin" "-379 870 -80"
+"angle" "180"
+"wait" "1"
+"delay" "2"
+"dmg" "1"
+"health" "60"
+"style" "33"
+"message" "text 9"
+}
+{
+"classname" "trigger_monsterjump"
+"targetname" "a3"
+"target" "a4"
+"model" "*10"
+"angle" "180"
+"speed" "50"
+"decel" "50"
+"wait" "3"
+"height" "100"
+"dmg" "5"
+"distance" "30"
+"count" "2"
+"style" "1"
+"message" "text 6"
+}
+{
+"classname" "misc_gib_arm"
+"targetname" "a2"
+"target" "a3"
+"origin" "-413 855 -79"
+"angle" "-1"
+"speed" "100"
+"accel" "20"
+"wait" "3"
+"height" "64"
+"dmg" "5"
+"sounds" "3"
+"random" "1"
+"volume" "0.5"
+"attenuation" "1"
+}
+{
+"classname" "misc_satellite_dish"
+"targetname" "a1"
+"target" "a2"
+"origin" "-408 838 -61"
+"angle" "-1"
+"speed" "200"
+"wait" "1"
+"delay" "2"
+"height" "100"
+"dmg" "5"
+"distance" "180"
+}
+{
+"classname" "target_splash"
+"targetname" "a4"
+"origin" "-381 855 -84"
+"angle" "-1"
+"wait" "1"
+"distance" "90"
+"mass" "800"
+}
+{
+"classname" "target_temp_entity"
+"targetname" "a1"
+"origin" "-407 811 -86"
+"angle" "45"
+"wait" "2"
+"lip" "4"
+"dmg" "1"
+"health" "60"
+"count" "1"
+"mass" "800"
+"random" "0.5"
+"style" "20"
+}
+{
+"classname" "target_help"
+"targetname" "a4"
+"origin" "-378 861 -62"
+"angle" "0"
+"speed" "50"
+"wait" "-1"
+"lip" "8"
+"sounds" "2"
+"mass" "200"
+"style" "3"
+"attenuation" "-1"
+"message" "go on"
+}
+{
+"classname" "func_door"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "54"
+"model" "*28"
+"angle" "270"
+"accel" "400"
+"dmg" "150"
+"sounds" "1"
+"mass" "800"
+"style" "33"
+"volume" "0.5"
+}
+{
+"classname" "misc_easterchick"
+"targetname" "kill"
+"target" "a4"
+"origin" "-397 836 -92"
+"angle" "-2"
+"wait" "1"
+"height" "64"
+"dmg" "150"
+"distance" "180"
+"count" "1"
+"message" "text 7"
+}
+{
+"classname" "func_areaportal"
+"targetname" "a4"
+"origin" "-399 836 -78"
+"angle" "90"
+"speed" "200"
+"decel" "20"
+"wait" "-1"
+"height" "64"
+"dmg" "150"
+"count" "2"
+"message" "text 2"
+"style" "3"
+}
+{
+"classname" "func_door_secret"
+"targetname" "a2"
+"target" "a3"
+"model" "*14"
+"angle" "-2"
+"speed" "20"
+"decel" "100"
+"wait" "3"
+"delay" "2"
+"count" "2"
+"attenuation" "-1"
+}
+{
+"classname" "func_rotating"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "40"
+"model" "*27"
+"angle" "45"
+"speed" "400"
+"wait" "3"
+"lip" "4"
+"height" "100"
+"dmg" "40"
+"sounds" "4"
+"distance" "180"
+"mass" "50"
+"message" "text 6"
+}
+{
+"classname" "misc_bigviper"
+"targetname" "a2"
+"target" "a3"
+"origin" "-371 846 -69"
+"angle" "45"
+"speed" "200"
+"decel" "20"
+"lip" "16"
+"dmg" "5"
+"distance" "180"
+"count" "5"
+"random" "1"
+}
+{
+"classname" "target_secret"
+"targetname" "a4"
+"origin" "-402 836 -61"
+"angle" "45"
+"accel" "100"
+"decel" "100"
+"message" "text 7"
+"killtarget" "kill"
+}
+{
+"classname" "func_rotating"
+"targetname" "a1"
+"spawnflags" "127"
+"model" "*34"
+"angle" "-2"
+"speed" "50"
+"dmg" "1"
+"count" "5"
+"style" "33"
+"volume" "1"
+}
+room r05 1
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*23"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "1"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*1"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*20"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "97"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "1"
+"spawnflags" "5"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*23"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*11"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*10"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*7"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*26"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*23"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-127 140 95"
+"wait" "-1"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "-68 -113 18"
+"wait" "1"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "-181 66 -110"
+"wait" "-1"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "202 227 87"
+"wait" "1"
+}
+{
+"classname" "turret_base"
+"model" "*34"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*8"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "45 7 -9"
+}
+{
+"classname" "target_crosslevel_trigger"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "95"
+"origin" "-400 854 -72"
+"angle" "270"
+"speed" "50"
+"decel" "20"
+"wait" "2"
+"lip" "8"
+"dmg" "1"
+"distance" "180"
+"count" "1"
+"random" "0.5"
+"style" "1"
+"attenuation" "1"
+}
+{
+"classname" "func_water"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "1"
+"model" "*1"
+"angle" "90"
+"speed" "50"
+"wait" "3"
+"sounds" "2"
+"distance" "90"
+"count" "1"
+"mass" "200"
+"volume" "0.5"
+"message" "text 1"
+}
+{
+"classname" "func_killbox"
+"targetname" "a3"
+"model" "*29"
+"angle" "45"
+"speed" "200"
+"accel" "20"
+"decel" "50"
+"wait" "3"
+"lip" "4"
+"height" "32"
+"dmg" "150"
+"count" "2"
+"message" "text 6"
+}
+{
+"classname" "trigger_multiple"
+"targetname" "a1"
+"spawnflags" "0"
+"model" "*7"
+"angle" "90"
+"speed" "400"
+"wait" "3"
+"lip" "16"
+"dmg" "5"
+"count" "1"
+"mass" "200"
+"volume" "1"
+"attenuation" "3"
+}
+{
+"classname" "misc_satellite_dish"
+"targetname" "a3"
+"target" "a4"
+"origin" "-381 801 -85"
+"angle" "-1"
+"speed" "200"
+"accel" "400"
+"sounds" "4"
+"distance" "90"
+"attenuation" "3"
+"message" "text 9"
+}
+{
+"classname" "func_wall"
+"targetname" "a3"
+"target" "a4"
+"model" "*4"
+"angle" "270"
+"speed" "400"
+"accel" "20"
+"decel" "400"
+"wait" "-1"
+"dmg" "5"
+"health" "20"
+"distance" "90"
+"count" "5"
+"mass" "800"
+"volume" "1"
+"attenuation" "3"
+}
+{
+"classname" "func_plat"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "1"
+"model" "*22"
+"angle" "45"
+"decel" "50"
+"wait" "3"
+"lip" "16"
+"dmg" "150"
+"mass" "800"
+"attenuation" "-1"
+}
+{
+"classname" "target_explosion"
+"targetname" "kill"
+"target" "a4"
+"origin" "-383 824 -87"
+"angle" "45"
+"speed" "50"
+"wait" "3"
+"height" "100"
+"sounds" "2"
+"distance" "30"
+"count" "1"
+"volume" "0.5"
+"attenuation" "3"
+}
+{
+"classname" "func_explosive"
+"targetname" "a4"
+"spawnflags" "0"
+"model" "*32"
+"angle" "180"
+"speed" "400"
+"wait" "3"
+"height" "32"
+"dmg" "150"
+"sounds" "3"
+"distance" "180"
+"count" "5"
+"random" "1"
+"style" "3"
+"message" "text 7"
+}
+{
+"classname" "info_null"
+"targetname" "a4"
+"origin" "-403 830 -64"
+"angle" "-2"
+"speed" "400"
+"accel" "50"
+"height" "32"
+"dmg" "5"
+"health" "60"
+"sounds" "3"
+"mass" "800"
+"random" "0.5"
+"volume" "1"
+"attenuation" "-1"
+}
+{
+"classname" "func_object"
+"targetname" "a4"
+"model" "*19"
+"angle" "45"
+"speed" "400"
+"accel" "20"
+"wait" "3"
+"dmg" "150"
+"count" "1"
+"attenuation" "2"
+}
+{
+"classname" "target_spawner"
+"targetname" "a4"
+"origin" "-415 836 -84"
+"angle" "-2"
+"speed" "200"
+"decel" "400"
+"wait" "-1"
+"sounds" "1"
+"count" "5"
+"mass" "800"
+"volume" "1"
+"target" "item_health"
+}
+{
+"classname" "func_door"
+"targetname" "a4"
+"model" "*3"
+"angle" "-1"
+"decel" "100"
+"wait" "2"
+"lip" "16"
+"dmg" "5"
+"health" "60"
+"distance" "30"
+"mass" "200"
+"volume" "1"
+"killtarget" "kill"
+}
+{
+"classname" "misc_easterchick"
+"targetname" "a1"
+"target" "a2"
+"origin" "-416 869 -92"
+"angle" "270"
+"accel" "400"
+"wait" "1"
+"lip" "8"
+"dmg" "40"
+"health" "60"
+"sounds" "4"
+"distance" "180"
+"message" "text 1"
+}
+{
+"classname" "func_button"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "0"
+"model" "*13"
+"angle" "90"
+"speed" "50"
+"decel" "20"
+"lip" "4"
+"dmg" "150"
+"sounds" "3"
+"mass" "50"
+"random" "1"
+"style" "1"
+}
+{
+"classname" "target_splash"
+"targetname" "a3"
+"target" "a4"
+"origin" "-394 827 -76"
+"angle" "45"
+"speed" "100"
+"accel" "400"
+"wait" "3"
+"lip" "4"
+"height" "100"
+"dmg" "150"
+"health" "60"
+"sounds" "1"
+"distance" "30"
+"mass" "50"
+"volume" "1"
+}
+{
+"classname" "target_temp_entity"
+"targetname" "a3"
+"target" "a4"
+"origin" "-374 826 -100"
+"angle" "0"
+"decel" "50"
+"wait" "2"
+"lip" "8"
+"dmg" "40"
+"distance" "30"
+"count" "1"
+"style" "5"
+"message" "text 6"
+}
+{
+"classname" "misc_deadsoldier"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "61"
+"origin" "-380 840 -70"
+"angle" "45"
+"accel" "20"
+"wait" "2"
+"health" "60"
+"attenuation" "1"
+}
+{
+"classname" "misc_satellite_dish"
+"targetname" "a2"
+"target" "a3"
+"origin" "-390 838 -68"
+"angle" "90"
+"speed" "200"
+"decel" "50"
+"wait" "3"
+"dmg" "40"
+"sounds" "4"
+"distance" "30"
+"mass" "200"
+"random" "1"
+"style" "1"
+"attenuation" "2"
+"message" "text 8"
+}
+{
+"classname" "trigger_hurt"
+"targetname" "a1"
+"model" "*6"
+"angle" "180"
+"speed" "20"
+"wait" "1"
+"dmg" "150"
+"health" "60"
+"count" "1"
+"volume" "0.5"
+"attenuation" "-1"
+}
+{
+"classname" "misc_bigviper"
+"targetname" "a1"
+"target" "a2"
+"origin" "-386 853 -93"
+"angle" "45"
+"wait" "3"
+"dmg" "150"
+"distance" "30"
+"attenuation" "1"
+}
+{
+"classname" "trigger_multiple"
+"targetname" "a1"
+"target" "a2"
+"model" "*11"
+"angle" "180"
+"delay" "1"
+"lip" "16"
+"sounds" "3"
+"distance" "180"
+"random" "0.5"
+"style" "33"
+}
+room r06 3
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*31"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "0"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*34"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*31"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "67"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "0"
+"spawnflags" "6"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*32"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*24"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*28"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*29"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*19"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*15"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "179 -16 195"
+"wait" "0"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "59 -224 -6"
+"wait" "1"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "-157 143 -213"
+"wait" "0"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "82 152 266"
+"wait" "1"
+}
+{
+"classname" "turret_base"
+"model" "*28"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*16"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "-61 -64 25"
+}
+{
+"classname" "trigger_once"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "3"
+"model" "*14"
+"angle" "180"
+"speed" "400"
+"accel" "400"
+"delay" "2"
+"lip" "8"
+"dmg" "1"
+"distance" "180"
+"style" "1"
+"attenuation" "1"
+}
+{
+"classname" "misc_gib_leg"
+"targetname" "a1"
+"target" "a2"
+"origin" "-373 839 -83"
+"angle" "-1"
+"decel" "50"
+"wait" "2"
+"lip" "4"
+"dmg" "5"
+"health" "60"
+"sounds" "2"
+"mass" "200"
+"random" "0.5"
+"message" "text 4"
+}
+{
+"classname" "info_notnull"
+"targetname" "a3"
+"target" "a4"
+"origin" "-394 806 -78"
+"angle" "0"
+"wait" "2"
+"sounds" "3"
+"distance" "180"
+"style" "3"
+}
+{
+"classname" "misc_gib_leg"
+"targetname" "kill"
+"target" "a4"
+"origin" "-401 820 -77"
+"angle" "-2"
+"speed" "200"
+"lip" "16"
+"dmg" "150"
+"sounds" "3"
+"distance" "30"
+"random" "1"
+"attenuation" "2"
+"message" "text 8"
+}
+{
+"classname" "item_health"
+"targetname" "kill"
+"origin" "-415 851 -83"
+"angle" "90"
+"speed" "50"
+"wait" "1"
+"sounds" "2"
+"count" "5"
+"style" "1"
+}
+{
+"classname" "target_explosion"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "0"
+"origin" "-399 844 -76"
+"angle" "90"
+"speed" "20"
+"height" "32"
+"dmg" "150"
+"random" "0.5"
+}
+{
+"classname" "func_water"
+"targetname" "a2"
+"spawnflags" "0"
+"model" "*6"
+"angle" "90"
+"wait" "2"
+"lip" "4"
+"health" "20"
+"distance" "180"
+"attenuation" "-1"
+}
+{
+"classname" "target_splash"
+"targetname" "a1"
+"target" "a2"
+"origin" "-360 829 -89"
+"angle" "0"
+"speed" "400"
+"accel" "50"
+"wait" "3"
+"lip" "16"
+"dmg" "5"
+"sounds" "3"
+"distance" "90"
+"mass" "50"
+}
+{
+"classname" "func_conveyor"
+"targetname" "kill"
+"target" "a2"
+"model" "*23"
+"angle" "-1"
+"accel" "100"
+"wait" "2"
+"distance" "180"
+"mass" "50"
+"style" "1"
+"attenuation" "1"
+}
+{
+"classname" "func_door_secret"
+"targetname" "kill"
+"target" "a2"
+"spawnflags" "3"
+"model" "*27"
+"angle" "180"
+"delay" "1"
+"dmg" "5"
+"distance" "90"
+}
+{
+"classname" "func_wall"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "19"
+"model" "*13"
+"angle" "45"
+"speed" "50"
+"wait" "-1"
+"height" "100"
+"health" "20"
+"distance" "30"
+"mass" "200"
+}
+{
+"classname" "func_water"
+"targetname" "kill"
+"model" "*10"
+"angle" "90"
+"wait" "-1"
+"lip" "8"
+"height" "64"
+"count" "2"
+"style" "1"
+}
+{
+"classname" "trigger_always"
+"targetname" "a1"
+"target" "a2"
+"origin" "-394 800 -74"
+"angle" "90"
+"speed" "50"
+"accel" "400"
+"lip" "16"
+"count" "5"
+"random" "1"
+"style" "33"
+}
+{
+"classname" "target_spawner"
+"targetname" "a2"
+"target" "misc_explobox"
+"origin" "-366 803 -91"
+"angle" "45"
+"speed" "400"
+"wait" "2"
+"lip" "8"
+"dmg" "40"
+"distance" "180"
+"mass" "200"
+"random" "0.5"
+"style" "33"
+}
+{
+"classname" "misc_eastertank"
+"targetname" "a2"
+"target" "a3"
+"origin" "-383 867 -96"
+"angle" "45"
+"speed" "400"
+"decel" "400"
+"wait" "-1"
+"health" "60"
+"sounds" "1"
+"distance" "180"
+"count" "5"
+"mass" "50"
+}
+{
+"classname" "target_splash"
+"targetname" "a2"
+"origin" "-403 843 -70"
+"angle" "180"
+"wait" "3"
+"lip" "8"
+"count" "1"
+"mass" "50"
+"random" "1"
+"message" "text 2"
+}
+{
+"classname" "func_conveyor"
+"targetname" "a3"
+"target" "a4"
+"model" "*7"
+"angle" "90"
+"delay" "0.5"
+"dmg" "40"
+"sounds" "3"
+"distance" "180"
+"count" "1"
+"style" "33"
+"message" "text 4"
+}
+{
+"classname" "func_door"
+"targetname" "a3"
+"spawnflags" "92"
+"model" "*20"
+"angle" "45"
+"decel" "50"
+"wait" "1"
+"dmg" "40"
+"distance" "180"
+"style" "3"
+"attenuation" "2"
+"team" "team2"
+}
+{
+"classname" "trigger_always"
+"targetname" "a2"
+"origin" "-406 812 -84"
+"angle" "90"
+"speed" "100"
+"wait" "-1"
+"lip" "4"
+"height" "100"
+"distance" "30"
+"volume" "0.5"
+"attenuation" "-1"
+}
+{
+"classname" "func_timer"
+"targetname" "a4"
+"origin" "-389 813 -82"
+"angle" "-1"
+"speed" "20"
+"accel" "100"
+"decel" "100"
+"wait" "1"
+"height" "100"
+"dmg" "150"
+"distance" "30"
+"style" "33"
+"attenuation" "1"
+}
+{
+"classname" "monster_commander_body"
+"targetname" "a4"
+"origin" "-384 846 -86"
+"angle" "270"
+"speed" "200"
+"accel" "400"
+"delay" "0.5"
+"lip" "4"
+"health" "60"
+"distance" "180"
+"volume" "0.5"
+"attenuation" "1"
+}
+{
+"classname" "func_door"
+"targetname" "a2"
+"target" "a3"
+"model" "*23"
+"angle" "-2"
+"speed" "50"
+"accel" "50"
+"lip" "8"
+"height" "100"
+"dmg" "150"
+"sounds" "3"
+"distance" "90"
+"count" "2"
+"random" "1"
+"volume" "0.5"
+}
+room r07 4
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*16"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "6"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*31"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*20"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "69"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "2"
+"spawnflags" "2"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*17"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*19"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*3"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*18"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*21"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*13"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-109 -102 -144"
+"wait" "0"
+"pathtarget" "a4"
+"speed" "150"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "-136 -236 204"
+"wait" "0"
+"pathtarget" "a4"
+"speed" "150"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "-52 -21 132"
+"wait" "-1"
+"speed" "150"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "109 -2 5"
+"wait" "0"
+}
+{
+"classname" "turret_base"
+"model" "*20"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*11"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "-41 -44 45"
+}
+{
+"classname" "trigger_push"
+"targetname" "a4"
+"spawnflags" "1"
+"model" "*22"
+"angle" "-1"
+"speed" "400"
+"decel" "400"
+"delay" "2"
+"dmg" "150"
+"count" "2"
+"mass" "800"
+"message" "text 7"
+}
+{
+"classname" "trigger_relay"
+"targetname" "a4"
+"origin" "-375 857 -74"
+"angle" "90"
+"decel" "50"
+"wait" "1"
+"height" "64"
+"health" "20"
+"sounds" "3"
+"distance" "90"
+"count" "1"
+"volume" "0.5"
+"attenuation" "-1"
+"message" "text 3"
+}
+{
+"classname" "target_temp_entity"
+"targetname" "a4"
+"origin" "-374 801 -89"
+"angle" "-2"
+"decel" "100"
+"wait" "3"
+"lip" "4"
+"dmg" "150"
+"distance" "180"
+"style" "7"
+}
+{
+"classname" "func_rotating"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "192"
+"model" "*28"
+"angle" "90"
+"speed" "20"
+"accel" "400"
+"decel" "100"
+"height" "100"
+"health" "20"
+"distance" "180"
+"count" "1"
+"mass" "200"
+"random" "1"
+"message" "text 9"
+}
+{
+"classname" "light_mine1"
+"targetname" "a4"
+"origin" "-364 861 -74"
+"angle" "90"
+"wait" "2"
+"delay" "0.5"
+"lip" "16"
+"health" "60"
+"distance" "180"
+"mass" "200"
+"random" "1"
+"volume" "1"
+}
+{
+"classname" "trigger_once"
+"targetname" "a1"
+"target" "a2"
+"model" "*11"
+"angle" "-2"
+"dmg" "150"
+"health" "20"
+"count" "1"
+"mass" "200"
+"message" "text 2"
+}
+{
+"classname" "trigger_counter"
+"targetname" "kill"
+"spawnflags" "1"
+"origin" "-416 858 -84"
+"angle" "0"
+"speed" "200"
+"decel" "400"
+"wait" "-1"
+"height" "100"
+"health" "60"
+"sounds" "2"
+"distance" "30"
+"mass" "800"
+}
+{
+"classname" "target_crosslevel_trigger"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "80"
+"origin" "-383 866 -72"
+"angle" "-2"
+"accel" "100"
+"decel" "50"
+"wait" "2"
+"lip" "16"
+"distance" "90"
+"random" "1"
+}
+{
+"classname" "func_plat"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "1"
+"model" "*2"
+"angle" "90"
+"speed" "50"
+"accel" "50"
+"decel" "100"
+"height" "64"
+"count" "1"
+"mass" "800"
+"style" "3"
+"team" "team1"
+}
+{
+"classname" "target_crosslevel_trigger"
+"targetname" "a2"
+"spawnflags" "248"
+"origin" "-417 852 -71"
+"angle" "-2"
+"accel" "50"
+"decel" "400"
+"wait" "3"
+"lip" "4"
+"height" "64"
+"dmg" "1"
+"sounds" "1"
+"distance" "90"
+"mass" "800"
+"random" "0.5"
+"volume" "1"
+"attenuation" "2"
+}
+{
+"classname" "misc_satellite_dish"
+"targetname" "a2"
+"origin" "-417 800 -72"
+"angle" "-2"
+"speed" "20"
+"accel" "400"
+"wait" "1"
+"dmg" "5"
+"health" "20"
+"mass" "800"
+"volume" "0.5"
+"message" "text 9"
+}
+{
+"classname" "trigger_gravity"
+"targetname" "a3"
+"target" "a4"
+"model" "*32"
+"angle" "180"
+"accel" "20"
+"dmg" "5"
+"health" "60"
+"mass" "50"
+"gravity" "0.5"
+}
+{
+"classname" "misc_eastertank"
+"targetname" "a2"
+"origin" "-384 812 -89"
+"angle" "-2"
+"accel" "100"
+"lip" "16"
+"dmg" "5"
+"mass" "200"
+"volume" "0.5"
+}
+{
+"classname" "func_conveyor"
+"targetname" "a2"
+"model" "*34"
+"angle" "90"
+"speed" "200"
+"wait" "3"
+"height" "64"
+"sounds" "1"
+"distance" "90"
+"count" "2"
+"attenuation" "2"
+}
+{
+"classname" "misc_gib_arm"
+"targetname" "a4"
+"origin" "-371 800 -79"
+"angle" "180"
+"accel" "100"
+"wait" "-1"
+"height" "64"
+"mass" "200"
+"volume" "1"
+"message" "text 1"
+}
+{
+"classname" "target_help"
+"targetname" "a4"
+"origin" "-420 879 -74"
+"angle" "90"
+"speed" "50"
+"accel" "100"
+"decel" "20"
+"wait" "-1"
+"height" "32"
+"dmg" "40"
+"health" "60"
+"distance" "180"
+"random" "1"
+"volume" "0.5"
+"message" "go on"
+}
+{
+"classname" "misc_gib_leg"
+"targetname" "a3"
+"origin" "-379 863 -88"
+"angle" "-2"
+"decel" "20"
+"lip" "8"
+"dmg" "5"
+"sounds" "4"
+"mass" "800"
+"style" "3"
+}
+{
+"classname" "light_mine1"
+"targetname" "a3"
+"origin" "-400 841 -72"
+"angle" "270"
+"wait" "-1"
+"height" "32"
+"health" "20"
+}
+{
+"classname" "func_conveyor"
+"targetname" "a1"
+"spawnflags" "1"
+"model" "*21"
+"angle" "180"
+"speed" "50"
+"accel" "400"
+"decel" "20"
+"wait" "3"
+"height" "32"
+"distance" "180"
+"mass" "800"
+"message" "text 9"
+}
+{
+"classname" "light_mine1"
+"targetname" "a4"
+"origin" "-370 828 -71"
+"angle" "180"
+"speed" "400"
+"delay" "2"
+"lip" "16"
+"distance" "180"
+"mass" "200"
+"style" "33"
+}
+{
+"classname" "func_explosive"
+"targetname" "a1"
+"spawnflags" "4"
+"model" "*23"
+"angle" "-2"
+"speed" "50"
+"accel" "50"
+"sounds" "4"
+}
+{
+"classname" "misc_gib_arm"
+"targetname" "a2"
+"target" "a3"
+"origin" "-360 876 -93"
+"angle" "270"
+"wait" "2"
+"dmg" "40"
+"distance" "90"
+"count" "5"
+"random" "0.5"
+"volume" "1"
+"attenuation" "1"
+}
+room r08 0
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*9"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "1"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*25"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*18"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "17"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "0"
+"spawnflags" "9"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*14"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*12"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*13"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*21"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*13"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*8"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-106 -214 272"
+"wait" "-1"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "99 -82 -244"
+"wait" "-1"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "39 -58 -94"
+"wait" "-1"
+"pathtarget" "a4"
+"speed" "150"
+"spawnflags" "1"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "277 -186 115"
+"wait" "0"
+"speed" "150"
+}
+{
+"classname" "turret_base"
+"model" "*29"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*1"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "-10 100 98"
+}
+{
+"classname" "misc_easterchick"
+"targetname" "a2"
+"target" "a3"
+"origin" "-379 819 -97"
+"angle" "180"
+"accel" "50"
+"decel" "20"
+"wait" "2"
+"delay" "2"
+"lip" "16"
+"distance" "90"
+"count" "2"
+"mass" "50"
+"random" "0.5"
+"volume" "1"
+"attenuation" "3"
+"message" "text 2"
+}
+{
+"classname" "misc_banner"
+"targetname" "kill"
+"target" "a2"
+"origin" "-379 864 -94"
+"angle" "270"
+"speed" "100"
+"wait" "3"
+"distance" "180"
+"mass" "200"
+"style" "3"
+"attenuation" "3"
+}
+{
+"classname" "light_mine1"
+"targetname" "a4"
+"origin" "-386 880 -61"
+"angle" "180"
+"speed" "200"
+"wait" "3"
+"height" "32"
+"dmg" "1"
+"count" "1"
+"mass" "50"
+"random" "0.5"
+}
+{
+"classname" "monster_commander_body"
+"targetname" "a3"
+"origin" "-408 832 -98"
+"angle" "270"
+"accel" "400"
+"decel" "20"
+"delay" "0.5"
+"lip" "4"
+"distance" "90"
+}
+{
+"classname" "target_help"
+"targetname" "a3"
+"spawnflags" "1"
+"origin" "-389 832 -64"
+"angle" "180"
+"accel" "20"
+"dmg" "40"
+"health" "20"
+"distance" "90"
+"message" "go on"
+}
+{
+"classname" "info_null"
+"targetname" "a4"
+"origin" "-379 840 -61"
+"angle" "90"
+"speed" "20"
+"wait" "1"
+"count" "2"
+"style" "1"
+"volume" "0.5"
+"attenuation" "2"
+}
+{
+"classname" "light_mine2"
+"targetname" "a2"
+"target" "a3"
+"origin" "-363 863 -83"
+"angle" "45"
+"accel" "20"
+"wait" "-1"
+"lip" "16"
+"dmg" "5"
+"sounds" "4"
+"style" "33"
+"volume" "1"
+}
+{
+"classname" "target_splash"
+"targetname" "a3"
+"target" "a4"
+"origin" "-387 861 -90"
+"angle" "-1"
+"speed" "200"
+"wait" "3"
+"dmg" "150"
+"health" "60"
+"sounds" "2"
+"count" "1"
+"message" "text 5"
+}
+{
+"classname" "func_rotating"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "26"
+"model" "*23"
+"angle" "0"
+"speed" "20"
+"height" "64"
+"dmg" "150"
+"health" "20"
+"count" "1"
+"attenuation" "3"
+}
+{
+"classname" "func_areaportal"
+"targetname" "a3"
+"target" "a4"
+"origin" "-411 841 -92"
+"angle" "-2"
+"decel" "50"
+"wait" "1"
+"lip" "16"
+"mass" "200"
+"style" "1"
+}
+{
+"classname" "target_crosslevel_trigger"
+"targetname" "a4"
+"spawnflags" "105"
+"origin" "-384 844 -74"
+"angle" "45"
+"wait" "-1"
+"height" "32"
+"dmg" "150"
+"count" "2"
+"mass" "800"
+"random" "0.5"
+"attenuation" "2"
+"message" "text 1"
+}
+{
+"classname" "trigger_relay"
+"targetname" "a2"
+"target" "a3"
+"origin" "-372 849 -92"
+"angle" "0"
+"speed" "100"
+"accel" "400"
+"decel" "20"
+"wait" "1"
+"count" "2"
+"random" "1"
+"volume" "0.5"
+"message" "text 6"
+}
+{
+"classname" "target_splash"
+"targetname" "a3"
+"target" "a4"
+"origin" "-396 846 -74"
+"angle" "45"
+"decel" "400"
+"delay" "0.5"
+"dmg" "5"
+"distance" "180"
+"count" "5"
+"random" "1"
+}
+{
+"classname" "func_rotating"
+"targetname" "a1"
+"model" "*8"
+"angle" "90"
+"decel" "100"
+"height" "32"
+"health" "20"
+"style" "33"
+"volume" "1"
+"attenuation" "1"
+}
+{
+"classname" "item_health_small"
+"targetname" "a1"
+"target" "a2"
+"origin" "-412 846 -99"
+"angle" "-1"
+"speed" "100"
+"lip" "4"
+"mass" "800"
+}
+{
+"classname" "func_areaportal"
+"targetname" "a1"
+"target" "a2"
+"origin" "-368 824 -82"
+"angle" "-2"
+"accel" "50"
+"decel" "100"
+"dmg" "1"
+"count" "5"
+"random" "1"
+"volume" "1"
+"attenuation" "3"
+"style" "2"
+}
+{
+"classname" "misc_satellite_dish"
+"targetname" "a3"
+"target" "a4"
+"origin" "-396 806 -85"
+"angle" "45"
+"decel" "400"
+"dmg" "150"
+"sounds" "3"
+"count" "1"
+"mass" "800"
+"random" "0.5"
+"volume" "0.5"
+"attenuation" "3"
+"message" "text 5"
+}
+{
+"classname" "target_blaster"
+"targetname" "a1"
+"spawnflags" "3"
+"origin" "-393 807 -67"
+"angle" "90"
+"lip" "8"
+"sounds" "2"
+"distance" "90"
+"count" "2"
+"mass" "50"
+"volume" "1"
+"message" "text 1"
+}
+{
+"classname" "misc_satellite_dish"
+"targetname" "a1"
+"origin" "-406 856 -95"
+"angle" "90"
+"speed" "400"
+"accel" "20"
+"decel" "50"
+"wait" "-1"
+"health" "20"
+"sounds" "1"
+"distance" "180"
+"mass" "200"
+}
+{
+"classname" "target_temp_entity"
+"targetname" "a3"
+"origin" "-371 800 -60"
+"angle" "180"
+"speed" "20"
+"wait" "-1"
+"dmg" "5"
+"sounds" "4"
+"distance" "180"
+"count" "2"
+"message" "text 1"
+"style" "5"
+}
+{
+"classname" "misc_deadsoldier"
+"targetname" "a4"
+"origin" "-380 813 -96"
+"angle" "-2"
+"speed" "200"
+"wait" "3"
+"dmg" "1"
+"sounds" "4"
+"count" "5"
+"style" "1"
+"attenuation" "2"
+}
+{
+"classname" "target_speaker"
+"targetname" "a4"
+"spawnflags" "7"
+"origin" "-380 808 -63"
+"angle" "-1"
+"speed" "200"
+"accel" "20"
+"decel" "50"
+"wait" "2"
+"lip" "8"
+"dmg" "40"
+"health" "60"
+"noise" "world/drip_amb"
+}
+room r09 1
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*18"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "3"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*30"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*29"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "33"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "0"
+"spawnflags" "6"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*33"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*32"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*20"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*34"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*6"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*16"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "161 218 -19"
+"wait" "-1"
+"speed" "150"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "15 261 228"
+"wait" "1"
+"pathtarget" "a4"
+"speed" "150"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "-292 45 -93"
+"wait" "0"
+"speed" "150"
+"spawnflags" "1"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "156 -153 133"
+"wait" "1"
+"pathtarget" "a4"
+"speed" "150"
+}
+{
+"classname" "turret_base"
+"model" "*2"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*26"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "-1 62 23"
+}
+{
+"classname" "info_null"
+"targetname" "a1"
+"target" "a2"
+"origin" "-398 875 -70"
+"angle" "-1"
+"random" "0.5"
+"volume" "0.5"
+"attenuation" "2"
+}
+{
+"classname" "monster_commander_body"
+"targetname" "a3"
+"target" "a4"
+"origin" "-404 854 -71"
+"angle" "270"
+"speed" "200"
+"accel" "20"
+"dmg" "1"
+"sounds" "2"
+"distance" "180"
+"count" "1"
+"random" "1"
+"style" "1"
+"volume" "0.5"
+"attenuation" "1"
+"message" "text 7"
+}
+{
+"classname" "light_mine2"
+"targetname" "a3"
+"origin" "-419 832 -86"
+"angle" "-2"
+"speed" "100"
+"decel" "400"
+"wait" "-1"
+"height" "32"
+"dmg" "40"
+"health" "20"
+"count" "2"
+"attenuation" "2"
+}
+{
+"classname" "func_door"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "67"
+"model" "*34"
+"angle" "90"
+"speed" "20"
+"accel" "400"
+"delay" "2"
+"height" "100"
+"mass" "50"
+"random" "0.5"
+"volume" "0.5"
+"attenuation" "2"
+"message" "text 2"
+}
+{
+"classname" "func_areaportal"
+"targetname" "a1"
+"target" "a2"
+"origin" "-417 831 -68"
+"angle" "0"
+"decel" "400"
+"lip" "8"
+"dmg" "5"
+"health" "20"
+"random" "1"
+"style" "2"
+}
+{
+"classname" "item_health_small"
+"targetname" "a1"
+"target" "a2"
+"origin" "-375 840 -95"
+"angle" "270"
+"speed" "100"
+"accel" "20"
+"decel" "20"
+"wait" "2"
+"dmg" "40"
+"mass" "50"
+"random" "1"
+}
+{
+"classname" "trigger_monsterjump"
+"targetname" "a3"
+"target" "a4"
+"model" "*14"
+"angle" "180"
+"speed" "20"
+"accel" "20"
+"delay" "0.5"
+"lip" "16"
+"height" "100"
+"dmg" "150"
+"health" "60"
+"random" "1"
+"volume" "1"
+}
+{
+"classname" "misc_easterchick"
+"targetname" "kill"
+"target" "a2"
+"origin" "-398 879 -73"
+"angle" "270"
+"speed" "100"
+"accel" "400"
+"decel" "400"
+"wait" "2"
+"distance" "30"
+"count" "2"
+"random" "1"
+"style" "1"
+"attenuation" "2"
+"killtarget" "kill"
+}
+{
+"classname" "func_button"
+"targetname" "a3"
+"model" "*17"
+"angle" "45"
+"speed" "20"
+"wait" "1"
+"height" "64"
+"sounds" "2"
+"distance" "90"
+"mass" "200"
+"random" "0.5"
+"message" "text 5"
+}
+{
+"classname" "misc_gib_head"
+"targetname" "a4"
+"origin" "-401 806 -62"
+"angle" "45"
+"decel" "20"
+"wait" "3"
+"height" "32"
+"dmg" "40"
+"health" "60"
+}
+{
+"classname" "misc_easterchick"
+"targetname" "a3"
+"target" "a4"
+"origin" "-375 805 -62"
+"angle" "180"
+"wait" "-1"
+"height" "64"
+"dmg" "1"
+"health" "60"
+"sounds" "1"
+"distance" "180"
+"message" "text 7"
+}
+{
+"classname" "func_timer"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "1"
+"origin" "-383 842 -80"
+"angle" "45"
+"speed" "200"
+"delay" "0.5"
+"dmg" "1"
+"style" "33"
+"volume" "0.5"
+"attenuation" "3"
+"message" "text 6"
+"wait" "1"
+}
+{
+"classname" "light_mine2"
+"targetname" "a4"
+"origin" "-404 814 -100"
+"angle" "-2"
+"accel" "50"
+"wait" "-1"
+"lip" "4"
+"height" "64"
+"dmg" "40"
+"mass" "800"
+}
+{
+"classname" "func_conveyor"
+"targetname" "a4"
+"model" "*6"
+"angle" "270"
+"speed" "200"
+"dmg" "40"
+"count" "2"
+"mass" "50"
+"attenuation" "2"
+"message" "text 6"
+}
+{
+"classname" "misc_satellite_dish"
+"targetname" "a3"
+"origin" "-412 865 -86"
+"angle" "-2"
+"delay" "0.5"
+"height" "64"
+"dmg" "40"
+"distance" "180"
+"volume" "1"
+}
+{
+"classname" "trigger_monsterjump"
+"targetname" "a4"
+"model" "*14"
+"angle" "270"
+"dmg" "1"
+"health" "20"
+"message" "text 5"
+}
+{
+"classname" "target_secret"
+"targetname" "a4"
+"origin" "-381 856 -96"
+"angle" "-1"
+"decel" "50"
+"dmg" "1"
+"count" "1"
+"style" "1"
+"volume" "0.5"
+}
+{
+"classname" "target_spawner"
+"targetname" "a3"
+"target" "misc_explobox"
+"origin" "-396 803 -96"
+"angle" "90"
+"decel" "20"
+"wait" "2"
+"dmg" "40"
+"distance" "30"
+"count" "1"
+}
+{
+"classname" "target_lightramp"
+"targetname" "a1"
+"target" "lamp"
+"spawnflags" "0"
+"origin" "-390 805 -90"
+"angle" "270"
+"wait" "-1"
+"height" "32"
+"count" "2"
+"mass" "200"
+"random" "0.5"
+"style" "1"
+"attenuation" "1"
+"message" "bk"
+"speed" "2"
+}
+{
+"classname" "misc_gib_leg"
+"targetname" "a2"
+"target" "a3"
+"origin" "-401 840 -62"
+"angle" "270"
+"speed" "100"
+"accel" "50"
+"wait" "1"
+"dmg" "150"
+"sounds" "2"
+"distance" "30"
+"count" "2"
+"random" "0.5"
+"volume" "1"
+}
+{
+"classname" "misc_satellite_dish"
+"targetname" "a4"
+"origin" "-407 850 -64"
+"angle" "90"
+"speed" "50"
+"accel" "20"
+"decel" "20"
+"wait" "3"
+"delay" "2"
+"dmg" "1"
+"distance" "30"
+"count" "5"
+"mass" "50"
+"style" "1"
+"volume" "1"
+"message" "text 3"
+"killtarget" "kill"
+}
+{
+"classname" "func_button"
+"targetname" "a2"
+"spawnflags" "0"
+"model" "*2"
+"angle" "90"
+"speed" "200"
+"wait" "-1"
+"count" "2"
+"message" "text 1"
+}
+room r10 3
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*25"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "3"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*27"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*31"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "9"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "2"
+"spawnflags" "13"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*33"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*21"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*3"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*8"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*33"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*6"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-146 152 -287"
+"wait" "-1"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "-64 -16 -5"
+"wait" "1"
+"pathtarget" "a4"
+"speed" "150"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "116 271 168"
+"wait" "1"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "-101 -36 120"
+"wait" "-1"
+"pathtarget" "a4"
+}
+{
+"classname" "turret_base"
+"model" "*6"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*32"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "-16 -16 -37"
+}
+{
+"classname" "target_blaster"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "1"
+"origin" "-389 864 -72"
+"angle" "0"
+"wait" "3"
+"dmg" "1"
+"sounds" "2"
+"count" "1"
+"mass" "50"
+"volume" "1"
+}
+{
+"classname" "trigger_once"
+"targetname" "a1"
+"target" "a2"
+"model" "*1"
+"angle" "180"
+"speed" "50"
+"decel" "20"
+"delay" "0.5"
+"height" "64"
+"dmg" "40"
+"sounds" "3"
+"count" "1"
+"message" "text 4"
+}
+{
+"classname" "target_speaker"
+"targetname" "a4"
+"spawnflags" "1"
+"origin" "-418 822 -92"
+"angle" "-1"
+"speed" "400"
+"decel" "100"
+"delay" "1"
+"lip" "4"
+"dmg" "1"
+"health" "20"
+"sounds" "1"
+"count" "2"
+"random" "0.5"
+"style" "33"
+"attenuation" "1"
+"noise" "world/drip_amb"
+}
+{
+"classname" "func_timer"
+"targetname" "kill"
+"target" "a3"
+"origin" "-412 841 -89"
+"angle" "270"
+"speed" "50"
+"wait" "1"
+"delay" "1"
+"health" "60"
+"sounds" "1"
+"mass" "50"
+"message" "text 1"
+"team" "team2"
+}
+{
+"classname" "func_explosive"
+"targetname" "kill"
+"target" "a2"
+"spawnflags" "0"
+"model" "*11"
+"angle" "180"
+"speed" "200"
+"accel" "50"
+"decel" "400"
+"lip" "16"
+"height" "32"
+"dmg" "40"
+"distance" "30"
+"volume" "0.5"
+}
+{
+"classname" "func_timer"
+"targetname" "a1"
+"spawnflags" "1"
+"origin" "-363 812 -75"
+"angle" "-2"
+"speed" "100"
+"wait" "1"
+"dmg" "1"
+"health" "20"
+"sounds" "4"
+"distance" "180"
+"count" "1"
+"mass" "800"
+"style" "3"
+"volume" "1"
+}
+{
+"classname" "target_crosslevel_target"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "185"
+"origin" "-415 812 -69"
+"angle" "270"
+"speed" "100"
+"accel" "100"
+"decel" "400"
+"wait" "-1"
+"lip" "8"
+"height" "32"
+"dmg" "1"
+"count" "5"
+"mass" "200"
+"attenuation" "3"
+}
+{
+"classname" "misc_gib_leg"
+"targetname" "kill"
+"target" "a3"
+"origin" "-386 811 -99"
+"angle" "270"
+"decel" "400"
+"wait" "3"
+"distance" "30"
+"mass" "50"
+"random" "1"
+"attenuation" "-1"
+"message" "text 2"
+}
+{
+"classname" "func_door_rotating"
+"targetname" "a4"
+"model" "*8"
+"angle" "180"
+"accel" "400"
+"wait" "-1"
+"height" "32"
+"sounds" "2"
+"mass" "800"
+"random" "1"
+}
+{
+"classname" "func_killbox"
+"targetname" "a1"
+"target" "a2"
+"model" "*6"
+"angle" "270"
+"lip" "4"
+"sounds" "4"
+"count" "5"
+"mass" "50"
+"random" "0.5"
+}
+{
+"classname" "func_door"
+"targetname" "a4"
+"model" "*27"
+"angle" "270"
+"accel" "100"
+"decel" "20"
+"wait" "1"
+"height" "100"
+"distance" "180"
+"volume" "1"
+"attenuation" "3"
+"message" "text 8"
+}
+{
+"classname" "func_water"
+"targetname" "kill"
+"spawnflags" "0"
+"model" "*1"
+"angle" "-1"
+"delay" "1"
+"lip" "4"
+"sounds" "2"
+"mass" "800"
+"random" "1"
+"style" "33"
+}
+{
+"classname" "misc_gib_leg"
+"targetname" "a2"
+"origin" "-405 851 -74"
+"angle" "-1"
+"speed" "200"
+"wait" "-1"
+"lip" "16"
+"height" "64"
+"dmg" "40"
+"sounds" "3"
+"distance" "30"
+"mass" "800"
+"random" "0.5"
+"style" "3"
+}
+{
+"classname" "misc_satellite_dish"
+"targetname" "a3"
+"origin" "-396 817 -97"
+"angle" "45"
+"speed" "200"
+"decel" "50"
+"wait" "-1"
+"random" "0.5"
+"killtarget" "kill"
+}
+{
+"classname" "monster_commander_body"
+"targetname" "a3"
+"target" "a4"
+"origin" "-384 857 -88"
+"angle" "-2"
+"speed" "20"
+"accel" "50"
+"wait" "3"
+"lip" "16"
+"height" "32"
+"sounds" "2"
+"distance" "30"
+"killtarget" "kill"
+}
+{
+"classname" "func_timer"
+"targetname" "a2"
+"target" "a3"
+"origin" "-377 863 -85"
+"angle" "90"
+"speed" "400"
+"decel" "50"
+"wait" "1"
+"dmg" "1"
+"health" "20"
+"sounds" "3"
+"random" "0.5"
+}
+{
+"classname" "misc_blackhole"
+"targetname" "a4"
+"origin" "-365 830 -76"
+"angle" "90"
+"speed" "200"
+"decel" "100"
+"wait" "1"
+"height" "32"
+"message" "text 9"
+}
+{
+"classname" "func_rotating"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "137"
+"model" "*15"
+"angle" "-1"
+"wait" "-1"
+"health" "20"
+"sounds" "2"
+"distance" "180"
+}
+{
+"classname" "item_health"
+"targetname" "a1"
+"origin" "-384 879 -70"
+"angle" "45"
+"speed" "20"
+"lip" "16"
+"sounds" "2"
+"distance" "180"
+}
+{
+"classname" "target_crosslevel_trigger"
+"targetname" "a1"
+"target" "a2"
+"origin" "-391 841 -65"
+"angle" "45"
+"speed" "50"
+"decel" "50"
+"height" "32"
+"dmg" "5"
+"sounds" "2"
+"distance" "180"
+"mass" "200"
+"attenuation" "-1"
+}
+{
+"classname" "func_timer"
+"targetname" "a4"
+"origin" "-361 858 -88"
+"angle" "270"
+"decel" "50"
+"wait" "1"
+"count" "1"
+"style" "3"
+}
+{
+"classname" "point_combat"
+"targetname" "a1"
+"spawnflags" "0"
+"origin" "-367 804 -77"
+"angle" "90"
+"accel" "20"
+"wait" "2"
+"height" "32"
+"sounds" "3"
+"mass" "50"
+}
+room r11 4
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*14"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "5"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*32"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*13"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "81"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "2"
+"spawnflags" "5"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*13"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*27"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*15"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*12"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*30"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*27"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "92 -16 87"
+"wait" "0"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "58 211 -267"
+"wait" "1"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "282 162 117"
+"wait" "0"
+"spawnflags" "1"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "-199 46 171"
+"wait" "0"
+"pathtarget" "a4"
+}
+{
+"classname" "turret_base"
+"model" "*33"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*2"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "79 -95 7"
+}
+{
+"classname" "monster_commander_body"
+"targetname" "a1"
+"origin" "-371 879 -91"
+"angle" "270"
+"speed" "200"
+"wait" "-1"
+"lip" "16"
+"height" "32"
+"dmg" "150"
+"distance" "180"
+"random" "0.5"
+}
+{
+"classname" "item_health_mega"
+"targetname" "a1"
+"origin" "-413 853 -77"
+"angle" "-2"
+"wait" "3"
+"distance" "30"
+"random" "0.5"
+"volume" "0.5"
+"attenuation" "2"
+"message" "text 4"
+}
+{
+"classname" "item_health_small"
+"targetname" "a3"
+"target" "a4"
+"origin" "-394 846 -83"
+"angle" "90"
+"speed" "200"
+"health" "60"
+"sounds" "1"
+"random" "1"
+"style" "33"
+"attenuation" "-1"
+}
+{
+"classname" "target_crosslevel_target"
+"targetname" "a3"
+"target" "a4"
+"origin" "-381 865 -93"
+"angle" "90"
+"speed" "20"
+"decel" "100"
+"wait" "-1"
+"dmg" "150"
+"count" "1"
+"volume" "1"
+"attenuation" "2"
+"message" "text 9"
+}
+{
+"classname" "misc_eastertank"
+"targetname" "a3"
+"target" "a4"
+"origin" "-377 868 -73"
+"angle" "45"
+"speed" "400"
+"wait" "3"
+"lip" "16"
+"dmg" "40"
+"distance" "90"
+"count" "2"
+}
+{
+"classname" "info_player_intermission"
+"targetname" "a4"
+"origin" "-408 853 -86"
+"angle" "180"
+"decel" "20"
+"wait" "2"
+"dmg" "1"
+"health" "20"
+"sounds" "1"
+"distance" "180"
+"mass" "200"
+"attenuation" "1"
+}
+{
+"classname" "trigger_always"
+"targetname" "a4"
+"origin" "-418 864 -97"
+"angle" "-2"
+"speed" "200"
+"accel" "100"
+"decel" "50"
+"lip" "4"
+"height" "100"
+"dmg" "1"
+"health" "20"
+"message" "text 5"
+}
+{
+"classname" "func_conveyor"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "0"
+"model" "*31"
+"angle" "90"
+"accel" "50"
+"delay" "0.5"
+"sounds" "3"
+"mass" "800"
+"attenuation" "3"
+"team" "team1"
+}
+{
+"classname" "target_help"
+"targetname" "a1"
+"target" "a2"
+"origin" "-407 843 -69"
+"angle" "0"
+"speed" "400"
+"decel" "50"
+"wait" "-1"
+"dmg" "5"
+"sounds" "4"
+"distance" "90"
+"random" "1"
+"volume" "1"
+"message" "go on"
+}
+{
+"classname" "target_explosion"
+"targetname" "a3"
+"origin" "-420 836 -87"
+"angle" "90"
+"accel" "50"
+"health" "20"
+"sounds" "3"
+"count" "1"
+"mass" "50"
+"random" "0.5"
+}
+{
+"classname" "monster_commander_body"
+"targetname" "kill"
+"origin" "-393 847 -65"
+"angle" "90"
+"lip" "16"
+"height" "32"
+"count" "5"
+"style" "1"
+"volume" "1"
+"message" "text 8"
+}
+{
+"classname" "target_earthquake"
+"targetname" "a1"
+"origin" "-383 875 -83"
+"angle" "270"
+"speed" "20"
+"accel" "20"
+"wait" "-1"
+"health" "20"
+"sounds" "2"
+"distance" "30"
+"volume" "0.5"
+"message" "text 2"
+}
+{
+"classname" "misc_blackhole"
+"targetname" "a4"
+"origin" "-419 826 -60"
+"angle" "-2"
+"speed" "100"
+"height" "32"
+"sounds" "4"
+"mass" "800"
+"attenuation" "3"
+}
+{
+"classname" "monster_commander_body"
+"targetname" "a1"
+"origin" "-360 855 -60"
+"angle" "270"
+"speed" "20"
+"wait" "3"
+"message" "text 3"
+}
+{
+"classname" "light_mine2"
+"targetname" "a2"
+"origin" "-384 802 -77"
+"angle" "45"
+"accel" "20"
+"wait" "2"
+"delay" "1"
+"lip" "16"
+"height" "64"
+"distance" "180"
+"mass" "200"
+"volume" "0.5"
+"attenuation" "-1"
+}
+{
+"classname" "func_killbox"
+"targetname" "kill"
+"model" "*24"
+"angle" "-1"
+"speed" "100"
+"decel" "20"
+"lip" "16"
+"dmg" "40"
+"style" "3"
+"killtarget" "kill"
+}
+{
+"classname" "point_combat"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "0"
+"origin" "-365 831 -87"
+"angle" "45"
+"speed" "100"
+"accel" "50"
+"wait" "3"
+"lip" "4"
+"sounds" "1"
+"count" "5"
+"volume" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "a4"
+"spawnflags" "2"
+"origin" "-372 854 -99"
+"angle" "45"
+"wait" "1"
+"distance" "90"
+"count" "5"
+"mass" "800"
+"random" "0.5"
+"noise" "world/drip_amb"
+}
+{
+"classname" "target_temp_entity"
+"targetname" "a3"
+"target" "a4"
+"origin" "-386 838 -87"
+"angle" "0"
+"speed" "200"
+"accel" "20"
+"wait" "1"
+"dmg" "5"
+"sounds" "1"
+"distance" "180"
+"mass" "800"
+"volume" "1"
+"attenuation" "2"
+"style" "8"
+}
+{
+"classname" "misc_bigviper"
+"targetname" "a3"
+"origin" "-373 824 -95"
+"angle" "270"
+"decel" "100"
+"lip" "16"
+"dmg" "40"
+"distance" "90"
+"message" "text 6"
+}
+{
+"classname" "target_speaker"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "1"
+"origin" "-373 832 -85"
+"angle" "270"
+"speed" "20"
+"wait" "1"
+"height" "64"
+"sounds" "1"
+"distance" "180"
+"style" "3"
+"volume" "0.5"
+"attenuation" "1"
+"message" "text 8"
+"noise" "world/drip_amb"
+}
+{
+"classname" "monster_commander_body"
+"targetname" "a1"
+"origin" "-368 813 -76"
+"angle" "180"
+"speed" "100"
+"decel" "20"
+"height" "64"
+"dmg" "5"
+"health" "60"
+"distance" "180"
+"random" "0.5"
+"attenuation" "2"
+"message" "text 4"
+"killtarget" "kill"
+}
+room r12 0
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*31"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "4"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*30"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*27"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "69"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "0"
+"spawnflags" "14"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*2"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*25"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*16"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*30"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*30"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*17"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "59 -101 -68"
+"wait" "0"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "117 108 -40"
+"wait" "0"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "14 107 -211"
+"wait" "0"
+"pathtarget" "a4"
+"speed" "150"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "189 -296 -36"
+"wait" "-1"
+}
+{
+"classname" "turret_base"
+"model" "*19"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*28"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "-64 34 69"
+}
+{
+"classname" "misc_eastertank"
+"targetname" "kill"
+"target" "a3"
+"origin" "-410 808 -80"
+"angle" "180"
+"accel" "20"
+"wait" "3"
+"delay" "2"
+"height" "32"
+"dmg" "1"
+"distance" "90"
+"random" "1"
+"volume" "0.5"
+}
+{
+"classname" "trigger_relay"
+"targetname" "a3"
+"target" "a4"
+"origin" "-385 827 -74"
+"angle" "0"
+"speed" "50"
+"accel" "100"
+"wait" "2"
+"height" "64"
+"dmg" "40"
+"sounds" "1"
+}
+{
+"classname" "misc_easterchick2"
+"targetname" "a2"
+"target" "a3"
+"origin" "-391 819 -66"
+"angle" "0"
+"speed" "100"
+"decel" "50"
+"wait" "2"
+"height" "64"
+"dmg" "40"
+"health" "20"
+"sounds" "2"
+"random" "0.5"
+}
+{
+"classname" "func_rotating"
+"targetname" "a4"
+"spawnflags" "236"
+"model" "*9"
+"angle" "90"
+"speed" "20"
+"accel" "50"
+"wait" "-1"
+"delay" "2"
+"height" "32"
+"sounds" "3"
+"distance" "90"
+"count" "1"
+"volume" "0.5"
+"attenuation" "1"
+}
+{
+"classname" "trigger_counter"
+"targetname" "a2"
+"target" "a3"
+"origin" "-374 837 -70"
+"angle" "270"
+"speed" "400"
+"delay" "1"
+"height" "64"
+"dmg" "40"
+"distance" "180"
+"count" "5"
+"volume" "0.5"
+}
+{
+"classname" "target_secret"
+"targetname" "a1"
+"target" "a2"
+"origin" "-384 810 -62"
+"angle" "180"
+"speed" "400"
+"wait" "-1"
+"height" "100"
+"count" "1"
+"mass" "800"
+"style" "1"
+}
+{
+"classname" "trigger_hurt"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "31"
+"model" "*30"
+"angle" "0"
+"accel" "20"
+"wait" "2"
+"dmg" "150"
+"sounds" "3"
+"mass" "50"
+"random" "0.5"
+"style" "3"
+}
+{
+"classname" "info_notnull"
+"targetname" "a3"
+"target" "a4"
+"origin" "-416 871 -60"
+"angle" "270"
+"accel" "100"
+"wait" "3"
+"health" "20"
+"distance" "180"
+"mass" "200"
+"random" "0.5"
+}
+{
+"classname" "target_crosslevel_target"
+"targetname" "a3"
+"origin" "-392 876 -91"
+"angle" "-2"
+"height" "64"
+"dmg" "5"
+"mass" "50"
+}
+{
+"classname" "monster_commander_body"
+"targetname" "a1"
+"target" "a2"
+"origin" "-365 801 -74"
+"angle" "-1"
+"wait" "1"
+"lip" "8"
+"dmg" "150"
+"sounds" "1"
+"mass" "200"
+}
+{
+"classname" "func_plat"
+"targetname" "a2"
+"model" "*21"
+"angle" "45"
+"speed" "100"
+"accel" "100"
+"decel" "50"
+"lip" "8"
+"attenuation" "-1"
+"message" "text 6"
+}
+{
+"classname" "func_conveyor"
+"targetname" "a4"
+"spawnflags" "2"
+"model" "*34"
+"angle" "45"
+"speed" "100"
+"accel" "50"
+"decel" "100"
+"height" "64"
+"sounds" "1"
+"distance" "30"
+"mass" "800"
+"message" "text 9"
+}
+{
+"classname" "target_crosslevel_target"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "120"
+"origin" "-417 872 -73"
+"angle" "90"
+"speed" "50"
+"accel" "20"
+"wait" "2"
+"lip" "16"
+"health" "20"
+"distance" "90"
+"mass" "50"
+"style" "33"
+"message" "text 5"
+}
+{
+"classname" "func_object"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "6"
+"model" "*9"
+"angle" "90"
+"height" "100"
+"sounds" "1"
+"attenuation" "-1"
+"team" "team1"
+}
+{
+"classname" "func_wall"
+"targetname" "a3"
+"spawnflags" "19"
+"model" "*9"
+"angle" "-2"
+"decel" "100"
+"wait" "-1"
+"delay" "0.5"
+"lip" "16"
+"dmg" "1"
+"sounds" "2"
+"count" "1"
+"random" "0.5"
+}
+{
+"classname" "target_spawner"
+"targetname" "a1"
+"target" "ammo_shells"
+"origin" "-379 811 -72"
+"angle" "45"
+"speed" "50"
+"accel" "20"
+"wait" "-1"
+"height" "64"
+"dmg" "1"
+"mass" "50"
+"random" "0.5"
+"message" "text 7"
+}
+{
+"classname" "light_mine2"
+"targetname" "a4"
+"origin" "-394 878 -77"
+"angle" "270"
+"speed" "20"
+"height" "32"
+"health" "20"
+"sounds" "3"
+"random" "1"
+"attenuation" "3"
+"message" "text 5"
+}
+{
+"classname" "misc_blackhole"
+"targetname" "a3"
+"target" "a4"
+"origin" "-362 877 -78"
+"angle" "0"
+"speed" "50"
+"accel" "100"
+"wait" "2"
+"height" "64"
+"dmg" "5"
+"health" "20"
+"sounds" "1"
+"distance" "90"
+"mass" "50"
+"style" "33"
+"volume" "1"
+}
+{
+"classname" "target_blaster"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "1"
+"origin" "-415 880 -69"
+"angle" "0"
+"decel" "100"
+"wait" "1"
+"dmg" "150"
+"sounds" "1"
+"distance" "30"
+"volume" "1"
+}
+{
+"classname" "func_door_rotating"
+"targetname" "a4"
+"spawnflags" "57"
+"model" "*24"
+"angle" "-1"
+"dmg" "5"
+"distance" "30"
+"attenuation" "1"
+}
+{
+"classname" "trigger_counter"
+"targetname" "a1"
+"target" "a2"
+"origin" "-408 850 -94"
+"angle" "180"
+"speed" "20"
+"decel" "20"
+"wait" "3"
+"lip" "8"
+"height" "100"
+"dmg" "5"
+"health" "20"
+}
+{
+"classname" "trigger_hurt"
+"targetname" "a4"
+"spawnflags" "24"
+"model" "*2"
+"angle" "0"
+"wait" "3"
+"dmg" "5"
+"attenuation" "2"
+}
+room r13 1
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*2"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "4"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*2"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*31"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "97"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "0"
+"spawnflags" "13"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*2"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*5"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*20"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*9"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*20"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*32"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-12 9 143"
+"wait" "1"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "19 -261 232"
+"wait" "1"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "-75 -26 205"
+"wait" "-1"
+"pathtarget" "a4"
+"spawnflags" "1"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "-104 -103 -284"
+"wait" "0"
+"speed" "150"
+}
+{
+"classname" "turret_base"
+"model" "*20"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*34"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "57 -67 -61"
+}
+{
+"classname" "trigger_gravity"
+"targetname" "a1"
+"target" "a2"
+"model" "*20"
+"angle" "-2"
+"speed" "200"
+"accel" "50"
+"wait" "1"
+"delay" "0.5"
+"dmg" "1"
+"random" "1"
+"volume" "0.5"
+"attenuation" "1"
+"gravity" "2"
+}
+{
+"classname" "func_door_secret"
+"targetname" "a3"
+"target" "a4"
+"model" "*29"
+"angle" "45"
+"speed" "100"
+"wait" "3"
+"lip" "16"
+"height" "64"
+"sounds" "4"
+"mass" "200"
+"style" "33"
+}
+{
+"classname" "info_notnull"
+"targetname" "a3"
+"origin" "-403 878 -97"
+"angle" "45"
+"accel" "50"
+"wait" "2"
+"delay" "2"
+"height" "100"
+"count" "5"
+"mass" "800"
+"style" "1"
+"attenuation" "1"
+}
+{
+"classname" "trigger_multiple"
+"targetname" "a3"
+"model" "*13"
+"angle" "-2"
+"speed" "200"
+"decel" "100"
+"wait" "1"
+"delay" "0.5"
+"dmg" "150"
+"attenuation" "3"
+"message" "text 4"
+}
+{
+"classname" "func_door_rotating"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "10"
+"model" "*29"
+"angle" "-1"
+"speed" "50"
+"accel" "100"
+"wait" "-1"
+"lip" "8"
+"height" "32"
+"dmg" "1"
+"sounds" "3"
+"distance" "90"
+"count" "5"
+"volume" "1"
+"killtarget" "kill"
+}
+{
+"classname" "misc_satellite_dish"
+"targetname" "a2"
+"origin" "-374 856 -61"
+"angle" "90"
+"speed" "400"
+"accel" "400"
+"dmg" "1"
+"sounds" "2"
+"distance" "180"
+"count" "5"
+"random" "1"
+}
+{
+"classname" "misc_gib_arm"
+"targetname" "kill"
+"origin" "-365 828 -91"
+"angle" "-1"
+"wait" "-1"
+"lip" "4"
+"dmg" "40"
+"distance" "180"
+"random" "0.5"
+"style" "33"
+"volume" "0.5"
+}
+{
+"classname" "target_lightramp"
+"targetname" "a4"
+"spawnflags" "0"
+"origin" "-364 849 -99"
+"angle" "-2"
+"speed" "1"
+"accel" "400"
+"wait" "-1"
+"delay" "2"
+"lip" "16"
+"height" "100"
+"dmg" "150"
+"attenuation" "3"
+"message" "az"
+"target" "lamp"
+}
+{
+"classname" "item_health_small"
+"targetname" "a2"
+"target" "a3"
+"origin" "-377 833 -65"
+"angle" "-1"
+"wait" "-1"
+"height" "32"
+"dmg" "40"
+"sounds" "2"
+"distance" "30"
+"count" "1"
+"random" "0.5"
+"style" "33"
+"volume" "1"
+"message" "text 4"
+}
+{
+"classname" "misc_easterchick"
+"targetname" "a2"
+"origin" "-391 806 -97"
+"angle" "-1"
+"lip" "4"
+"dmg" "150"
+"distance" "30"
+"count" "1"
+"style" "3"
+"attenuation" "1"
+}
+{
+"classname" "misc_gib_head"
+"targetname" "a3"
+"target" "a4"
+"origin" "-379 863 -78"
+"angle" "0"
+"wait" "3"
+"sounds" "1"
+"distance" "180"
+"mass" "50"
+"volume" "1"
+"attenuation" "1"
+"message" "text 3"
+}
+{
+"classname" "func_door_rotating"
+"targetname" "kill"
+"target" "a4"
+"spawnflags" "204"
+"model" "*13"
+"angle" "-2"
+"speed" "50"
+"height" "32"
+"dmg" "40"
+"health" "60"
+"count" "5"
+"message" "text 8"
+}
+{
+"classname" "misc_explobox"
+"targetname" "a4"
+"origin" "-372 800 -65"
+"angle" "-1"
+"lip" "8"
+"dmg" "150"
+"health" "60"
+"mass" "200"
+"random" "1"
+"style" "33"
+"volume" "1"
+}
+{
+"classname" "target_temp_entity"
+"targetname" "a2"
+"origin" "-378 880 -73"
+"angle" "90"
+"speed" "400"
+"wait" "1"
+"dmg" "40"
+"random" "1"
+"volume" "0.5"
+"message" "text 8"
+"style" "7"
+}
+{
+"classname" "misc_satellite_dish"
+"targetname" "a4"
+"origin" "-373 835 -94"
+"angle" "90"
+"speed" "20"
+"decel" "100"
+"lip" "16"
+"dmg" "1"
+"sounds" "2"
+"distance" "90"
+"random" "1"
+"style" "3"
+"attenuation" "3"
+}
+{
+"classname" "info_player_intermission"
+"targetname" "a3"
+"target" "a4"
+"origin" "-381 820 -86"
+"angle" "45"
+"speed" "400"
+"delay" "1"
+"lip" "8"
+"dmg" "150"
+"distance" "30"
+"count" "1"
+"mass" "50"
+"killtarget" "kill"
+}
+{
+"classname" "target_secret"
+"targetname" "a2"
+"target" "a3"
+"origin" "-362 821 -79"
+"angle" "-1"
+"decel" "400"
+"wait" "-1"
+"delay" "0.5"
+"distance" "180"
+"count" "2"
+"mass" "50"
+"random" "1"
+"style" "1"
+"message" "text 9"
+}
+{
+"classname" "func_plat"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "0"
+"model" "*24"
+"angle" "-1"
+"speed" "20"
+"accel" "20"
+"lip" "16"
+"dmg" "5"
+"distance" "30"
+"count" "2"
+"style" "33"
+"message" "text 1"
+}
+{
+"classname" "target_secret"
+"targetname" "a4"
+"origin" "-373 846 -67"
+"angle" "270"
+"decel" "50"
+"wait" "2"
+"lip" "16"
+"height" "32"
+"health" "60"
+"count" "1"
+"mass" "200"
+"random" "0.5"
+"style" "33"
+}
+{
+"classname" "target_earthquake"
+"targetname" "a3"
+"target" "a4"
+"origin" "-366 877 -62"
+"angle" "45"
+"speed" "50"
+"accel" "50"
+"delay" "1"
+"height" "64"
+"dmg" "40"
+"health" "60"
+"count" "5"
+"style" "3"
+"killtarget" "kill"
+}
+{
+"classname" "target_crosslevel_trigger"
+"targetname" "a2"
+"target" "a3"
+"origin" "-410 814 -66"
+"angle" "0"
+"speed" "50"
+"wait" "2"
+"lip" "8"
+"dmg" "1"
+"health" "20"
+"volume" "1"
+"message" "text 1"
+}
+{
+"classname" "misc_gib_head"
+"targetname" "a3"
+"target" "a4"
+"origin" "-387 866 -90"
+"angle" "180"
+"speed" "400"
+"accel" "100"
+"height" "100"
+"dmg" "40"
+}
+room r14 3
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*16"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "1"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*22"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*16"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "33"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "0"
+"spawnflags" "9"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*5"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*24"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*22"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*7"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*6"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*30"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 -187 240"
+"wait" "1"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "145 171 -64"
+"wait" "-1"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "42 276 10"
+"wait" "0"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "-44 53 -129"
+"wait" "0"
+"speed" "150"
+}
+{
+"classname" "turret_base"
+"model" "*9"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*7"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "-24 -15 -85"
+}
+{
+"classname" "target_goal"
+"targetname" "a4"
+"origin" "-398 846 -94"
+"angle" "0"
+"speed" "20"
+"decel" "20"
+"delay" "1"
+"sounds" "3"
+"style" "1"
+"message" "text 8"
+}
+{
+"classname" "target_speaker"
+"targetname" "a4"
+"spawnflags" "6"
+"origin" "-386 852 -87"
+"angle" "45"
+"delay" "2"
+"health" "60"
+"style" "3"
+"attenuation" "-1"
+"message" "text 7"
+"noise" "world/drip_amb"
+}
+{
+"classname" "item_health"
+"targetname" "a2"
+"target" "a3"
+"origin" "-420 859 -60"
+"angle" "0"
+"speed" "100"
+"accel" "50"
+"wait" "3"
+"delay" "1"
+"height" "64"
+"distance" "90"
+"mass" "800"
+"random" "1"
+"volume" "0.5"
+}
+{
+"classname" "info_player_coop"
+"targetname" "a3"
+"target" "a4"
+"origin" "-386 833 -94"
+"angle" "90"
+"speed" "20"
+"accel" "400"
+"delay" "0.5"
+"dmg" "150"
+"sounds" "1"
+"distance" "90"
+"attenuation" "-1"
+}
+{
+"classname" "misc_explobox"
+"targetname" "a1"
+"target" "a2"
+"origin" "-383 848 -98"
+"angle" "-2"
+"speed" "200"
+"decel" "100"
+"wait" "-1"
+"delay" "0.5"
+"height" "64"
+"dmg" "40"
+"distance" "30"
+"count" "2"
+"style" "33"
+"attenuation" "2"
+}
+{
+"classname" "item_health_mega"
+"targetname" "a3"
+"target" "a4"
+"origin" "-373 839 -73"
+"angle" "90"
+"decel" "400"
+"wait" "2"
+"dmg" "150"
+"health" "60"
+"mass" "50"
+"random" "0.5"
+}
+{
+"classname" "misc_satellite_dish"
+"targetname" "a3"
+"origin" "-404 849 -66"
+"angle" "-1"
+"speed" "200"
+"accel" "400"
+"wait" "2"
+"delay" "1"
+"lip" "16"
+"dmg" "5"
+"sounds" "3"
+"style" "33"
+"volume" "0.5"
+"killtarget" "kill"
+}
+{
+"classname" "item_health_mega"
+"targetname" "a2"
+"origin" "-397 863 -82"
+"angle" "45"
+"speed" "50"
+"decel" "20"
+"height" "64"
+"random" "1"
+}
+{
+"classname" "func_conveyor"
+"targetname" "a4"
+"spawnflags" "2"
+"model" "*34"
+"angle" "-2"
+"speed" "100"
+"wait" "-1"
+"lip" "4"
+"count" "1"
+"random" "1"
+"style" "1"
+}
+{
+"classname" "trigger_counter"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "1"
+"origin" "-405 822 -82"
+"angle" "-1"
+"speed" "20"
+"accel" "100"
+"lip" "4"
+"height" "32"
+"health" "20"
+"sounds" "2"
+"distance" "90"
+"count" "5"
+"random" "0.5"
+"message" "text 8"
+}
+{
+"classname" "info_player_intermission"
+"targetname" "a1"
+"target" "a2"
+"origin" "-420 818 -73"
+"angle" "-1"
+"accel" "400"
+"lip" "8"
+"dmg" "150"
+"health" "60"
+"count" "1"
+"mass" "800"
+"message" "text 9"
+}
+{
+"classname" "func_timer"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "0"
+"origin" "-411 824 -60"
+"angle" "270"
+"decel" "20"
+"wait" "1"
+"delay" "2"
+"lip" "4"
+"dmg" "40"
+"mass" "800"
+"random" "0.5"
+}
+{
+"classname" "trigger_once"
+"targetname" "a1"
+"target" "a2"
+"model" "*12"
+"angle" "180"
+"accel" "100"
+"dmg" "1"
+"health" "60"
+"distance" "90"
+"mass" "50"
+}
+{
+"classname" "info_player_intermission"
+"targetname" "a3"
+"target" "a4"
+"origin" "-401 822 -85"
+"angle" "90"
+"speed" "20"
+"accel" "100"
+"lip" "16"
+"dmg" "1"
+"distance" "180"
+"random" "0.5"
+"volume" "0.5"
+}
+{
+"classname" "func_conveyor"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "2"
+"model" "*5"
+"angle" "180"
+"delay" "2"
+"lip" "16"
+"dmg" "1"
+"volume" "0.5"
+}
+{
+"classname" "func_wall"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "16"
+"model" "*27"
+"angle" "90"
+"accel" "100"
+"wait" "2"
+"lip" "4"
+"dmg" "5"
+"style" "33"
+}
+{
+"classname" "func_conveyor"
+"targetname" "a1"
+"spawnflags" "3"
+"model" "*11"
+"angle" "-1"
+"speed" "200"
+"decel" "400"
+"dmg" "150"
+"health" "60"
+"sounds" "3"
+"style" "3"
+"volume" "0.5"
+"killtarget" "kill"
+}
+{
+"classname" "trigger_gravity"
+"targetname" "kill"
+"target" "a2"
+"model" "*25"
+"angle" "-2"
+"wait" "1"
+"delay" "1"
+"sounds" "4"
+"distance" "180"
+"mass" "800"
+"attenuation" "1"
+"gravity" "0.5"
+}
+{
+"classname" "info_player_intermission"
+"targetname" "a1"
+"target" "a2"
+"origin" "-399 805 -97"
+"angle" "90"
+"speed" "400"
+"accel" "50"
+"wait" "-1"
+"distance" "180"
+"count" "2"
+"random" "1"
+"style" "3"
+"volume" "1"
+"attenuation" "1"
+}
+{
+"classname" "func_door_secret"
+"targetname" "a3"
+"target" "a4"
+"model" "*23"
+"angle" "45"
+"speed" "50"
+"decel" "20"
+"height" "32"
+"dmg" "150"
+"health" "20"
+"mass" "200"
+}
+{
+"classname" "target_spawner"
+"targetname" "a4"
+"origin" "-420 844 -82"
+"angle" "90"
+"decel" "100"
+"delay" "2"
+"dmg" "150"
+"distance" "180"
+"target" "misc_explobox"
+}
+{
+"classname" "target_temp_entity"
+"targetname" "kill"
+"target" "a3"
+"origin" "-414 807 -91"
+"angle" "270"
+"speed" "100"
+"dmg" "5"
+"health" "20"
+"sounds" "3"
+"count" "5"
+"random" "0.5"
+"message" "text 4"
+"style" "7"
+}
+room r15 4
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*19"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "3"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*8"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*8"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "73"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "2"
+"spawnflags" "9"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*22"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*31"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*4"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*10"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*10"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*3"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-9 -124 198"
+"wait" "0"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "241 -78 -155"
+"wait" "-1"
+"pathtarget" "a4"
+"speed" "150"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "37 -47 -17"
+"wait" "0"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "263 -104 188"
+"wait" "1"
+"pathtarget" "a4"
+}
+{
+"classname" "turret_base"
+"model" "*26"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*29"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "-21 -52 34"
+}
+{
+"classname" "misc_gib_head"
+"targetname" "a1"
+"target" "a2"
+"origin" "-403 803 -98"
+"angle" "-2"
+"accel" "100"
+"dmg" "1"
+"sounds" "1"
+"distance" "30"
+"attenuation" "3"
+}
+{
+"classname" "func_door"
+"targetname" "a3"
+"target" "a4"
+"model" "*9"
+"angle" "180"
+"wait" "1"
+"height" "32"
+"dmg" "150"
+"count" "1"
+"volume" "0.5"
+"attenuation" "2"
+}
+{
+"classname" "item_health_large"
+"targetname" "a1"
+"target" "a2"
+"origin" "-400 801 -76"
+"angle" "180"
+"speed" "50"
+"decel" "100"
+"dmg" "40"
+"sounds" "1"
+"count" "2"
+"random" "1"
+"volume" "1"
+}
+{
+"classname" "trigger_hurt"
+"targetname" "a3"
+"target" "a4"
+"model" "*19"
+"angle" "270"
+"speed" "50"
+"accel" "400"
+"wait" "1"
+"height" "64"
+"dmg" "150"
+"health" "60"
+"mass" "800"
+"random" "1"
+}
+{
+"classname" "misc_explobox"
+"targetname" "a3"
+"origin" "-420 877 -84"
+"angle" "90"
+"speed" "100"
+"wait" "-1"
+"health" "60"
+"distance" "180"
+"count" "5"
+"random" "1"
+}
+{
+"classname" "func_water"
+"targetname" "a4"
+"spawnflags" "0"
+"model" "*3"
+"angle" "270"
+"speed" "200"
+"decel" "100"
+"wait" "1"
+"dmg" "150"
+"distance" "180"
+"count" "1"
+"mass" "800"
+"random" "0.5"
+}
+{
+"classname" "target_spawner"
+"targetname" "a4"
+"origin" "-417 815 -66"
+"angle" "45"
+"speed" "100"
+"decel" "100"
+"dmg" "40"
+"health" "20"
+"distance" "30"
+"count" "1"
+"random" "0.5"
+"attenuation" "1"
+"message" "text 5"
+"target" "misc_gib_arm"
+}
+{
+"classname" "func_object"
+"targetname" "a1"
+"spawnflags" "2"
+"model" "*8"
+"angle" "-1"
+"accel" "400"
+"decel" "400"
+"wait" "-1"
+"height" "100"
+"health" "60"
+"count" "2"
+"mass" "200"
+}
+{
+"classname" "target_lightramp"
+"targetname" "a1"
+"target" "lamp"
+"spawnflags" "1"
+"origin" "-400 852 -79"
+"angle" "180"
+"wait" "2"
+"delay" "0.5"
+"lip" "16"
+"height" "32"
+"dmg" "5"
+"distance" "180"
+"attenuation" "-1"
+"message" "ma"
+"speed" "1"
+}
+{
+"classname" "func_door"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "85"
+"model" "*10"
+"angle" "-2"
+"accel" "20"
+"wait" "1"
+"dmg" "5"
+"distance" "90"
+"count" "1"
+"mass" "800"
+"message" "text 9"
+"team" "team1"
+}
+{
+"classname" "misc_easterchick2"
+"targetname" "kill"
+"origin" "-409 877 -63"
+"angle" "180"
+"speed" "400"
+"accel" "100"
+"wait" "1"
+"delay" "2"
+"lip" "4"
+"dmg" "40"
+"sounds" "4"
+"distance" "30"
+"volume" "1"
+"attenuation" "2"
+}
+{
+"classname" "target_crosslevel_target"
+"targetname" "a2"
+"target" "a3"
+"origin" "-373 840 -82"
+"angle" "-2"
+"speed" "200"
+"wait" "3"
+"sounds" "2"
+"mass" "200"
+"attenuation" "1"
+}
+{
+"classname" "trigger_once"
+"targetname" "a4"
+"model" "*11"
+"angle" "0"
+"decel" "400"
+"wait" "-1"
+"health" "20"
+"sounds" "4"
+"count" "1"
+"mass" "800"
+}
+{
+"classname" "target_explosion"
+"targetname" "a1"
+"target" "a2"
+"origin" "-412 834 -76"
+"angle" "270"
+"speed" "20"
+"accel" "400"
+"wait" "-1"
+"attenuation" "-1"
+}
+{
+"classname" "func_object"
+"targetname" "a3"
+"target" "a4"
+"model" "*16"
+"angle" "45"
+"speed" "20"
+"accel" "50"
+"decel" "50"
+"health" "20"
+"sounds" "4"
+}
+{
+"classname" "target_splash"
+"targetname" "a2"
+"origin" "-365 806 -94"
+"angle" "90"
+"speed" "20"
+"accel" "400"
+"decel" "20"
+"wait" "2"
+"mass" "50"
+"volume" "1"
+}
+{
+"classname" "target_goal"
+"targetname" "a2"
+"target" "a3"
+"origin" "-374 828 -65"
+"angle" "-2"
+"speed" "400"
+"accel" "20"
+"decel" "400"
+"wait" "2"
+"height" "64"
+"dmg" "5"
+"distance" "30"
+"count" "5"
+"mass" "800"
+"style" "1"
+}
+{
+"classname" "target_help"
+"targetname" "a1"
+"target" "a2"
+"origin" "-418 813 -85"
+"angle" "0"
+"speed" "200"
+"accel" "400"
+"decel" "100"
+"wait" "3"
+"sounds" "4"
+"distance" "180"
+"mass" "800"
+"random" "0.5"
+"message" "go on"
+}
+{
+"classname" "target_blaster"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "2"
+"origin" "-395 817 -94"
+"angle" "-1"
+"speed" "100"
+"dmg" "1"
+"sounds" "2"
+"distance" "180"
+"count" "1"
+"style" "3"
+"volume" "1"
+"message" "text 1"
+}
+{
+"classname" "func_rotating"
+"targetname" "a2"
+"model" "*20"
+"angle" "180"
+"accel" "20"
+"wait" "2"
+"dmg" "150"
+"distance" "30"
+"attenuation" "3"
+}
+{
+"classname" "item_health_mega"
+"targetname" "a2"
+"origin" "-407 872 -93"
+"angle" "-2"
+"accel" "100"
+"decel" "100"
+"wait" "-1"
+"height" "100"
+"distance" "90"
+"mass" "50"
+}
+{
+"classname" "target_earthquake"
+"targetname" "a2"
+"target" "a3"
+"origin" "-363 839 -69"
+"angle" "-1"
+"decel" "20"
+"wait" "1"
+"lip" "4"
+"height" "64"
+"health" "20"
+"count" "1"
+"style" "3"
+"message" "text 1"
+}
+room r16 0
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*20"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "0"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*8"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*9"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "81"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "0"
+"spawnflags" "9"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*27"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*28"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*5"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*29"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*5"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*21"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "228 29 208"
+"wait" "0"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "-193 113 149"
+"wait" "0"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "203 268 -219"
+"wait" "-1"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "83 113 -259"
+"wait" "-1"
+"speed" "150"
+}
+{
+"classname" "turret_base"
+"model" "*15"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*22"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "90 46 62"
+}
+{
+"classname" "misc_explobox"
+"targetname" "a3"
+"origin" "-377 849 -76"
+"angle" "-1"
+"speed" "100"
+"accel" "100"
+"wait" "3"
+"lip" "8"
+"dmg" "5"
+}
+{
+"classname" "func_button"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "0"
+"model" "*8"
+"angle" "0"
+"accel" "100"
+"delay" "1"
+"height" "100"
+"dmg" "5"
+"count" "5"
+"random" "1"
+"volume" "0.5"
+"message" "text 1"
+}
+{
+"classname" "target_crosslevel_target"
+"targetname" "a4"
+"spawnflags" "48"
+"origin" "-367 815 -72"
+"angle" "270"
+"speed" "20"
+"decel" "400"
+"wait" "-1"
+"distance" "30"
+"mass" "50"
+"attenuation" "2"
+}
+{
+"classname" "func_plat"
+"targetname" "kill"
+"spawnflags" "1"
+"model" "*26"
+"angle" "-1"
+"speed" "100"
+"lip" "8"
+"dmg" "150"
+"sounds" "3"
+"count" "2"
+"mass" "800"
+}
+{
+"classname" "trigger_push"
+"targetname" "a1"
+"target" "a2"
+"model" "*19"
+"angle" "0"
+"accel" "20"
+"wait" "1"
+"lip" "4"
+"height" "32"
+"dmg" "1"
+"sounds" "3"
+"distance" "180"
+"style" "33"
+}
+{
+"classname" "misc_blackhole"
+"targetname" "a1"
+"origin" "-414 860 -97"
+"angle" "-1"
+"accel" "100"
+"wait" "2"
+"lip" "4"
+"dmg" "40"
+"health" "60"
+"count" "1"
+"mass" "800"
+"message" "text 6"
+}
+{
+"classname" "func_areaportal"
+"targetname" "a3"
+"target" "a4"
+"origin" "-386 826 -63"
+"angle" "-2"
+"speed" "200"
+"decel" "100"
+"sounds" "2"
+"mass" "800"
+"style" "1"
+"volume" "1"
+"attenuation" "-1"
+}
+{
+"classname" "point_combat"
+"targetname" "a3"
+"target" "a4"
+"origin" "-378 847 -71"
+"angle" "180"
+"speed" "20"
+"decel" "50"
+"wait" "-1"
+"delay" "1"
+"dmg" "150"
+"health" "20"
+"mass" "800"
+"volume" "0.5"
+"killtarget" "kill"
+}
+{
+"classname" "func_plat"
+"targetname" "a4"
+"spawnflags" "1"
+"model" "*24"
+"angle" "180"
+"speed" "200"
+"wait" "2"
+"sounds" "3"
+"mass" "50"
+"killtarget" "kill"
+}
+{
+"classname" "item_health_small"
+"targetname" "a4"
+"origin" "-392 825 -66"
+"angle" "270"
+"accel" "20"
+"dmg" "5"
+"distance" "90"
+"mass" "50"
+}
+{
+"classname" "light_mine2"
+"targetname" "a1"
+"target" "a2"
+"origin" "-375 804 -60"
+"angle" "270"
+"lip" "8"
+"dmg" "1"
+"health" "60"
+"distance" "180"
+"mass" "50"
+"random" "1"
+"volume" "1"
+}
+{
+"classname" "trigger_key"
+"targetname" "kill"
+"target" "a3"
+"origin" "-398 802 -96"
+"angle" "0"
+"accel" "400"
+"wait" "2"
+"height" "32"
+"sounds" "2"
+"distance" "30"
+"volume" "0.5"
+"item" "key_power_cube"
+}
+{
+"classname" "trigger_always"
+"targetname" "a3"
+"target" "a4"
+"origin" "-394 867 -74"
+"angle" "45"
+"speed" "20"
+"delay" "1"
+"lip" "16"
+"dmg" "40"
+"health" "20"
+"distance" "180"
+"count" "5"
+"mass" "200"
+"attenuation" "3"
+"message" "text 1"
+}
+{
+"classname" "func_explosive"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "5"
+"model" "*17"
+"angle" "-2"
+"speed" "400"
+"wait" "1"
+"delay" "0.5"
+"dmg" "40"
+"mass" "50"
+"team" "team2"
+}
+{
+"classname" "func_areaportal"
+"targetname" "a2"
+"origin" "-399 875 -84"
+"angle" "270"
+"decel" "100"
+"health" "60"
+"random" "1"
+"style" "1"
+}
+{
+"classname" "trigger_multiple"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "0"
+"model" "*3"
+"angle" "-2"
+"speed" "100"
+"decel" "50"
+"random" "1"
+}
+{
+"classname" "target_temp_entity"
+"targetname" "a3"
+"target" "a4"
+"origin" "-404 871 -83"
+"angle" "0"
+"speed" "200"
+"decel" "20"
+"height" "100"
+"health" "60"
+"count" "2"
+"mass" "800"
+"style" "21"
+"message" "text 6"
+}
+{
+"classname" "trigger_key"
+"targetname" "a4"
+"origin" "-405 858 -78"
+"angle" "45"
+"speed" "400"
+"decel" "50"
+"lip" "4"
+"dmg" "1"
+"health" "60"
+"count" "2"
+"mass" "200"
+"item" "key_pass"
+}
+{
+"classname" "func_rotating"
+"targetname" "a4"
+"spawnflags" "113"
+"model" "*22"
+"angle" "-2"
+"speed" "50"
+"decel" "50"
+"delay" "0.5"
+"dmg" "150"
+"health" "60"
+"distance" "30"
+"mass" "800"
+"attenuation" "1"
+}
+{
+"classname" "misc_satellite_dish"
+"targetname" "a2"
+"origin" "-409 803 -84"
+"angle" "45"
+"speed" "50"
+"decel" "400"
+"delay" "0.5"
+"lip" "16"
+"dmg" "40"
+"sounds" "3"
+"distance" "30"
+"mass" "200"
+"attenuation" "3"
+"message" "text 2"
+}
+{
+"classname" "point_combat"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "0"
+"origin" "-410 839 -73"
+"angle" "270"
+"speed" "200"
+"height" "32"
+"health" "20"
+"distance" "180"
+"style" "3"
+"volume" "0.5"
+"attenuation" "3"
+"killtarget" "kill"
+}
+{
+"classname" "misc_gib_leg"
+"targetname" "a1"
+"target" "a2"
+"origin" "-413 843 -92"
+"angle" "180"
+"accel" "400"
+"dmg" "40"
+"sounds" "4"
+"distance" "90"
+"count" "1"
+"mass" "50"
+"message" "text 8"
+"killtarget" "kill"
+}
+room r17 1
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*16"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "2"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*11"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*14"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "17"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "2"
+"spawnflags" "13"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*8"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*34"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*22"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*23"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*30"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*3"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-169 83 144"
+"wait" "0"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "132 124 -293"
+"wait" "0"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "-155 195 263"
+"wait" "-1"
+"spawnflags" "1"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "-185 -219 -278"
+"wait" "0"
+"pathtarget" "a4"
+}
+{
+"classname" "turret_base"
+"model" "*27"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*17"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "-17 -22 -4"
+}
+{
+"classname" "trigger_hurt"
+"targetname" "a4"
+"spawnflags" "16"
+"model" "*29"
+"angle" "270"
+"speed" "200"
+"wait" "3"
+"dmg" "150"
+"health" "60"
+"sounds" "4"
+"distance" "90"
+"mass" "200"
+"random" "0.5"
+"style" "33"
+}
+{
+"classname" "info_null"
+"targetname" "a3"
+"target" "a4"
+"origin" "-418 836 -60"
+"angle" "45"
+"decel" "100"
+"lip" "4"
+"dmg" "1"
+"distance" "180"
+"count" "2"
+"mass" "800"
+"attenuation" "-1"
+"message" "text 7"
+}
+{
+"classname" "target_splash"
+"targetname" "a2"
+"origin" "-418 826 -90"
+"angle" "45"
+"speed" "200"
+"wait" "3"
+"lip" "16"
+"height" "64"
+"dmg" "40"
+"distance" "180"
+"random" "0.5"
+"attenuation" "-1"
+"message" "text 8"
+}
+{
+"classname" "func_conveyor"
+"targetname" "a3"
+"target" "a4"
+"model" "*29"
+"angle" "90"
+"speed" "20"
+"dmg" "5"
+"distance" "180"
+"attenuation" "-1"
+"team" "team2"
+}
+{
+"classname" "misc_blackhole"
+"targetname" "a1"
+"target" "a2"
+"origin" "-419 809 -74"
+"angle" "270"
+"speed" "50"
+"wait" "2"
+"lip" "16"
+"height" "100"
+"count" "2"
+"mass" "800"
+"message" "text 6"
+"killtarget" "kill"
+}
+{
+"classname" "trigger_key"
+"targetname" "a2"
+"spawnflags" "0"
+"origin" "-364 822 -94"
+"angle" "180"
+"speed" "50"
+"decel" "20"
+"lip" "8"
+"sounds" "3"
+"distance" "90"
+"random" "0.5"
+"attenuation" "3"
+"item" "key_red_key"
+}
+{
+"classname" "trigger_multiple"
+"targetname" "a2"
+"spawnflags" "7"
+"model" "*16"
+"angle" "-1"
+"speed" "200"
+"accel" "50"
+"decel" "20"
+"delay" "2"
+"sounds" "4"
+"mass" "800"
+"random" "0.5"
+}
+{
+"classname" "trigger_counter"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "1"
+"origin" "-402 828 -95"
+"angle" "-2"
+"decel" "20"
+"wait" "1"
+"dmg" "5"
+"distance" "180"
+"random" "0.5"
+"message" "text 3"
+}
+{
+"classname" "target_splash"
+"targetname" "kill"
+"origin" "-360 811 -84"
+"angle" "-2"
+"speed" "400"
+"lip" "4"
+"mass" "200"
+"random" "0.5"
+}
+{
+"classname" "trigger_once"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "3"
+"model" "*10"
+"angle" "45"
+"lip" "8"
+"dmg" "5"
+"sounds" "3"
+"random" "1"
+"volume" "0.5"
+"attenuation" "1"
+}
+{
+"classname" "misc_easterchick"
+"targetname" "a1"
+"origin" "-397 880 -78"
+"angle" "-1"
+"wait" "1"
+"height" "32"
+"dmg" "150"
+"volume" "1"
+"message" "text 6"
+}
+{
+"classname" "func_wall"
+"targetname" "a2"
+"spawnflags" "16"
+"model" "*21"
+"angle" "-2"
+"speed" "100"
+"decel" "400"
+"dmg" "1"
+"sounds" "3"
+"distance" "30"
+"random" "0.5"
+"style" "1"
+"attenuation" "2"
+"team" "team1"
+}
+{
+"classname" "light_mine2"
+"targetname" "a2"
+"target" "a3"
+"origin" "-406 807 -85"
+"angle" "0"
+"speed" "50"
+"accel" "400"
+"decel" "400"
+"dmg" "40"
+"sounds" "2"
+"distance" "30"
+"mass" "50"
+"attenuation" "3"
+}
+{
+"classname" "func_door_secret"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "1"
+"model" "*7"
+"angle" "45"
+"accel" "20"
+"lip" "16"
+"dmg" "150"
+"health" "20"
+"distance" "30"
+"mass" "200"
+"volume" "0.5"
+}
+{
+"classname" "monster_commander_body"
+"targetname" "a1"
+"origin" "-364 806 -81"
+"angle" "45"
+"delay" "0.5"
+"lip" "16"
+"health" "20"
+"sounds" "2"
+"mass" "50"
+"style" "33"
+"volume" "1"
+}
+{
+"classname" "trigger_relay"
+"targetname" "a3"
+"target" "a4"
+"origin" "-403 826 -76"
+"angle" "-1"
+"accel" "100"
+"decel" "100"
+"wait" "-1"
+"dmg" "1"
+"distance" "30"
+"count" "2"
+"volume" "0.5"
+}
+{
+"classname" "item_health"
+"targetname" "kill"
+"origin" "-385 853 -100"
+"angle" "180"
+"speed" "400"
+"accel" "400"
+"sounds" "4"
+"attenuation" "3"
+}
+{
+"classname" "func_timer"
+"targetname" "a4"
+"spawnflags" "0"
+"origin" "-373 825 -67"
+"angle" "-2"
+"speed" "20"
+"decel" "20"
+"wait" "1"
+"dmg" "5"
+"health" "20"
+"volume" "1"
+}
+{
+"classname" "func_explosive"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "6"
+"model" "*21"
+"angle" "90"
+"accel" "100"
+"decel" "20"
+"wait" "-1"
+"sounds" "3"
+"distance" "30"
+"count" "5"
+"attenuation" "3"
+"message" "text 6"
+}
+{
+"classname" "target_goal"
+"targetname" "a2"
+"target" "a3"
+"origin" "-410 880 -79"
+"angle" "180"
+"accel" "20"
+"decel" "50"
+"height" "64"
+"dmg" "150"
+"sounds" "3"
+"distance" "180"
+"mass" "200"
+"style" "1"
+"attenuation" "1"
+}
+{
+"classname" "misc_eastertank"
+"targetname" "a1"
+"origin" "-382 863 -71"
+"angle" "45"
+"lip" "4"
+"dmg" "1"
+"health" "60"
+"sounds" "1"
+"distance" "30"
+"mass" "800"
+"attenuation" "-1"
+}
+{
+"classname" "item_health_large"
+"targetname" "a2"
+"target" "a3"
+"origin" "-405 861 -62"
+"angle" "0"
+"speed" "200"
+"decel" "50"
+"wait" "3"
+"lip" "16"
+"dmg" "1"
+"volume" "0.5"
+}
+room r18 3
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*12"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "4"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*7"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*24"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "9"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "1"
+"spawnflags" "10"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*2"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*32"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*33"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*22"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*34"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*10"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "297 226 -295"
+"wait" "0"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "86 -11 -235"
+"wait" "0"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "68 39 293"
+"wait" "-1"
+"spawnflags" "1"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "-299 184 -220"
+"wait" "-1"
+"pathtarget" "a4"
+}
+{
+"classname" "turret_base"
+"model" "*16"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*24"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "1 -45 -58"
+}
+{
+"classname" "misc_easterchick2"
+"targetname" "a2"
+"target" "a3"
+"origin" "-413 822 -62"
+"angle" "270"
+"wait" "2"
+"delay" "2"
+"random" "0.5"
+"volume" "0.5"
+"killtarget" "kill"
+}
+{
+"classname" "func_killbox"
+"targetname" "a2"
+"target" "a3"
+"model" "*14"
+"angle" "0"
+"accel" "50"
+"wait" "-1"
+"dmg" "150"
+"health" "20"
+}
+{
+"classname" "misc_bigviper"
+"targetname" "kill"
+"origin" "-381 843 -63"
+"angle" "45"
+"decel" "20"
+"wait" "3"
+"delay" "0.5"
+"lip" "16"
+"dmg" "1"
+"sounds" "2"
+"count" "5"
+"random" "1"
+"volume" "0.5"
+}
+{
+"classname" "misc_gib_arm"
+"targetname" "a4"
+"origin" "-381 868 -73"
+"angle" "90"
+"dmg" "40"
+"sounds" "2"
+"mass" "800"
+"style" "33"
+"killtarget" "kill"
+}
+{
+"classname" "misc_blackhole"
+"targetname" "a3"
+"target" "a4"
+"origin" "-386 816 -86"
+"angle" "45"
+"speed" "50"
+"accel" "400"
+"decel" "20"
+"wait" "-1"
+"lip" "8"
+"height" "64"
+"sounds" "1"
+"distance" "90"
+"attenuation" "-1"
+}
+{
+"classname" "func_conveyor"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "2"
+"model" "*19"
+"angle" "270"
+"accel" "20"
+"decel" "20"
+"wait" "3"
+"delay" "1"
+"dmg" "1"
+"health" "60"
+"sounds" "3"
+"distance" "30"
+"attenuation" "-1"
+}
+{
+"classname" "target_spawner"
+"targetname" "a3"
+"target" "ammo_shells"
+"origin" "-360 858 -79"
+"angle" "45"
+"decel" "20"
+"lip" "16"
+"dmg" "40"
+"sounds" "1"
+"distance" "180"
+"attenuation" "3"
+}
+{
+"classname" "point_combat"
+"targetname" "a4"
+"origin" "-420 834 -79"
+"angle" "-1"
+"decel" "20"
+"wait" "2"
+"delay" "2"
+"lip" "8"
+"sounds" "1"
+"mass" "800"
+"random" "1"
+"volume" "0.5"
+}
+{
+"classname" "func_rotating"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "214"
+"model" "*24"
+"angle" "180"
+"speed" "50"
+"accel" "20"
+"wait" "-1"
+"delay" "1"
+"height" "64"
+"health" "60"
+"sounds" "1"
+"mass" "800"
+"attenuation" "2"
+}
+{
+"classname" "misc_deadsoldier"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "7"
+"origin" "-407 806 -64"
+"angle" "0"
+"speed" "100"
+"delay" "0.5"
+"distance" "30"
+"volume" "0.5"
+"attenuation" "1"
+}
+{
+"classname" "misc_banner"
+"targetname" "a2"
+"origin" "-395 860 -61"
+"angle" "270"
+"speed" "200"
+"decel" "100"
+"height" "100"
+"health" "20"
+"distance" "90"
+"count" "1"
+"mass" "50"
+"style" "33"
+"volume" "1"
+}
+{
+"classname" "func_timer"
+"targetname" "a3"
+"spawnflags" "0"
+"origin" "-374 842 -87"
+"angle" "0"
+"speed" "20"
+"dmg" "1"
+"distance" "90"
+"random" "0.5"
+"attenuation" "3"
+"team" "team1"
+"wait" "1"
+}
+{
+"classname" "func_timer"
+"targetname" "kill"
+"target" "a4"
+"spawnflags" "1"
+"origin" "-410 873 -73"
+"angle" "45"
+"wait" "1"
+"lip" "4"
+"dmg" "40"
+"distance" "30"
+"mass" "200"
+"volume" "0.5"
+"attenuation" "1"
+}
+{
+"classname" "func_door"
+"targetname" "a3"
+"target" "a4"
+"model" "*10"
+"angle" "45"
+"speed" "50"
+"height" "32"
+"dmg" "150"
+"distance" "30"
+"count" "2"
+"mass" "200"
+"attenuation" "3"
+}
+{
+"classname" "info_player_intermission"
+"targetname" "a2"
+"target" "a3"
+"origin" "-382 846 -65"
+"angle" "270"
+"speed" "50"
+"accel" "50"
+"decel" "100"
+"wait" "3"
+"delay" "2"
+"dmg" "40"
+"sounds" "3"
+"distance" "180"
+"count" "1"
+"random" "0.5"
+"volume" "0.5"
+}
+{
+"classname" "misc_bigviper"
+"targetname" "a1"
+"target" "a2"
+"origin" "-410 839 -60"
+"angle" "90"
+"speed" "200"
+"decel" "50"
+"wait" "1"
+"dmg" "1"
+"distance" "90"
+"mass" "200"
+"random" "0.5"
+"attenuation" "-1"
+"message" "text 5"
+}
+{
+"classname" "func_object"
+"targetname" "a4"
+"spawnflags" "1"
+"model" "*9"
+"angle" "270"
+"accel" "100"
+"decel" "400"
+"height" "32"
+"sounds" "3"
+"style" "1"
+"volume" "0.5"
+}
+{
+"classname" "target_explosion"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "0"
+"origin" "-384 854 -79"
+"angle" "180"
+"speed" "100"
+"accel" "400"
+"lip" "4"
+"height" "64"
+"health" "60"
+}
+{
+"classname" "func_rotating"
+"targetname" "a1"
+"target" "a2"
+"model" "*23"
+"angle" "-2"
+"speed" "20"
+"lip" "8"
+"sounds" "3"
+"count" "2"
+"mass" "800"
+"volume" "1"
+}
+{
+"classname" "misc_banner"
+"targetname" "kill"
+"origin" "-414 855 -65"
+"angle" "90"
+"wait" "1"
+"dmg" "40"
+"distance" "180"
+"mass" "50"
+"killtarget" "kill"
+}
+{
+"classname" "misc_easterchick"
+"targetname" "a3"
+"origin" "-389 820 -79"
+"angle" "45"
+"speed" "50"
+"wait" "-1"
+"height" "32"
+"dmg" "150"
+"mass" "800"
+"attenuation" "-1"
+}
+{
+"classname" "misc_bigviper"
+"targetname" "a4"
+"origin" "-410 839 -72"
+"angle" "-2"
+"accel" "20"
+"dmg" "150"
+}
+room r19 4
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*19"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "2"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*28"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*7"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "67"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "2"
+"spawnflags" "6"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*12"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*17"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*18"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*14"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*31"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*2"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "115 -38 140"
+"wait" "0"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "-167 172 -287"
+"wait" "-1"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "-253 -59 -83"
+"wait" "-1"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "262 -112 -236"
+"wait" "0"
+"pathtarget" "a4"
+"speed" "150"
+}
+{
+"classname" "turret_base"
+"model" "*12"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*11"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "-17 92 20"
+}
+{
+"classname" "misc_bigviper"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 802 -72"
+"angle" "270"
+"speed" "20"
+"accel" "20"
+"decel" "50"
+"wait" "3"
+"mass" "800"
+"random" "0.5"
+}
+{
+"classname" "misc_gib_arm"
+"targetname" "a2"
+"origin" "-407 876 -67"
+"angle" "-2"
+"speed" "50"
+"accel" "400"
+"wait" "-1"
+"health" "20"
+"distance" "180"
+"mass" "800"
+"random" "1"
+"volume" "1"
+}
+{
+"classname" "item_health_large"
+"targetname" "a3"
+"target" "a4"
+"origin" "-404 835 -91"
+"angle" "0"
+"decel" "400"
+"wait" "1"
+"lip" "16"
+"dmg" "1"
+"sounds" "4"
+"killtarget" "kill"
+}
+{
+"classname" "func_object"
+"targetname" "a4"
+"model" "*17"
+"angle" "90"
+"speed" "20"
+"decel" "20"
+"wait" "3"
+"distance" "90"
+"style" "33"
+"attenuation" "3"
+"message" "text 5"
+}
+{
+"classname" "func_plat"
+"targetname" "a1"
+"target" "a2"
+"model" "*19"
+"angle" "45"
+"accel" "400"
+"decel" "100"
+"distance" "180"
+"mass" "200"
+"random" "0.5"
+"style" "3"
+}
+{
+"classname" "info_player_intermission"
+"targetname" "a1"
+"origin" "-388 815 -72"
+"angle" "45"
+"speed" "100"
+"height" "64"
+"dmg" "40"
+"sounds" "2"
+"distance" "90"
+"count" "5"
+"random" "1"
+"volume" "0.5"
+"attenuation" "2"
+}
+{
+"classname" "point_combat"
+"targetname" "a3"
+"spawnflags" "0"
+"origin" "-410 832 -93"
+"angle" "180"
+"speed" "100"
+"accel" "400"
+"lip" "8"
+"dmg" "40"
+"style" "3"
+"volume" "1"
+"attenuation" "2"
+}
+{
+"classname" "trigger_always"
+"targetname" "a1"
+"target" "a2"
+"origin" "-391 856 -69"
+"angle" "0"
+"speed" "50"
+"accel" "50"
+"distance" "90"
+"random" "0.5"
+"attenuation" "2"
+}
+{
+"classname" "trigger_multiple"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "1"
+"model" "*3"
+"angle" "-2"
+"accel" "20"
+"wait" "3"
+"distance" "180"
+"volume" "1"
+}
+{
+"classname" "trigger_push"
+"targetname" "a1"
+"spawnflags" "1"
+"model" "*3"
+"angle" "270"
+"speed" "400"
+"accel" "20"
+"dmg" "5"
+"health" "20"
+"distance" "30"
+"mass" "200"
+}
+{
+"classname" "target_crosslevel_trigger"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "178"
+"origin" "-401 837 -77"
+"angle" "45"
+"speed" "100"
+"wait" "-1"
+"health" "20"
+"sounds" "3"
+"distance" "180"
+"style" "1"
+}
+{
+"classname" "trigger_relay"
+"targetname" "a2"
+"target" "a3"
+"origin" "-366 821 -64"
+"angle" "-1"
+"decel" "50"
+"wait" "1"
+"height" "32"
+"dmg" "150"
+"sounds" "2"
+"distance" "30"
+"count" "2"
+"mass" "50"
+"attenuation" "1"
+"message" "text 8"
+}
+{
+"classname" "func_conveyor"
+"targetname" "a1"
+"spawnflags" "3"
+"model" "*30"
+"angle" "-2"
+"speed" "50"
+"accel" "20"
+"health" "60"
+"sounds" "2"
+"count" "2"
+"mass" "50"
+"random" "0.5"
+"attenuation" "-1"
+"killtarget" "kill"
+}
+{
+"classname" "target_secret"
+"targetname" "a2"
+"target" "a3"
+"origin" "-365 866 -75"
+"angle" "180"
+"delay" "2"
+"lip" "16"
+"dmg" "5"
+"sounds" "3"
+"style" "33"
+"volume" "0.5"
+"message" "text 5"
+}
+{
+"classname" "target_splash"
+"targetname" "kill"
+"origin" "-384 877 -63"
+"angle" "-2"
+"speed" "50"
+"decel" "400"
+"lip" "16"
+"height" "32"
+"sounds" "1"
+"distance" "90"
+"count" "1"
+}
+{
+"classname" "func_areaportal"
+"targetname" "a4"
+"origin" "-370 813 -76"
+"angle" "45"
+"speed" "20"
+"accel" "50"
+"decel" "100"
+"wait" "2"
+"health" "60"
+"distance" "30"
+"count" "1"
+"mass" "50"
+"style" "3"
+}
+{
+"classname" "point_combat"
+"targetname" "a4"
+"spawnflags" "1"
+"origin" "-390 843 -72"
+"angle" "-2"
+"speed" "100"
+"wait" "2"
+"height" "100"
+"sounds" "3"
+"count" "2"
+"random" "1"
+"style" "33"
+"volume" "1"
+"attenuation" "1"
+}
+{
+"classname" "func_wall"
+"targetname" "a2"
+"target" "a3"
+"model" "*26"
+"angle" "180"
+"speed" "400"
+"decel" "400"
+"wait" "3"
+"dmg" "5"
+"sounds" "1"
+"distance" "180"
+"mass" "50"
+"volume" "0.5"
+}
+{
+"classname" "trigger_key"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "0"
+"origin" "-400 846 -82"
+"angle" "-1"
+"speed" "200"
+"accel" "50"
+"wait" "2"
+"height" "100"
+"sounds" "3"
+"distance" "30"
+"count" "5"
+"random" "0.5"
+"message" "text 3"
+"item" "key_power_cube"
+}
+{
+"classname" "target_help"
+"targetname" "a2"
+"target" "a3"
+"origin" "-412 865 -93"
+"angle" "270"
+"speed" "200"
+"accel" "100"
+"decel" "100"
+"delay" "2"
+"lip" "8"
+"dmg" "5"
+"distance" "90"
+"message" "go on"
+}
+{
+"classname" "func_door_secret"
+"targetname" "a4"
+"spawnflags" "2"
+"model" "*16"
+"angle" "-1"
+"lip" "16"
+"height" "32"
+"mass" "50"
+"style" "3"
+"message" "text 1"
+"team" "team1"
+}
+{
+"classname" "trigger_push"
+"targetname" "a1"
+"target" "a2"
+"model" "*22"
+"angle" "180"
+"dmg" "5"
+"distance" "30"
+"mass" "800"
+"random" "1"
+"volume" "0.5"
+"attenuation" "-1"
+}
+room r20 0
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*33"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "3"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*13"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*30"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "67"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "0"
+"spawnflags" "6"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*17"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*21"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*24"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*11"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*7"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*21"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "6 -169 -12"
+"wait" "1"
+"pathtarget" "a4"
+"speed" "150"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "221 -182 135"
+"wait" "0"
+"speed" "150"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "-270 -203 -296"
+"wait" "-1"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "146 93 257"
+"wait" "-1"
+"pathtarget" "a4"
+"speed" "150"
+}
+{
+"classname" "turret_base"
+"model" "*23"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*19"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "85 99 82"
+}
+{
+"classname" "trigger_key"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "0"
+"origin" "-388 864 -78"
+"angle" "-1"
+"wait" "2"
+"height" "100"
+"sounds" "3"
+"distance" "30"
+"random" "0.5"
+"item" "key_blue_key"
+}
+{
+"classname" "trigger_monsterjump"
+"targetname" "a3"
+"target" "a4"
+"model" "*31"
+"angle" "270"
+"wait" "1"
+"lip" "16"
+"dmg" "5"
+"sounds" "3"
+"mass" "200"
+"attenuation" "2"
+}
+{
+"classname" "misc_easterchick"
+"targetname" "a2"
+"target" "a3"
+"origin" "-380 871 -92"
+"angle" "-1"
+"wait" "-1"
+"delay" "2"
+"health" "60"
+"distance" "30"
+"count" "2"
+"mass" "200"
+"style" "33"
+}
+{
+"classname" "func_button"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "0"
+"model" "*12"
+"angle" "90"
+"accel" "100"
+"decel" "50"
+"sounds" "1"
+"count" "1"
+"mass" "800"
+"style" "3"
+}
+{
+"classname" "misc_gib_head"
+"targetname" "a4"
+"origin" "-419 805 -96"
+"angle" "90"
+"accel" "20"
+"decel" "50"
+"wait" "-1"
+"delay" "2"
+"lip" "16"
+"health" "60"
+"distance" "90"
+"count" "5"
+"random" "1"
+"style" "3"
+"volume" "0.5"
+}
+{
+"classname" "item_health"
+"targetname" "a4"
+"origin" "-372 835 -69"
+"angle" "90"
+"dmg" "150"
+"health" "60"
+"distance" "90"
+"random" "0.5"
+"style" "3"
+"volume" "0.5"
+"message" "text 7"
+}
+{
+"classname" "target_secret"
+"targetname" "a2"
+"origin" "-384 822 -67"
+"angle" "270"
+"wait" "-1"
+"dmg" "5"
+"health" "20"
+"sounds" "1"
+"distance" "180"
+"count" "5"
+}
+{
+"classname" "misc_banner"
+"targetname" "a3"
+"target" "a4"
+"origin" "-392 830 -65"
+"angle" "0"
+"speed" "20"
+"decel" "100"
+"height" "64"
+"count" "5"
+"message" "text 5"
+}
+{
+"classname" "target_crosslevel_trigger"
+"targetname" "a2"
+"spawnflags" "249"
+"origin" "-383 813 -95"
+"angle" "90"
+"wait" "2"
+"sounds" "2"
+"distance" "30"
+"mass" "50"
+"message" "text 5"
+}
+{
+"classname" "func_conveyor"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "3"
+"model" "*27"
+"angle" "0"
+"wait" "-1"
+"delay" "1"
+"dmg" "40"
+"health" "20"
+"count" "1"
+"message" "text 4"
+}
+{
+"classname" "func_door"
+"targetname" "a4"
+"model" "*14"
+"angle" "90"
+"decel" "400"
+"dmg" "1"
+"health" "20"
+"count" "5"
+"random" "0.5"
+"style" "33"
+"attenuation" "-1"
+"message" "text 5"
+}
+{
+"classname" "trigger_push"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "0"
+"model" "*32"
+"angle" "0"
+"speed" "20"
+"accel" "100"
+"decel" "20"
+"lip" "4"
+"count" "1"
+"message" "text 9"
+}
+{
+"classname" "trigger_key"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "0"
+"origin" "-398 809 -98"
+"angle" "45"
+"speed" "200"
+"decel" "20"
+"wait" "-1"
+"delay" "1"
+"lip" "8"
+"height" "32"
+"dmg" "40"
+"count" "5"
+"attenuation" "1"
+"item" "key_red_key"
+}
+{
+"classname" "misc_easterchick"
+"targetname" "a4"
+"origin" "-376 857 -95"
+"angle" "-2"
+"speed" "50"
+"decel" "400"
+"dmg" "150"
+"health" "20"
+"sounds" "1"
+"random" "1"
+"style" "1"
+"message" "text 4"
+}
+{
+"classname" "target_spawner"
+"targetname" "a3"
+"origin" "-371 865 -99"
+"angle" "0"
+"speed" "400"
+"decel" "50"
+"sounds" "3"
+"count" "2"
+"style" "1"
+"message" "text 2"
+"target" "misc_explobox"
+}
+{
+"classname" "trigger_always"
+"targetname" "a4"
+"origin" "-418 865 -67"
+"angle" "180"
+"wait" "2"
+"height" "32"
+"dmg" "150"
+"distance" "180"
+"count" "1"
+"random" "1"
+"volume" "1"
+"attenuation" "1"
+"killtarget" "kill"
+}
+{
+"classname" "target_temp_entity"
+"targetname" "a2"
+"target" "a3"
+"origin" "-378 870 -85"
+"angle" "-1"
+"speed" "400"
+"accel" "100"
+"decel" "50"
+"wait" "1"
+"height" "64"
+"dmg" "5"
+"sounds" "1"
+"mass" "800"
+"volume" "1"
+"attenuation" "2"
+"style" "6"
+}
+{
+"classname" "misc_banner"
+"targetname" "a4"
+"origin" "-378 819 -95"
+"angle" "270"
+"speed" "200"
+"accel" "100"
+"decel" "100"
+"wait" "-1"
+"lip" "16"
+"dmg" "1"
+"distance" "180"
+"random" "1"
+"style" "1"
+"volume" "1"
+}
+{
+"classname" "func_object"
+"targetname" "a3"
+"target" "a4"
+"model" "*19"
+"angle" "180"
+"wait" "2"
+"delay" "1"
+"height" "32"
+"dmg" "5"
+"health" "20"
+"sounds" "4"
+"distance" "90"
+"mass" "800"
+"attenuation" "1"
+}
+{
+"classname" "trigger_multiple"
+"targetname" "a4"
+"spawnflags" "4"
+"model" "*1"
+"angle" "270"
+"accel" "100"
+"wait" "-1"
+"height" "32"
+"dmg" "40"
+"distance" "180"
+"style" "33"
+"volume" "1"
+"message" "text 5"
+}
+{
+"classname" "light_mine2"
+"targetname" "a4"
+"origin" "-383 828 -95"
+"angle" "-2"
+"wait" "-1"
+"dmg" "150"
+"sounds" "3"
+"distance" "180"
+"count" "1"
+"mass" "800"
+}
+{
+"classname" "trigger_counter"
+"targetname" "a4"
+"spawnflags" "1"
+"origin" "-372 815 -99"
+"angle" "-1"
+"speed" "20"
+"accel" "20"
+"decel" "100"
+"wait" "3"
+"height" "64"
+"dmg" "1"
+"sounds" "1"
+"distance" "180"
+"count" "2"
+"volume" "1"
+"message" "text 8"
+}
+room r21 1
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*6"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "3"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*26"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*12"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "33"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "1"
+"spawnflags" "9"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*12"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*28"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*4"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*28"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*9"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*2"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "181 138 47"
+"wait" "-1"
+"speed" "150"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "-113 140 -182"
+"wait" "1"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "242 200 -114"
+"wait" "1"
+"pathtarget" "a4"
+"speed" "150"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "171 74 81"
+"wait" "0"
+}
+{
+"classname" "turret_base"
+"model" "*1"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*17"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "9 44 -88"
+}
+{
+"classname" "target_crosslevel_trigger"
+"targetname" "a1"
+"spawnflags" "97"
+"origin" "-383 826 -60"
+"angle" "-2"
+"speed" "100"
+"accel" "400"
+"dmg" "40"
+"distance" "30"
+"count" "5"
+"volume" "1"
+"message" "text 1"
+}
+{
+"classname" "func_button"
+"targetname" "a4"
+"spawnflags" "0"
+"model" "*12"
+"angle" "180"
+"speed" "100"
+"accel" "100"
+"decel" "20"
+"wait" "2"
+"dmg" "1"
+"count" "2"
+"mass" "50"
+}
+{
+"classname" "item_health_large"
+"targetname" "a1"
+"target" "a2"
+"origin" "-378 871 -64"
+"angle" "45"
+"accel" "50"
+"decel" "400"
+"wait" "1"
+"dmg" "1"
+"sounds" "2"
+"distance" "180"
+"random" "1"
+}
+{
+"classname" "trigger_push"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "0"
+"model" "*5"
+"angle" "45"
+"speed" "20"
+"accel" "20"
+"decel" "20"
+"dmg" "1"
+"health" "60"
+"distance" "180"
+"style" "3"
+"volume" "1"
+"attenuation" "3"
+"message" "text 3"
+}
+{
+"classname" "misc_gib_head"
+"targetname" "a1"
+"target" "a2"
+"origin" "-382 805 -76"
+"angle" "180"
+"wait" "-1"
+"delay" "0.5"
+"dmg" "150"
+"health" "20"
+"sounds" "1"
+"count" "1"
+"mass" "50"
+"random" "0.5"
+"volume" "0.5"
+"message" "text 7"
+}
+{
+"classname" "target_spawner"
+"targetname" "a3"
+"target" "misc_gib_arm"
+"origin" "-420 828 -85"
+"angle" "-2"
+"decel" "400"
+"height" "100"
+"dmg" "150"
+"health" "60"
+"distance" "30"
+"count" "1"
+"mass" "800"
+"message" "text 4"
+"killtarget" "kill"
+}
+{
+"classname" "light_mine2"
+"targetname" "a1"
+"target" "a2"
+"origin" "-382 868 -94"
+"angle" "45"
+"speed" "50"
+"decel" "20"
+"wait" "-1"
+"height" "64"
+"sounds" "1"
+"count" "5"
+"message" "text 6"
+}
+{
+"classname" "misc_easterchick2"
+"targetname" "a1"
+"target" "a2"
+"origin" "-373 834 -84"
+"angle" "90"
+"decel" "50"
+"delay" "2"
+"health" "20"
+"sounds" "2"
+"distance" "180"
+"count" "1"
+"volume" "1"
+"attenuation" "3"
+"message" "text 7"
+}
+{
+"classname" "target_goal"
+"targetname" "a1"
+"origin" "-407 873 -70"
+"angle" "-1"
+"accel" "50"
+"wait" "1"
+"height" "32"
+"count" "1"
+"mass" "800"
+"attenuation" "1"
+}
+{
+"classname" "func_door_secret"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "1"
+"model" "*10"
+"angle" "-2"
+"speed" "50"
+"accel" "20"
+"wait" "3"
+"dmg" "40"
+"sounds" "1"
+"distance" "90"
+"count" "1"
+"mass" "50"
+"random" "0.5"
+"volume" "0.5"
+"attenuation" "1"
+}
+{
+"classname" "func_conveyor"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "2"
+"model" "*32"
+"angle" "-1"
+"speed" "50"
+"accel" "20"
+"wait" "3"
+"lip" "4"
+"sounds" "4"
+"distance" "90"
+"mass" "50"
+"volume" "0.5"
+"message" "text 8"
+"team" "team1"
+}
+{
+"classname" "misc_explobox"
+"targetname" "a2"
+"origin" "-382 876 -80"
+"angle" "-2"
+"decel" "20"
+"wait" "3"
+"dmg" "150"
+"mass" "200"
+"volume" "1"
+}
+{
+"classname" "misc_satellite_dish"
+"targetname" "a4"
+"origin" "-389 873 -71"
+"angle" "-2"
+"wait" "2"
+"delay" "2"
+"lip" "16"
+"height" "32"
+"dmg" "40"
+"sounds" "3"
+"distance" "90"
+"count" "2"
+"attenuation" "-1"
+}
+{
+"classname" "info_null"
+"targetname" "a2"
+"target" "a3"
+"origin" "-376 820 -76"
+"angle" "0"
+"speed" "400"
+"accel" "400"
+"decel" "50"
+"wait" "3"
+"lip" "16"
+"health" "60"
+"distance" "90"
+"mass" "200"
+"message" "text 3"
+}
+{
+"classname" "func_rotating"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "45"
+"model" "*14"
+"angle" "-2"
+"dmg" "5"
+"mass" "200"
+"random" "0.5"
+}
+{
+"classname" "item_health"
+"targetname" "a4"
+"origin" "-374 806 -90"
+"angle" "45"
+"accel" "20"
+"health" "20"
+"sounds" "1"
+"count" "2"
+"style" "3"
+"attenuation" "-1"
+}
+{
+"classname" "func_conveyor"
+"targetname" "a4"
+"spawnflags" "1"
+"model" "*1"
+"angle" "0"
+"speed" "200"
+"decel" "50"
+"wait" "-1"
+"lip" "8"
+"dmg" "1"
+"sounds" "3"
+"distance" "30"
+"mass" "50"
+"volume" "1"
+"attenuation" "3"
+}
+{
+"classname" "info_null"
+"targetname" "a3"
+"target" "a4"
+"origin" "-377 855 -100"
+"angle" "0"
+"accel" "400"
+"decel" "20"
+"lip" "8"
+"dmg" "5"
+"health" "60"
+"style" "3"
+"attenuation" "3"
+}
+{
+"classname" "misc_easterchick2"
+"targetname" "kill"
+"origin" "-412 866 -89"
+"angle" "45"
+"speed" "400"
+"accel" "100"
+"wait" "3"
+"dmg" "40"
+"mass" "50"
+"random" "0.5"
+"style" "33"
+"attenuation" "2"
+}
+{
+"classname" "trigger_push"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "1"
+"model" "*7"
+"angle" "90"
+"speed" "100"
+"decel" "100"
+"height" "100"
+"dmg" "1"
+"count" "2"
+"style" "33"
+"volume" "0.5"
+"message" "text 9"
+}
+{
+"classname" "func_water"
+"targetname" "a4"
+"spawnflags" "1"
+"model" "*25"
+"angle" "-1"
+"decel" "400"
+"wait" "-1"
+"lip" "4"
+"dmg" "40"
+"health" "60"
+"mass" "800"
+"random" "1"
+"style" "1"
+"message" "text 3"
+}
+{
+"classname" "target_speaker"
+"targetname" "a4"
+"spawnflags" "1"
+"origin" "-375 800 -100"
+"angle" "180"
+"speed" "50"
+"accel" "20"
+"decel" "50"
+"wait" "2"
+"delay" "0.5"
+"height" "100"
+"dmg" "1"
+"sounds" "4"
+"count" "2"
+"mass" "800"
+"volume" "0.5"
+"attenuation" "-1"
+"noise" "world/drip_amb"
+"killtarget" "kill"
+}
+room r22 3
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*33"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "3"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*20"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*5"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "9"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "1"
+"spawnflags" "5"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*7"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*20"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*29"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*16"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*26"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*25"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-155 36 -13"
+"wait" "-1"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "-178 234 162"
+"wait" "0"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "-12 78 -260"
+"wait" "1"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "91 -227 166"
+"wait" "0"
+}
+{
+"classname" "turret_base"
+"model" "*1"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*13"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "21 6 -24"
+}
+{
+"classname" "misc_deadsoldier"
+"targetname" "a1"
+"spawnflags" "13"
+"origin" "-371 847 -60"
+"angle" "270"
+"speed" "100"
+"accel" "50"
+"wait" "1"
+"dmg" "150"
+"sounds" "3"
+"distance" "90"
+"mass" "800"
+"attenuation" "-1"
+}
+{
+"classname" "info_player_coop"
+"targetname" "a2"
+"target" "a3"
+"origin" "-388 811 -78"
+"angle" "-1"
+"speed" "200"
+"height" "100"
+"dmg" "1"
+"sounds" "2"
+"mass" "800"
+"style" "1"
+}
+{
+"classname" "target_temp_entity"
+"targetname" "a4"
+"origin" "-392 871 -82"
+"angle" "-1"
+"accel" "400"
+"wait" "-1"
+"lip" "4"
+"sounds" "3"
+"distance" "30"
+"count" "5"
+"mass" "800"
+"style" "22"
+}
+{
+"classname" "info_player_coop"
+"targetname" "a3"
+"target" "a4"
+"origin" "-363 860 -82"
+"angle" "-2"
+"speed" "20"
+"decel" "20"
+"height" "64"
+"health" "20"
+"sounds" "3"
+"distance" "30"
+"count" "1"
+"mass" "200"
+"attenuation" "3"
+}
+{
+"classname" "func_object"
+"targetname" "a4"
+"model" "*1"
+"angle" "-2"
+"speed" "50"
+"accel" "100"
+"wait" "1"
+"sounds" "2"
+"distance" "90"
+"count" "1"
+"attenuation" "-1"
+}
+{
+"classname" "trigger_relay"
+"targetname" "kill"
+"origin" "-375 863 -86"
+"angle" "180"
+"speed" "200"
+"accel" "400"
+"lip" "8"
+"dmg" "150"
+"health" "20"
+"mass" "200"
+"random" "1"
+"message" "text 7"
+}
+{
+"classname" "target_goal"
+"targetname" "kill"
+"origin" "-403 833 -84"
+"angle" "45"
+"health" "20"
+"mass" "200"
+"style" "1"
+"message" "text 6"
+}
+{
+"classname" "trigger_relay"
+"targetname" "a2"
+"target" "a3"
+"origin" "-366 834 -93"
+"angle" "180"
+"speed" "400"
+"wait" "-1"
+"lip" "4"
+"height" "32"
+"mass" "50"
+"style" "1"
+"volume" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "3"
+"origin" "-389 827 -75"
+"angle" "270"
+"speed" "400"
+"wait" "-1"
+"height" "64"
+"count" "2"
+"volume" "1"
+"noise" "world/drip_amb"
+}
+{
+"classname" "target_crosslevel_target"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "199"
+"origin" "-389 856 -64"
+"angle" "90"
+"speed" "100"
+"decel" "20"
+"wait" "1"
+"delay" "2"
+"height" "32"
+"dmg" "1"
+"health" "20"
+"sounds" "1"
+"count" "1"
+"random" "0.5"
+"style" "1"
+}
+{
+"classname" "func_conveyor"
+"targetname" "a3"
+"target" "a4"
+"model" "*27"
+"angle" "90"
+"speed" "200"
+"decel" "50"
+"dmg" "1"
+"sounds" "2"
+"mass" "200"
+"volume" "0.5"
+}
+{
+"classname" "item_health"
+"targetname" "a4"
+"origin" "-401 871 -70"
+"angle" "45"
+"speed" "50"
+"accel" "400"
+"decel" "400"
+"height" "32"
+"dmg" "5"
+"health" "20"
+"distance" "180"
+"count" "5"
+"mass" "800"
+"random" "0.5"
+"style" "33"
+}
+{
+"classname" "target_earthquake"
+"targetname" "a1"
+"target" "a2"
+"origin" "-373 830 -85"
+"angle" "-2"
+"speed" "200"
+"delay" "2"
+"dmg" "150"
+"health" "60"
+"distance" "180"
+"count" "2"
+"mass" "800"
+}
+{
+"classname" "func_areaportal"
+"targetname" "a1"
+"target" "a2"
+"origin" "-400 879 -87"
+"angle" "270"
+"speed" "20"
+"delay" "2"
+"height" "64"
+"health" "20"
+"mass" "800"
+"style" "3"
+}
+{
+"classname" "target_crosslevel_target"
+"targetname" "a1"
+"target" "a2"
+"spawnflags" "83"
+"origin" "-372 873 -86"
+"angle" "270"
+"decel" "400"
+"wait" "1"
+"dmg" "5"
+"distance" "90"
+"mass" "800"
+"message" "text 3"
+}
+{
+"classname" "trigger_relay"
+"targetname" "a2"
+"target" "a3"
+"origin" "-377 848 -60"
+"angle" "180"
+"height" "32"
+"dmg" "150"
+"sounds" "2"
+"distance" "180"
+"mass" "200"
+"random" "0.5"
+"attenuation" "3"
+}
+{
+"classname" "trigger_monsterjump"
+"targetname" "kill"
+"target" "a4"
+"model" "*25"
+"angle" "45"
+"wait" "3"
+"delay" "0.5"
+"dmg" "40"
+"distance" "30"
+"random" "0.5"
+"volume" "0.5"
+"message" "text 1"
+}
+{
+"classname" "func_plat"
+"targetname" "kill"
+"model" "*17"
+"angle" "-1"
+"wait" "2"
+"height" "32"
+"distance" "90"
+"count" "1"
+"mass" "800"
+}
+{
+"classname" "target_temp_entity"
+"targetname" "kill"
+"target" "a3"
+"origin" "-365 836 -93"
+"angle" "-1"
+"speed" "100"
+"mass" "200"
+"random" "0.5"
+"attenuation" "2"
+"style" "5"
+}
+{
+"classname" "misc_eastertank"
+"targetname" "a4"
+"origin" "-410 853 -65"
+"angle" "45"
+"speed" "20"
+"accel" "20"
+"wait" "-1"
+"dmg" "40"
+"health" "20"
+"count" "2"
+"attenuation" "1"
+}
+{
+"classname" "trigger_once"
+"targetname" "a1"
+"model" "*6"
+"angle" "180"
+"speed" "20"
+"wait" "1"
+"height" "64"
+"count" "1"
+"random" "1"
+"style" "1"
+"message" "text 6"
+}
+room r23 4
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-392 840 -104"
+}
+{
+"classname" "light"
+"targetname" "lamp"
+"style" "34"
+"origin" "0 0 0"
+}
+{
+"classname" "func_train"
+"model" "*4"
+"targetname" "a2"
+"target" "c1"
+"speed" "100"
+"spawnflags" "4"
+"dmg" "5"
+}
+{
+"classname" "func_train"
+"model" "*6"
+"targetname" "lift"
+"target" "c1"
+"speed" "200"
+}
+{
+"classname" "trigger_elevator"
+"target" "lift"
+"targetname" "floor"
+}
+{
+"classname" "func_button"
+"model" "*27"
+"target" "floor"
+"pathtarget" "c2"
+"targetname" "a1"
+}
+{
+"classname" "misc_viper"
+"target" "c1"
+"targetname" "a1"
+"speed" "300"
+}
+{
+"classname" "misc_strogg_ship"
+"target" "c2"
+"targetname" "a2"
+}
+{
+"classname" "misc_viper_bomb"
+"targetname" "a3"
+"origin" "-392 840 0"
+"dmg" "100"
+}
+{
+"classname" "misc_teleporter"
+"target" "exit"
+"origin" "-380 820 -100"
+"angle" "90"
+}
+{
+"classname" "misc_teleporter_dest"
+"targetname" "exit"
+"origin" "-300 840 -100"
+"angle" "180"
+}
+{
+"classname" "target_laser"
+"targetname" "a2"
+"origin" "-420 840 -80"
+"angle" "0"
+"spawnflags" "9"
+"dmg" "3"
+}
+{
+"classname" "target_laser"
+"targetname" "a3"
+"target" "a4"
+"origin" "-420 860 -80"
+"spawnflags" "3"
+}
+{
+"classname" "func_clock"
+"targetname" "a1"
+"target" "panel"
+"pathtarget" "a4"
+"count" "5"
+"style" "0"
+"spawnflags" "13"
+}
+{
+"classname" "target_string"
+"targetname" "panel"
+"team" "digits"
+}
+{
+"classname" "target_character"
+"model" "*22"
+"team" "digits"
+"count" "1"
+}
+{
+"classname" "target_character"
+"model" "*22"
+"team" "digits"
+"count" "2"
+}
+{
+"classname" "target_character"
+"model" "*4"
+"team" "digits"
+"count" "3"
+}
+{
+"classname" "target_character"
+"model" "*11"
+"team" "digits"
+"count" "4"
+}
+{
+"classname" "target_character"
+"model" "*9"
+"team" "digits"
+"count" "5"
+}
+{
+"classname" "target_character"
+"model" "*22"
+"team" "digits"
+"count" "6"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "274 41 -49"
+"wait" "0"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c3"
+"origin" "-211 86 -229"
+"wait" "0"
+"pathtarget" "a4"
+}
+{
+"classname" "path_corner"
+"targetname" "c3"
+"target" "c4"
+"origin" "-256 -206 -155"
+"wait" "0"
+"speed" "150"
+}
+{
+"classname" "path_corner"
+"targetname" "c4"
+"target" "c1"
+"origin" "287 188 -29"
+"wait" "-1"
+}
+{
+"classname" "turret_base"
+"model" "*22"
+"team" "gun"
+}
+{
+"classname" "turret_breach"
+"model" "*34"
+"team" "gun"
+"target" "muzzle"
+"targetname" "gun"
+"minpitch" "-30"
+"maxpitch" "30"
+}
+{
+"classname" "info_notnull"
+"targetname" "muzzle"
+"origin" "23 -48 55"
+}
+{
+"classname" "target_help"
+"targetname" "a4"
+"spawnflags" "1"
+"origin" "-397 865 -98"
+"angle" "270"
+"accel" "20"
+"delay" "1"
+"distance" "180"
+"count" "5"
+"mass" "200"
+"message" "go on"
+}
+{
+"classname" "target_secret"
+"targetname" "a2"
+"target" "a3"
+"origin" "-409 819 -66"
+"angle" "45"
+"speed" "200"
+"accel" "50"
+"wait" "2"
+"dmg" "1"
+"distance" "30"
+"mass" "800"
+"attenuation" "3"
+"message" "text 9"
+}
+{
+"classname" "target_spawner"
+"targetname" "a2"
+"origin" "-394 808 -91"
+"angle" "0"
+"sounds" "4"
+"distance" "180"
+"attenuation" "1"
+"target" "misc_gib_arm"
+}
+{
+"classname" "misc_gib_arm"
+"targetname" "a4"
+"origin" "-401 854 -99"
+"angle" "-2"
+"speed" "400"
+"decel" "20"
+"wait" "2"
+"height" "100"
+"dmg" "40"
+"health" "20"
+"distance" "30"
+"style" "3"
+"attenuation" "2"
+"message" "text 9"
+}
+{
+"classname" "trigger_always"
+"targetname" "a2"
+"origin" "-390 863 -75"
+"angle" "270"
+"speed" "400"
+"decel" "50"
+"height" "100"
+"distance" "30"
+"count" "2"
+"mass" "800"
+"volume" "1"
+}
+{
+"classname" "item_health"
+"targetname" "a1"
+"origin" "-396 864 -84"
+"angle" "270"
+"decel" "20"
+"delay" "1"
+"dmg" "150"
+"health" "60"
+"sounds" "4"
+"mass" "800"
+}
+{
+"classname" "trigger_hurt"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "7"
+"model" "*2"
+"angle" "45"
+"wait" "1"
+"dmg" "1"
+"mass" "800"
+"style" "33"
+"message" "text 5"
+}
+{
+"classname" "misc_eastertank"
+"targetname" "a3"
+"target" "a4"
+"origin" "-382 801 -69"
+"angle" "180"
+"speed" "20"
+"accel" "50"
+"dmg" "40"
+"sounds" "3"
+"message" "text 7"
+}
+{
+"classname" "misc_banner"
+"targetname" "a3"
+"target" "a4"
+"origin" "-412 824 -87"
+"angle" "-2"
+"accel" "50"
+"decel" "20"
+"wait" "2"
+"lip" "4"
+"sounds" "2"
+"distance" "90"
+"random" "0.5"
+}
+{
+"classname" "target_lightramp"
+"targetname" "a4"
+"spawnflags" "1"
+"origin" "-416 863 -98"
+"angle" "0"
+"speed" "1"
+"accel" "400"
+"wait" "-1"
+"dmg" "1"
+"health" "20"
+"distance" "30"
+"mass" "200"
+"random" "0.5"
+"volume" "0.5"
+"attenuation" "-1"
+"message" "az"
+"target" "lamp"
+}
+{
+"classname" "target_explosion"
+"targetname" "a2"
+"target" "a3"
+"spawnflags" "0"
+"origin" "-413 859 -95"
+"angle" "-2"
+"accel" "50"
+"wait" "3"
+"lip" "16"
+"height" "64"
+"sounds" "1"
+"distance" "30"
+"count" "1"
+"mass" "50"
+"style" "33"
+}
+{
+"classname" "trigger_counter"
+"targetname" "a3"
+"target" "a4"
+"spawnflags" "1"
+"origin" "-364 804 -62"
+"angle" "0"
+"speed" "20"
+"wait" "2"
+"delay" "2"
+"lip" "8"
+"dmg" "5"
+"distance" "180"
+"count" "2"
+"mass" "800"
+"style" "1"
+"volume" "0.5"
+}
+{
+"classname" "light_mine1"
+"targetname" "a3"
+"target" "a4"
+"origin" "-412 877 -94"
+"angle" "0"
+"speed" "20"
+"accel" "100"
+"decel" "100"
+"wait" "2"
+"height" "100"
+"dmg" "40"
+"health" "60"
+"distance" "30"
+}
+{
+"classname" "target_goal"
+"targetname" "a2"
+"target" "a3"
+"origin" "-394 826 -85"
+"angle" "-1"
+"accel" "20"
+"decel" "100"
+"wait" "3"
+"lip" "4"
+"height" "100"
+"dmg" "1"
+"distance" "90"
+"count" "5"
+"style" "1"
+"message" "text 4"
+}

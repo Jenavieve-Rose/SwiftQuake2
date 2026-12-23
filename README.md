@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="#roadmap-and-progress"><img src="https://img.shields.io/badge/roadmap-7%20of%2020%20phases%20closed-e67e22" alt="Roadmap: 7 of 20 phases closed"></a>
+  <a href="#roadmap-and-progress"><img src="https://img.shields.io/badge/roadmap-8%20of%2020%20phases%20closed-e67e22" alt="Roadmap: 8 of 20 phases closed"></a>
   <a href="https://swift.org"><img src="https://img.shields.io/badge/Swift-6.4%20strict-F05138?logo=swift&amp;logoColor=white" alt="Swift 6.4, strict"></a>
   <a href="https://www.apple.com/macos/"><img src="https://img.shields.io/badge/macOS-27%2C%20Apple%20Silicon-000000?logo=apple&amp;logoColor=white" alt="macOS 27, Apple Silicon"></a>
   <a href="https://developer.apple.com/metal/"><img src="https://img.shields.io/badge/renderers-Metal%204%20%2B%20software-2980b9" alt="Renderers: Metal 4 and software"></a>
@@ -25,7 +25,7 @@
 > **You need your own copy of the game.** No game data is included in this repository, and none ever will be.
 
 > [!NOTE]
-> **There is nothing to play yet.** The groundwork is done: the checks, a build of id's own C to measure the port against, the console's language, settings, keys, text and math in Swift, the reading of the game's archives and of every map, picture, model, sound and film in them, collision, movement and network messages, and a server that sends the same bytes as id's. The game becomes playable in Phase 16. The whole plan is the design document, [Docs/DesignDoc.html](Docs/DesignDoc.html); download it and open it in a browser.
+> **There is nothing to play yet.** The groundwork is done: the checks, a build of id's own C to measure the port against, the console's language, settings, keys, text and math in Swift, the reading of the game's archives and of every map, picture, model, sound and film in them, collision, movement and network messages, a server that sends the same bytes as id's, and the doors, lifts, traps, triggers and items of its maps. The game becomes playable in Phase 16. The whole plan is the design document, [Docs/DesignDoc.html](Docs/DesignDoc.html); download it and open it in a browser.
 
 ---
 
@@ -56,7 +56,7 @@
 | | |
 | --- | --- |
 | **Version** | 0.1.0 in the Xcode project; 1.0 is the end of Phase 19 |
-| **Status** | Phase 0, the foundation, Phase 1, the core runtime, Phase 2, the file system, Phase 3, the game's data, Phase 4, collision and movement, Phase 5, network messages, and Phase 6, the server and the game's interface, are done. Phase 7, the world of the native game, is next |
+| **Status** | Phase 0, the foundation, Phase 1, the core runtime, Phase 2, the file system, Phase 3, the game's data, Phase 4, collision and movement, Phase 5, network messages, Phase 6, the server and the game's interface, and Phase 7, the world of the native game, are done. Phase 8, the player, is next |
 | **Behaviour target** | *Quake II* 3.19, as in id's GPL source, with the fixes of the retail game's 3.20. What that code really does decides what is right |
 | **Games** | *Quake II*, *The Reckoning*, *Ground Zero* and *Capture the Flag*, all before 1.0 |
 | **Platform** | macOS 27 on Apple Silicon only (arm64), built with Xcode 27 and Swift 6.4 |
@@ -78,7 +78,8 @@
 - **The game's data:** every map, picture, texture, sky, model, sprite, sound and film in *Quake II* and both mission packs decodes to exactly what id's own loaders read, and the ten music tracks of *Quake II* to within a rounding error of what ffmpeg makes of them. A damaged file is refused with a message and never crashes the game.
 - **Collision and movement:** what a shot, a step or a falling body meets in a map, and how a player walks, jumps, swims and slides, to the last bit of id's answer.
 - **Network messages:** protocol 34, with every message of the eight retail demos read and written again byte for byte.
-- **The server:** maps, players who join, leave and come back, sounds and messages for those who can hear or see them, and each player's view of the world, made side by side on every core. In five scripted games with up to 32 players and a bad line, all of its 21,000 packets are those of id's server. The game's rules come next.
+- **The server:** maps, players who join, leave and come back, sounds and messages for those who can hear or see them, and each player's view of the world, made side by side on every core. In five scripted games with up to 32 players and a bad line, all of its 21,000 packets are those of id's server.
+- **The game's world:** everything in a map that isn't a monster: doors, lifts, trains, buttons, traps, triggers, lasers, items, damage and physics. On all 47 retail maps and in 24 made-up rooms, a scripted player uses, touches and hurts 1,500 things in each, and the game's state stays that of id's, bit for bit.
 - **`q2tool assets`:** counts, describes and copies the files of your game from the command line.
 - **The app:** a window that says what it will be. It builds for Debug and Release without a warning.
 - **The gate:** one script that checks formatting, licences, imports and test coverage, builds everything from nothing, and runs the tests optimised and under the Thread Sanitizer.
@@ -87,7 +88,7 @@
 
 **Not yet**
 
-- Everything you would call a game: that is Phases 7 to 16.
+- Everything you would call a game: the player's weapons, the monsters, the picture and the sound. That is Phases 8 to 16.
 
 ---
 
@@ -388,7 +389,7 @@ Twenty phases, 0 to 19. Each is split into chunks, each chunk has its tests, and
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/roadmap-dark.svg">
-  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the twenty phases. Phases 0 to 6 are complete and the others have not started.">
+  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the twenty phases. Phases 0 to 7 are complete and the others have not started.">
 </picture>
 
 ```mermaid
@@ -467,13 +468,13 @@ flowchart LR
 
 ### The gate
 
-`Scripts/verify.sh` has to pass before a phase closes. It lints, checks licences, imports and test coverage, and that the Xcode project is current; builds Debug and Release from nothing without a warning; then runs the phase's tests optimised under Metal's validation, again under the Thread Sanitizer, and the app's own. A written audit follows, such as [the one for Phase 5](Docs/audit-phase5.md).
+`Scripts/verify.sh` has to pass before a phase closes. It lints, checks licences, imports and test coverage, and that the Xcode project is current; builds Debug and Release from nothing without a warning; then runs the phase's tests optimised under Metal's validation, again under the Thread Sanitizer, and the app's own. A written audit follows, such as [the one for Phase 7](Docs/audit-phase7.md).
 
 ---
 
 ## Bugs in id's code
 
-Reading and running a 1997 engine turns up bugs. Each one is written down in [Docs/id-bugs.md](Docs/id-bugs.md) with where it is, whether the game ever reaches it, what was decided and which test holds it. The first ninety-two (one turned out to be our own mistake) range from a server that can be made to send its own memory or its password, to two aliases that freeze the game, to a brush with no texture whose surface is read from outside an array: 100 of the 104 retail maps have those.
+Reading and running a 1997 engine turns up bugs. Each one is written down in [Docs/id-bugs.md](Docs/id-bugs.md) with where it is, whether the game ever reaches it, what was decided and which test holds it. The first hundred and three (one turned out to be our own mistake) range from a server that can be made to send its own memory or its password, to two aliases that freeze the game, to a brush with no texture whose surface is read from outside an array: 100 of the 104 retail maps have those.
 
 ---
 
@@ -484,7 +485,7 @@ Reading and running a 1997 engine turns up bugs. Each one is written down in [Do
 | `swift test --package-path Engine` | Runs the engine's tests |
 | `swift run --package-path Engine q2tool assets census --data FOLDER` | Decodes every file of your game and counts them. `inspect` describes files, and `extract` copies them to another folder |
 | `Scripts/verify.sh` | The gate. `--since REV` tests what changed since a commit; `--all` runs every test |
-| `Scripts/parity.sh` | Rebuilds the reference and checks every capture. `--phase N` checks one phase's; `--update` records them again |
+| `Scripts/parity.sh` | Rebuilds the reference and checks every capture. `--phase N` checks one phase's; `--update` records them again; `--skip-build` uses the reference as it stands |
 | `Scripts/phase-tests.sh` | Lists the tests that belong to the current phase |
 | `Scripts/check-imports.sh` | Fails if a file imports anything but Apple's frameworks and the port's own modules |
 | `Scripts/check-test-targets.sh` | Fails if code has no tests, or a run would leave tests out |

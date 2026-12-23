@@ -6,9 +6,11 @@
  * makes every run the same. The client is id's own null/cl_null.c.
  */
 #include <dirent.h>
+#include <fcntl.h>
 #include <stdarg.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
+#include <unistd.h>
 
 #include "../qcommon/qcommon.h"
 #include "../linux/glob.h"
@@ -168,27 +170,66 @@ void Hunk_Free(void *block)
 
 /* ---- The game library ---- */
 
-static void *game_library;
+void *reference_game_library;
+
+void (*reference_game_loaded)(void *functions);
+
+#if __has_feature(address_sanitizer)
+/*
+ * The sanitizer takes a library that comes to the place of an unloaded one for a write out of bounds. So each game
+ * gets a copy of the library of its own, which is as new as a library loaded again, and stays.
+ */
+static void *open_library(const char *path)
+{
+    char copy[] = "/tmp/refgame.XXXXXX";
+    char buffer[65536];
+    int from = open(path, O_RDONLY);
+    int to = mkstemp(copy);
+    ssize_t count;
+    void *library;
+
+    if (from < 0 || to < 0)
+        Sys_Error("can't copy %s", path);
+    while ((count = read(from, buffer, sizeof(buffer))) > 0)
+        if (write(to, buffer, count) != count)
+            Sys_Error("can't copy %s", path);
+    close(from);
+    close(to);
+    library = dlopen(copy, RTLD_NOW | RTLD_LOCAL);
+    unlink(copy);
+    return library;
+}
+
+static void close_library(void *library) {}
+#else
+static void *open_library(const char *path) { return dlopen(path, RTLD_NOW | RTLD_LOCAL); }
+
+static void close_library(void *library) { dlclose(library); }
+#endif
 
 void Sys_UnloadGame(void)
 {
-    if (game_library)
-        dlclose(game_library);
-    game_library = NULL;
+    if (reference_game_library)
+        close_library(reference_game_library);
+    reference_game_library = NULL;
 }
 
 void *Sys_GetGameAPI(void *import)
 {
     void *(*get_api)(void *);
+    void *functions;
 
-    game_library = dlopen(reference_game_path, RTLD_NOW | RTLD_LOCAL);
-    if (!game_library)
+    reference_game_library = open_library(reference_game_path);
+    if (!reference_game_library)
         Sys_Error("%s", dlerror());
-    get_api = (void *(*)(void *))dlsym(game_library, "GetGameAPI");
-    reference_game_calls = dlsym(game_library, "reference_game_rand_calls");
+    get_api = (void *(*)(void *))dlsym(reference_game_library, "GetGameAPI");
+    reference_game_calls = dlsym(reference_game_library, "reference_game_rand_calls");
     if (!get_api || !reference_game_calls)
         Sys_Error("%s is not a reference game library", reference_game_path);
-    return get_api(import);
+    functions = get_api(import);
+    if (reference_game_loaded)
+        reference_game_loaded(functions);
+    return functions;
 }
 
 /* ---- The network: none, but a capture program can give and take packets. ---- */

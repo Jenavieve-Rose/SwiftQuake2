@@ -10,15 +10,15 @@
 #ifndef MICROSOFT_RAND_H
 #define MICROSOFT_RAND_H
 
-/* Defines a stream's function, and a count of its calls named <stream>_calls. */
+/* Defines a stream's function, and a count of its calls named <stream>_calls and its state <stream>_state. */
 #define DEFINE_RANDOM_STREAM(stream) \
     unsigned long long stream##_calls; \
+    unsigned int stream##_state = 1; /* the seed a C program starts with when it never calls srand() */ \
     int stream(void) \
     { \
-        static unsigned int state = 1; /* the seed a C program starts with when it never calls srand() */ \
         stream##_calls++; \
-        state = state * 214013u + 2531011u; \
-        return (int)((state >> 16) & 0x7fff); \
+        stream##_state = stream##_state * 214013u + 2531011u; \
+        return (int)((stream##_state >> 16) & 0x7fff); \
     }
 
 #endif

@@ -1,0 +1,67 @@
+target_blaster works out how its bolt shines and then doesn't use it, and its bolts pass for those of a
+hyperblaster. trigger_gravity cuts its number to a whole one. The small chunks of a barrel fly at a speed that was
+cut to a whole number too.
+
+--- a/game/g_target.c
++++ b/game/g_target.c
+@@ -426,7 +426,7 @@
+ 	else
+ 		effect = EF_BLASTER;
+ 
+-	fire_blaster (self, self->s.origin, self->movedir, self->dmg, self->speed, EF_BLASTER, MOD_TARGET_BLASTER);
++	fire_blaster (self, self->s.origin, self->movedir, self->dmg, self->speed, effect, MOD_TARGET_BLASTER);
+ 	gi.sound (self, CHAN_VOICE, self->noise_index, 1, ATTN_NORM, 0);
+ }
+ 
+--- a/game/g_weapon.c
++++ b/game/g_weapon.c
+@@ -323,6 +323,8 @@
+ 	{
+ 		if (self->spawnflags & 1)
+ 			mod = MOD_HYPERBLASTER;
++		else if (self->spawnflags & 2)
++			mod = MOD_TARGET_BLASTER;
+ 		else
+ 			mod = MOD_BLASTER;
+ 		T_Damage (other, self, self->owner, self->velocity, self->s.origin, plane->normal, self->dmg, 1, DAMAGE_ENERGY, mod);
+@@ -342,7 +344,7 @@
+ 	G_FreeEdict (self);
+ }
+ 
+ void fire_blaster (edict_t *self, vec3_t start, vec3_t dir, int damage, int speed, int effect, qboolean hyper)
+ {
+ 	edict_t	*bolt;
+ 	trace_t	tr;
+@@ -374,7 +376,9 @@
+ 	bolt->think = G_FreeEdict;
+ 	bolt->dmg = damage;
+ 	bolt->classname = "bolt";
+-	if (hyper)
++	if ((int)hyper == MOD_TARGET_BLASTER)
++		bolt->spawnflags = 2;
++	else if (hyper)
+ 		bolt->spawnflags = 1;
+ 	gi.linkentity (bolt);
+ 
+--- a/game/g_trigger.c
++++ b/game/g_trigger.c
+@@ -544,7 +544,7 @@
+ 	}
+ 
+ 	InitTrigger (self);
+-	self->gravity = atoi(st.gravity);
++	self->gravity = atof(st.gravity);
+ 	self->touch = trigger_gravity_touch;
+ }
+ 
+--- a/game/g_misc.c
++++ b/game/g_misc.c
+@@ -922,7 +922,7 @@
+ 	ThrowDebris (self, "models/objects/debris3/tris.md2", spd, org);
+ 
+ 	// a bunch of little chunks
+-	spd = 2 * self->dmg / 200;
++	spd = 2 * (float)self->dmg / 200.0;
+ 	org[0] = self->s.origin[0] + crandom() * self->size[0];
+ 	org[1] = self->s.origin[1] + crandom() * self->size[1];
+ 	org[2] = self->s.origin[2] + crandom() * self->size[2];

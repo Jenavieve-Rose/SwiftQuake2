@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// The functions that id's game stores in the fields pain and die of struct edict_s.
+
+/// What an entity does when it is hurt (`pain`).
+///
+/// ```swift
+/// world[pet].pain = .added(AddedAction(1))
+/// ```
+public enum PainAction: Sendable, Hashable {
+    /// An action that a mission pack brings.
+    case added(AddedAction)
+}
+
+/// What an entity does when its health is used up (`die`).
+///
+/// ```swift
+/// world[barrel].death = .barrel
+/// ```
+public enum DeathAction: Sendable, Hashable {
+    /// It leaves the game (`gib_die` and `debris_die`).
+    case free
+
+    /// A button that is shot is pushed (`button_killed`).
+    case button
+
+    /// A door that is shot opens (`door_killed`).
+    case door
+
+    /// A secret door that is shot opens (`door_secret_die`).
+    case secretDoor
+
+    /// A brush breaks apart (`func_explosive_explode`).
+    case explosive
+
+    /// An exploding box goes off a little later (`barrel_delay`).
+    case barrel
+
+    /// A dead soldier falls to pieces (`misc_deadsoldier_die`).
+    case deadSoldier
+
+    /// An action that a mission pack brings.
+    case added(AddedAction)
+}

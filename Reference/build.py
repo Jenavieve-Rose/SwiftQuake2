@@ -49,6 +49,7 @@ PROGRAMS = {
                    'client/cl_newfx.c', 'client/cl_inv.c', 'game/m_flash.c'],
     'refworld': ['headless/refworld.c', 'headless/seeded_digest.c', 'headless/retail.c', 'null/cl_null.c'],
     'refplay': ['headless/refplay.c', 'headless/seeded_digest.c', 'headless/retail.c', 'null/cl_null.c'],
+    'refgame': ['headless/refgame.c', 'headless/seeded_digest.c', 'headless/retail.c', 'null/cl_null.c'],
     'refkeys': ['headless/refkeys.c', 'headless/core_verbs.c', 'headless/script.c', 'client/keys.c'],
 }
 # The files whose reads of a message a capture adds to its digest (headless/traced_reads.h).
@@ -138,6 +139,8 @@ def build(variant):
         if path.name != 'q_shared.c':
             add(path, game, 'reference_game_rand')
     add(source / 'headless/game_random.c', game, None)
+    add(source / 'headless/game_state.c', game, None)
+    add(source / 'headless/game_script.c', game, None)
     add(source / 'headless/game_random.c', scripted, None)
     add(source / 'headless/scripted_game.c', scripted, 'reference_game_rand')
     # The game has its own copy of q_shared.c, as in retail, built for its own random stream.

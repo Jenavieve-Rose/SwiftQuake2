@@ -52,6 +52,9 @@ public struct ModelIndex: RawRepresentable, Sendable, Hashable {
     /// No model.
     public static let none = ModelIndex(rawValue: 0)
 
+    /// The map itself, which is always the first model.
+    public static let world = ModelIndex(rawValue: 1)
+
     /// The weapon that a player holds, which the client chooses by the player's skin (`#model`).
     public static let playerWeapon = ModelIndex(rawValue: 255)
 

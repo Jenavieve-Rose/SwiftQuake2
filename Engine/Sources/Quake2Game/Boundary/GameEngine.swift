@@ -57,6 +57,14 @@ public protocol GameEngine {
     /// - Parameter number: The entity.
     mutating func unlink(_ number: EntityNumber)
 
+    /// Returns whether an entity is in the world, where others can touch or notice it.
+    ///
+    /// An entity that nothing can touch never is, even after it was linked.
+    ///
+    /// - Parameter number: The entity.
+    /// - Returns: `true` if it is.
+    func isLinked(_ number: EntityNumber) -> Bool
+
     /// Gives an entity a model; one of the map's own, such as `*3`, also gives it its box and links it (`setmodel`).
     ///
     /// - Parameters:

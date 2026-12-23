@@ -1,0 +1,50 @@
+A trigger_hurt hurts one victim at a time, because all who touch it share its timer. Now everyone in it when it goes
+off is hurt, each once.
+
+--- a/game/g_local.h
++++ b/game/g_local.h
+@@ -1109,5 +1109,9 @@
+ 	// common data blocks
+ 	moveinfo_t		moveinfo;
+ 	monsterinfo_t	monsterinfo;
++
++	// for trigger_hurt: when it went off last, and a bit for each entity that it hurt then
++	float		hurt_time;
++	byte		hurt_victims[MAX_EDICTS/8];
+ };
+ 
+--- a/game/g_trigger.c
++++ b/game/g_trigger.c
+@@ -468,17 +468,27 @@
+ void hurt_touch (edict_t *self, edict_t *other, cplane_t *plane, csurface_t *surf)
+ {
+ 	int		dflags;
++	int		i;
+ 
+ 	if (!other->takedamage)
+ 		return;
+ 
++	i = other - g_edicts;
+ 	if (self->timestamp > level.time)
+-		return;
+-
+-	if (self->spawnflags & 16)
+-		self->timestamp = level.time + 1;
++	{
++		if (self->hurt_time != level.time || (self->hurt_victims[i>>3] & (1<<(i&7))))
++			return;
++	}
+ 	else
+-		self->timestamp = level.time + FRAMETIME;
++	{
++		self->hurt_time = level.time;
++		memset (self->hurt_victims, 0, sizeof(self->hurt_victims));
++		if (self->spawnflags & 16)
++			self->timestamp = level.time + 1;
++		else
++			self->timestamp = level.time + FRAMETIME;
++	}
++	self->hurt_victims[i>>3] |= 1<<(i&7);
+ 
+ 	if (!(self->spawnflags & 4))
+ 	{

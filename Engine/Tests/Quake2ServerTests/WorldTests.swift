@@ -54,6 +54,14 @@ struct WorldTests {
         return world.trace(query, passing: passed).entity
     }
 
+    @Test("The world knows which entities are linked")
+    mutating func linkState() throws {
+        let number = try addBox(5, at: SIMD3(20, 32, 32))
+        #expect(world.isLinked(number))
+        world.unlink(number)
+        #expect(!world.isLinked(number))
+    }
+
     @Test("Only linked entities are found, each until it is unlinked")
     mutating func linking() throws {
         let everywhere = BoundingBox(from: SIMD3(0, 0, 0), to: SIMD3(64, 64, 64))
