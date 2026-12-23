@@ -1,0 +1,25 @@
+Bug B-5.5 (Docs/id-bugs.md): an entity numbered 256 or higher was sent in every frame, although nothing about it had
+changed. The owner chose this fix on 23 December 2026.
+
+--- a/qcommon/common.c
++++ b/qcommon/common.c
+@@ -482,9 +482,6 @@
+ 
+ // send an update
+ 	bits = 0;
+-
+-	if (to->number >= 256)
+-		bits |= U_NUMBER16;		// number8 is implicit otherwise
+ 
+ 	if (to->origin[0] != from->origin[0])
+ 		bits |= U_ORIGIN1;
+@@ -566,6 +563,9 @@
+ 	if (!bits && !force)
+ 		return;		// nothing to send!
+ 
++	if (to->number >= 256)
++		bits |= U_NUMBER16;		// number8 is implicit otherwise
++
+ 	//----------
+ 
+ 	if (bits & 0xff000000)

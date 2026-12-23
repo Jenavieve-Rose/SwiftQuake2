@@ -191,16 +191,38 @@ void *Sys_GetGameAPI(void *import)
     return get_api(import);
 }
 
-/* ---- The network: none. Phase 6 adds loopback for scripted clients. ---- */
+/* ---- The network: none, but a capture program can give and take packets. Phase 6 adds loopback. ---- */
+
+qboolean (*reference_next_packet)(netadr_t *from, sizebuf_t *message);
+void (*reference_take_packet)(int length, void *data, netadr_t to);
 
 void NET_Init(void) {}
 void NET_Shutdown(void) {}
 void NET_Config(qboolean multiplayer) {}
 void NET_Sleep(int msec) {}
-qboolean NET_GetPacket(netsrc_t sock, netadr_t *from, sizebuf_t *message) { return false; }
-void NET_SendPacket(netsrc_t sock, int length, void *data, netadr_t to) {}
-qboolean NET_CompareAdr(netadr_t a, netadr_t b) { return a.type == b.type; }
-qboolean NET_CompareBaseAdr(netadr_t a, netadr_t b) { return a.type == b.type; }
+
+qboolean NET_GetPacket(netsrc_t sock, netadr_t *from, sizebuf_t *message)
+{
+    return reference_next_packet ? reference_next_packet(from, message) : false;
+}
+
+void NET_SendPacket(netsrc_t sock, int length, void *data, netadr_t to)
+{
+    if (reference_take_packet)
+        reference_take_packet(length, data, to);
+}
+
+/* As in win32/net_wins.c, without IPX. */
+qboolean NET_CompareBaseAdr(netadr_t a, netadr_t b)
+{
+    return a.type == b.type && (a.type != NA_IP || !memcmp(a.ip, b.ip, 4));
+}
+
+qboolean NET_CompareAdr(netadr_t a, netadr_t b)
+{
+    return NET_CompareBaseAdr(a, b) && (a.type != NA_IP || a.port == b.port);
+}
+
 qboolean NET_IsLocalAddress(netadr_t address) { return address.type == NA_LOOPBACK; }
 char *NET_AdrToString(netadr_t address) { return "loopback"; }
 

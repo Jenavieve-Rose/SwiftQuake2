@@ -42,9 +42,15 @@ PROGRAMS = {
                   'headless/model_loader.c', 'headless/tga_loader.c', 'headless/retail.c',
                   'ref_soft/r_model.c', 'client/snd_mem.c', 'client/cl_cin.c', 'null/cl_null.c'],
     'refcollision': ['headless/refcollision.c', 'headless/collision_queries.c', 'headless/collision_movement.c',
-                     'headless/collision_spots.c', 'headless/retail.c', 'null/cl_null.c'],
+                     'headless/collision_spots.c', 'headless/seeded_digest.c', 'headless/retail.c', 'null/cl_null.c'],
+    'refnetwork': ['headless/refnetwork.c', 'headless/network_primitives.c', 'headless/network_deltas.c',
+                   'headless/network_channel.c', 'headless/network_client.c', 'headless/seeded_digest.c',
+                   'headless/retail.c', 'client/cl_parse.c', 'client/cl_ents.c', 'client/cl_tent.c', 'client/cl_fx.c',
+                   'client/cl_newfx.c', 'client/cl_inv.c', 'game/m_flash.c'],
     'refkeys': ['headless/refkeys.c', 'headless/core_verbs.c', 'headless/script.c', 'client/keys.c'],
 }
+# The files whose reads of a message a capture adds to its digest (headless/traced_reads.h).
+TRACED = {'client/cl_parse.c', 'client/cl_tent.c', 'client/cl_fx.c', 'client/cl_inv.c'}
 VARIANTS = {
     'plain': ['-O2'],
     # Any fault stops the program. The null and object-size checks are off because id's FOFS and
@@ -106,8 +112,11 @@ def build(variant):
     jobs, program, game = [], [], []
 
     def add(path, group, stream):
-        target = objects / (str(path.relative_to(source)).replace('/', '_') + '.o')
-        jobs.append((path, target, [f'-Drand={stream}'] if stream else []))
+        name = str(path.relative_to(source))
+        target = objects / (name.replace('/', '_') + '.o')
+        traced = ['-include', source / 'headless/traced_reads.h'] if name in TRACED else []
+        if target not in (job[1] for job in jobs):  # m_flash.c is in the game's library and in a program
+            jobs.append((path, target, ([f'-Drand={stream}'] if stream else []) + traced))
         group.append(target)
 
     for path in sorted((source / 'server').glob('*.c')):

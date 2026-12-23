@@ -1,0 +1,18 @@
+Bug B-5.1 (Docs/id-bugs.md): a kick of the view beyond what a byte can hold, -32 to 31.75 degrees, went the other
+way, as after a shot of the BFG or a hard landing. The strongest kick that fits is sent instead. The owner chose this
+fix on 23 December 2026.
+
+--- a/server/sv_ents.c
++++ b/server/sv_ents.c
+@@ -360,9 +360,8 @@
+ 
+ 	if (pflags & PS_KICKANGLES)
+ 	{
+-		MSG_WriteChar (msg, ps->kick_angles[0]*4);
+-		MSG_WriteChar (msg, ps->kick_angles[1]*4);
+-		MSG_WriteChar (msg, ps->kick_angles[2]*4);
++		for (i=0 ; i<3 ; i++)
++			MSG_WriteChar (msg, ps->kick_angles[i]*4 > 127 ? 127 : ps->kick_angles[i]*4 < -128 ? -128 : ps->kick_angles[i]*4);
+ 	}
+ 
+ 	if (pflags & PS_WEAPONINDEX)

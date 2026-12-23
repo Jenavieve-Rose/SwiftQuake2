@@ -44,7 +44,7 @@ private struct SeededQueries {
     var workspace = TraceWorkspace()
 
     /// What the current row's queries gave.
-    var digest = CollisionDigest()
+    var digest = CaptureDigest()
 
     /// How many of them hit something, or were visible.
     var hits = 0
@@ -69,7 +69,7 @@ private struct SeededQueries {
     /// - Parameter kind: The kind that the capture gives.
     /// - Returns: The row's last three columns.
     mutating func row(ofKind kind: String) -> [String] {
-        digest = CollisionDigest()
+        digest = CaptureDigest()
         hits = 0
         starts = 0
         for _ in 0..<(kind == "box" ? 1000 : 250) {

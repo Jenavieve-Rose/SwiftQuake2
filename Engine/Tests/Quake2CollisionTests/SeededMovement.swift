@@ -153,7 +153,7 @@ struct SeededSpots {
     }
 }
 
-extension CollisionDigest {
+extension CaptureDigest {
     /// Adds everything that a command gave (`add_result`).
     ///
     /// - Parameter result: The result.

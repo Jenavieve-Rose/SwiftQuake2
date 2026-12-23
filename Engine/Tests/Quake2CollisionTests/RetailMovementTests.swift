@@ -39,7 +39,7 @@ struct RetailMovementTests {
         var world = SeededWorld(map: CollisionMap(try RetailMaps().file(named: name, of: game)))
         var generator = SeededGenerator(seed: UInt64(seed))
         for row in rows {
-            var digest = CollisionDigest()
+            var digest = CaptureDigest()
             for _ in 0..<500 { digest.add(Self.edgeCase(in: &world, using: &generator)) }
             #expect(digest.text == row[2], "\(name) \(row[1])")
         }
@@ -118,7 +118,7 @@ private struct SeededPlayer {
     ///
     /// - Returns: The last five columns of the capture's row.
     mutating func row() -> [String] {
-        var digest = CollisionDigest()
+        var digest = CaptureDigest()
         var counts = [0, 0, 0, 0]
         var left = 0
         var stretches = 0

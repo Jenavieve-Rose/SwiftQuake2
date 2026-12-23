@@ -18,6 +18,10 @@ extern void (*reference_console)(char *text);
 /* What Sys_GetClipboardData gives id's code, or NULL. */
 extern const char *reference_clipboard;
 
+/* What NET_GetPacket and NET_SendPacket do, or NULL for no network. */
+extern qboolean (*reference_next_packet)(netadr_t *from, sizebuf_t *message);
+extern void (*reference_take_packet)(int length, void *data, netadr_t to);
+
 /* The server's stream, and the counts of both. */
 int reference_server_rand(void);
 extern unsigned long long reference_server_rand_calls;

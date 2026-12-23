@@ -119,5 +119,11 @@ for kind in maps traces areas movement edges; do
     capture 4 $collision/reference-$kind.tsv refcollision $kind $staged
 done
 
+networking=Engine/Tests/Quake2NetworkingTests/Fixtures
+for verb in primitives deltas channel; do
+    capture 5 $networking/reference-$verb.tsv refnetwork $verb
+done
+capture 5 $networking/reference-demos.tsv refnetwork demos $staged
+
 (( checked )) || { print -u2 "parity.sh: phase $only_phase has no captures"; exit 1 }
 print "parity.sh: $checked captures checked"

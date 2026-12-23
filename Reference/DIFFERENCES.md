@@ -15,6 +15,10 @@ Each is a diff in `patches`, applied to a copy. id's folders are never changed, 
 | `05-macro-length` | Bug B-1.7: a wrong length after a `$name` | Lines that retail wrongly discarded now run |
 | `06-turned-plane-normal` | Bug B-4.4: a wrong direction for the surface of something turned two ways or more | The direction that a trace gives for such a thing. For one angle only the sign of a zero can differ |
 | `07-view-limit` | Bug B-4.9: looking up wasn't limited | A player's view and movement after a command that looks more than 89 degrees up |
+| `08-view-kick-limit` | Bug B-5.1: a strong kick of the view went the other way | A kick beyond -32 or 31.75 degrees is sent as the strongest that fits |
+| `09-gun-sway` | Bug B-5.2: the gun's place was sent only with a new frame of its animation | More player states have the gun's 7 bytes |
+| `10-text-and-skin` | Bug B-5.3: the byte 255 ended a text, and large skins were read as negative | Texts and skins with such values. No retail demo has one |
+| `11-unchanged-entities` | Bug B-5.5: an unchanged entity numbered 256 or higher was sent in every frame | Those empty changes are left out. A client ends up with the same entities |
 
 ## Differences without a patch
 
@@ -26,7 +30,9 @@ Each is a diff in `patches`, applied to a copy. id's folders are never changed, 
 | `-fwrapv` and `-fno-strict-aliasing` | id's code counts on integers that wrap and on reading memory as another type | Gives the code the meaning its compiler gave it |
 | File searches use id's `linux/glob.c`, and list names in the order of their bytes | `win32/q_shwin.c` needs Windows, and a disk gives names in any order | Windows ignores case in a pattern and orders names as its disk does. The captures search only for names where the two agree |
 | `refverbs files` and `refverbs mount` clear `dedicated` while the file system starts | Retail starts its file system before that variable exists | None: it is as in retail |
-| There is no network | No capture needs one yet | None in the captures there are. Phase 6 adds what its captures need |
+| There is no network. A capture program can hand packets to the server and take what it sends | A capture can't depend on a real network | None on the packets themselves. Phase 6 adds the loopback |
+| `refnetwork channel` runs three clients and the server's `SV_ReadPackets` on a line that loses, repeats and reorders packets by a seeded generator | A real line does so at random | None on what is taken or refused |
+| `refnetwork demos` runs the files of the client that take messages apart, with stand-ins for the console, the sound, the screen and the renderer, and writes down each value as it is read (`traced_reads.h`) | The real client needs a window, a renderer and sound | None on the values. What the client then shows isn't seen |
 | `refkeys` runs id's `keys.c` with a stand-in for the rest of the client, which only writes down what it is asked to do | The real client needs a window and a renderer | None on the keys. What the client then does isn't shown |
 | `refassets` runs the loaders of both renderers without a window, with a stand-in for OpenGL's headers | The sky pictures' loader is only in `ref_gl` | None on what the loaders read. What OpenGL then does isn't shown |
 | `refcollision` calls the collision and movement code without a server or a client, and puts doors and monsters into the player's way as `cl_pred.c` does | Only so can the queries be seeded | None on what the functions answer |

@@ -21,7 +21,7 @@ let strictSettings: [SwiftSetting] = [
 /// the table can't describe a dependency that points upward.
 ///
 /// ```swift
-/// Layer(name: "Runtime", modules: ["Quake2Collision", "Quake2Networking"])
+/// Layer(name: "Play", modules: ["Quake2Client", "Quake2Server"])
 /// ```
 struct Layer {
     /// The layer's name in section 6 of the design doc.
@@ -33,14 +33,15 @@ struct Layer {
 
 /// The engine's layers, from the lowest to the highest (design doc, section 6).
 ///
-/// The two Core modules and the two Data modules depend on each other in one direction, so each has a layer
-/// of its own here.
+/// The two Core, Data and Runtime modules depend on each other in one direction, so each has a layer of its own
+/// here: messages carry a player's movement and commands, which are declared beside the code that runs them.
 let layers = [
     Layer(name: "Core: foundation", modules: ["Quake2Foundation"]),
     Layer(name: "Core: commands", modules: ["Quake2Commands"]),
     Layer(name: "Data: files", modules: ["Quake2FileSystem"]),
     Layer(name: "Data: assets", modules: ["Quake2Assets"]),
-    Layer(name: "Runtime", modules: ["Quake2Collision", "Quake2Networking"]),
+    Layer(name: "Runtime: movement", modules: ["Quake2Collision"]),
+    Layer(name: "Runtime: messages", modules: ["Quake2Networking"]),
     Layer(name: "Game", modules: ["Quake2Game"]),
     Layer(name: "Game modules", modules: ["Quake2Reckoning", "Quake2GroundZero", "Quake2CTF"]),
     Layer(name: "Play", modules: ["Quake2Client", "Quake2Server"]),
@@ -67,7 +68,9 @@ let engineModules = layers.flatMap(\.modules)
 /// The engine modules that have a test target, `Tests/<Module>Tests`.
 ///
 /// A module joins the list with its first code; `Scripts/check-test-targets.sh` fails until it does.
-let testedModules = ["Quake2Foundation", "Quake2Commands", "Quake2FileSystem", "Quake2Assets", "Quake2Collision"]
+let testedModules = [
+    "Quake2Foundation", "Quake2Commands", "Quake2FileSystem", "Quake2Assets", "Quake2Collision", "Quake2Networking",
+]
 
 /// Returns the modules that a module may import: all of the layers below it, less the forbidden ones.
 ///

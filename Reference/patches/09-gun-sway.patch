@@ -1,0 +1,16 @@
+Bug B-5.2 (Docs/id-bugs.md): the gun's place and tilt were sent only when its animation went on to another frame, so
+it stood still in the pauses of the animation. The owner chose this fix on 23 December 2026.
+
+--- a/server/sv_ents.c
++++ b/server/sv_ents.c
+@@ -294,7 +294,9 @@
+ 	if (ps->rdflags != ops->rdflags)
+ 		pflags |= PS_RDFLAGS;
+ 
+-	if (ps->gunframe != ops->gunframe)
++	if (ps->gunframe != ops->gunframe
++		|| !VectorCompare (ps->gunoffset, ops->gunoffset)
++		|| !VectorCompare (ps->gunangles, ops->gunangles))
+ 		pflags |= PS_WEAPONFRAME;
+ 
+ 	pflags |= PS_WEAPONINDEX;

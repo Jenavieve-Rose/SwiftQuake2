@@ -1,0 +1,34 @@
+Bug B-5.3 (Docs/id-bugs.md): the byte 255 ended a text, whose rest was then read as messages, and a skin from 32,768
+to 65,535 was read as a negative number. The owner chose this fix on 23 December 2026.
+
+--- a/qcommon/common.c
++++ b/qcommon/common.c
+@@ -769,7 +769,7 @@
+ 	l = 0;
+ 	do
+ 	{
+-		c = MSG_ReadChar (msg_read);
++		c = MSG_ReadByte (msg_read);
+ 		if (c == -1 || c == 0)
+ 			break;
+ 		string[l] = c;
+@@ -789,7 +789,7 @@
+ 	l = 0;
+ 	do
+ 	{
+-		c = MSG_ReadChar (msg_read);
++		c = MSG_ReadByte (msg_read);
+ 		if (c == -1 || c == 0 || c == '\n')
+ 			break;
+ 		string[l] = c;
+--- a/client/cl_ents.c
++++ b/client/cl_ents.c
+@@ -271,7 +271,7 @@
+ 	else if (bits & U_SKIN8)
+ 		to->skinnum = MSG_ReadByte(&net_message);
+ 	else if (bits & U_SKIN16)
+-		to->skinnum = MSG_ReadShort(&net_message);
++		to->skinnum = MSG_ReadShort(&net_message) & 0xffff;
+ 
+ 	if ( (bits & (U_EFFECTS8|U_EFFECTS16)) == (U_EFFECTS8|U_EFFECTS16) )
+ 		to->effects = MSG_ReadLong(&net_message);

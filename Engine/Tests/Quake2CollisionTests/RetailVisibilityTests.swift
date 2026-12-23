@@ -24,7 +24,7 @@ struct RetailVisibilityTests {
     /// - Parameter map: The map.
     /// - Returns: The columns after the map's name.
     private static func row(for map: CollisionMap) -> [String] {
-        var digest = CollisionDigest()
+        var digest = CaptureDigest()
         for cluster in [nil] + (0..<map.clusterCount).map(Optional.some) {
             digest.add(map.clusters(from: cluster, by: .sight).bytes)
             digest.add(map.clusters(from: cluster, by: .hearing).bytes)
@@ -45,7 +45,7 @@ struct RetailVisibilityTests {
         var areas = AreaConnections(CollisionMap(try RetailMaps().file(named: name, of: game)))
         var generator = SeededGenerator(seed: UInt64(seed))
         for row in rows {
-            var digest = CollisionDigest()
+            var digest = CaptureDigest()
             for _ in 0..<50 {
                 let portal = generator.number(below: portalCount)
                 try #require(Self.set(&areas, portal, isOpen: generator.number(below: 3) != 0))
@@ -76,7 +76,7 @@ struct RetailVisibilityTests {
     /// - Parameters:
     ///   - areas: The areas.
     ///   - digest: The digest to add to.
-    private static func add(_ areas: AreaConnections, to digest: inout CollisionDigest) {
+    private static func add(_ areas: AreaConnections, to digest: inout CaptureDigest) {
         for area in 0..<areas.areaCount {
             digest.add(areas.bits(from: area))
             for other in 0..<areas.areaCount { digest.add(areas.areConnected(area, other)) }
