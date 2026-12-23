@@ -5,11 +5,13 @@
  * It opens no window, no sound device and no socket. Time moves only when the capture loop says so, which
  * makes every run the same. The client is id's own null/cl_null.c.
  */
+#include <dirent.h>
 #include <stdarg.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
 
 #include "../qcommon/qcommon.h"
+#include "../linux/glob.h"
 #include "microsoft_rand.h"
 #include "reference.h"
 
@@ -62,12 +64,66 @@ int Sys_Milliseconds(void)
     return curtime;
 }
 
-/* ---- Files: no directory is ever searched, and folders are made only below the staging folder. ---- */
+/*
+ * ---- Files ----
+ *
+ * The search follows linux/q_shlinux.c with id's own glob_match. Two things differ: names come in the order of
+ * their bytes and not in the disk's, which isn't the same on every Mac, and no path is too long.
+ */
 
 void Sys_Mkdir(char *path) { mkdir(path, 0777); }
-char *Sys_FindFirst(char *path, unsigned musthave, unsigned canthave) { return NULL; }
-char *Sys_FindNext(unsigned musthave, unsigned canthave) { return NULL; }
-void Sys_FindClose(void) {}
+
+static struct dirent **found;
+static int found_count, found_index;
+static char find_folder[2048], find_pattern[2048], find_result[4096];
+
+char *Sys_FindNext(unsigned musthave, unsigned canthave)
+{
+    while (found_index < found_count) {
+        const char *name = found[found_index++]->d_name;
+        struct stat status;
+
+        if (find_pattern[0] && !glob_match(find_pattern, (char *)name))
+            continue;
+        if (!strcmp(name, ".") || !strcmp(name, ".."))
+            continue;
+        snprintf(find_result, sizeof(find_result), "%s/%s", find_folder, name);
+        if (stat(find_result, &status) == -1)
+            continue;
+        if (S_ISDIR(status.st_mode) ? canthave & SFF_SUBDIR : musthave & SFF_SUBDIR)
+            continue;
+        return find_result;
+    }
+    return NULL;
+}
+
+static int by_bytes(const struct dirent **a, const struct dirent **b) { return strcmp((*a)->d_name, (*b)->d_name); }
+
+char *Sys_FindFirst(char *path, unsigned musthave, unsigned canthave)
+{
+    char *slash;
+
+    if (found)
+        Sys_Error("Sys_BeginFind without close");
+    snprintf(find_folder, sizeof(find_folder), "%s", path);
+    slash = strrchr(find_folder, '/');
+    strcpy(find_pattern, slash ? slash + 1 : "*");
+    if (slash)
+        *slash = 0;
+    if (!strcmp(find_pattern, "*.*"))
+        strcpy(find_pattern, "*");
+    found_index = 0;
+    found_count = scandir(find_folder, &found, NULL, by_bytes);
+    return Sys_FindNext(musthave, canthave);
+}
+
+void Sys_FindClose(void)
+{
+    while (found_count > 0)
+        free(found[--found_count]);
+    free(found);
+    found = NULL;
+}
 
 /* ---- The model hunk: a reservation that id's code fills from the bottom, as on every platform ---- */
 

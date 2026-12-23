@@ -31,6 +31,13 @@ extension String {
         unicodeScalars.map { UInt8(exactly: $0.value) ?? UInt8(ascii: "?") }
     }
 
+    /// The string with the letters A to Z as small ones and every other character unchanged.
+    ///
+    /// - Complexity: O(*n*), where *n* is the length of the string.
+    public var lowercasedASCII: String {
+        String(latin1: latin1Bytes.map(\.asciiLowercased))
+    }
+
     /// Returns whether two strings differ in nothing but the case of the letters A to Z (`Q_strcasecmp`).
     ///
     /// - Parameter other: The string to compare with.

@@ -1,0 +1,6 @@
+# id's files.c on the retail archives: every name that they list, loaded through the search path.
+# The digest is the SHA-256 of each name and what was loaded, archive by archive
+game	files	bytes	sha256
+baseq2	3588	196733947	d03617d7075196a1a400e0eeb4eae860871d21bf3ba39519b9d8badc0f6d286e
+xatrix	4420	289956949	cdcae84288e08966de4aeac0086aed5b4c90b939e80735e691f3928788577175
+rogue	5571	305798798	5c89aa1540a91f0a85c3c06563163a71ca02b765010ac4d9946412d81d41b166

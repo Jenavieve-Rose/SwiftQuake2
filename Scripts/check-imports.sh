@@ -9,7 +9,7 @@ set -euo pipefail
 cd "${0:A:h}/.."
 
 apple=(
-    Swift Foundation Synchronization Observation Testing PackageDescription OSLog Darwin
+    Swift Foundation Synchronization Observation Testing PackageDescription OSLog Darwin System
     SwiftUI AppKit UniformTypeIdentifiers
     Metal QuartzCore CoreGraphics ImageIO simd
     PHASE AVFAudio CoreAudio Accelerate

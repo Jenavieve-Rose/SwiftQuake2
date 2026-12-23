@@ -1,0 +1,117 @@
+# id's files.c, and the pattern matching of linux/glob.c
+step	kind	text
+7	print	Added packfile ./baseq2/pak0.pak (512 files)\nAdded packfile ./baseq2/pak1.pak (512 files)\n
+8	winners	--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff
+9	print	Current search path:\n----------\n./baseq2/pak1.pak (512 files)\n./baseq2/pak0.pak (512 files)\n./baseq2\n\nLinks:\n
+10	folder	./baseq2
+11	print	Added packfile cd/baseq2/pak0.pak (512 files)\nAdded packfile cd/baseq2/pak9.pak (512 files)\nAdded packfile ./baseq2/pak0.pak (512 files)\nAdded packfile ./baseq2/pak1.pak (512 files)\n
+12	winners	-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff
+13	print	Current search path:\n----------\n./baseq2/pak1.pak (512 files)\n./baseq2/pak0.pak (512 files)\n./baseq2\ncd/baseq2/pak9.pak (512 files)\ncd/baseq2/pak0.pak (512 files)\ncd/baseq2\n\nLinks:\n
+16	print	Added packfile ./baseq2/pak0.pak (512 files)\nAdded packfile ./baseq2/pak1.pak (512 files)\nAdded packfile ./mod/pak0.pak (512 files)\n
+17	winners	--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff--------ddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+18	print	Current search path:\n./mod/pak0.pak (512 files)\n./mod\n----------\n./baseq2/pak1.pak (512 files)\n./baseq2/pak0.pak (512 files)\n./baseq2\n\nLinks:\n
+19	folder	./mod
+20	print	Added packfile cd/baseq2/pak0.pak (512 files)\nAdded packfile cd/baseq2/pak9.pak (512 files)\nAdded packfile ./baseq2/pak0.pak (512 files)\nAdded packfile ./baseq2/pak1.pak (512 files)\nAdded packfile cd/mod/pak3.pak (512 files)\nAdded packfile ./mod/pak0.pak (512 files)\n
+21	winners	-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffffgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggghhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+22	print	Current search path:\n./mod/pak0.pak (512 files)\n./mod\ncd/mod/pak3.pak (512 files)\ncd/mod\n----------\n./baseq2/pak1.pak (512 files)\n./baseq2/pak0.pak (512 files)\n./baseq2\ncd/baseq2/pak9.pak (512 files)\ncd/baseq2/pak0.pak (512 files)\ncd/baseq2\n\nLinks:\n
+23	value	mod
+25	winners	-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff
+26	folder	./baseq2
+27	value	
+28	value	
+29	print	Current search path:\n----------\n./baseq2/pak1.pak (512 files)\n./baseq2/pak0.pak (512 files)\n./baseq2\ncd/baseq2/pak9.pak (512 files)\ncd/baseq2/pak0.pak (512 files)\ncd/baseq2\n\nLinks:\n
+30	print	Added packfile cd/mod/pak3.pak (512 files)\nAdded packfile ./mod/pak0.pak (512 files)\n
+31	winners	-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffffgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggghhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+32	folder	./mod
+33	value	mod
+34	value	mod
+35	print	Current search path:\n./mod/pak0.pak (512 files)\n./mod\ncd/mod/pak3.pak (512 files)\ncd/mod\n----------\n./baseq2/pak1.pak (512 files)\n./baseq2/pak0.pak (512 files)\n./baseq2\ncd/baseq2/pak9.pak (512 files)\ncd/baseq2/pak0.pak (512 files)\ncd/baseq2\n\nLinks:\n
+37	winners	-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff
+38	folder	./nowhere
+39	value	nowhere
+40	value	nowhere
+41	print	Current search path:\n./nowhere\ncd/nowhere\n----------\n./baseq2/pak1.pak (512 files)\n./baseq2/pak0.pak (512 files)\n./baseq2\ncd/baseq2/pak9.pak (512 files)\ncd/baseq2/pak0.pak (512 files)\ncd/baseq2\n\nLinks:\n
+42	print	Added packfile cd/mod/pak3.pak (512 files)\nAdded packfile ./mod/pak0.pak (512 files)\n
+43	winners	-abbccccddddddddeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffffgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggghhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+44	folder	./mod
+45	value	mod
+46	value	mod
+47	print	Current search path:\n./mod/pak0.pak (512 files)\n./mod\ncd/mod/pak3.pak (512 files)\ncd/mod\n----------\n./baseq2/pak1.pak (512 files)\n./baseq2/pak0.pak (512 files)\n./baseq2\ncd/baseq2/pak9.pak (512 files)\ncd/baseq2/pak0.pak (512 files)\ncd/baseq2\n\nLinks:\n
+48	print	Unknown command "vid_restart"\nUnknown command "snd_restart"\nUnknown command "vid_restart"\nUnknown command "snd_restart"\nUnknown command "vid_restart"\nUnknown command "snd_restart"\nUnknown command "vid_restart"\nUnknown command "snd_restart"\n
+59	print	Added packfile ./baseq2/pak0.pak (7 files)\nAdded packfile ./baseq2/pak1.pak (1 files)\nAdded packfile ./baseq2/pak2.pak (0 files)\n
+60	print	PackFile: ./baseq2/pak1.pak : a.txt\n
+60	contents	in pak1
+61	print	PackFile: ./baseq2/pak1.pak : A.TXT\n
+61	contents	in pak1
+62	print	PackFile: ./baseq2/pak0.pak : deep/folder/b.txt\n
+62	contents	mixed case
+63	print	PackFile: ./baseq2/pak0.pak : DEEP/FOLDER/B.TXT\n
+63	contents	mixed case
+64	print	PackFile: ./baseq2/pak0.pak : same.txt\n
+64	contents	first
+65	print	PackFile: ./baseq2/pak0.pak : Same.Txt\n
+65	contents	first
+66	print	PackFile: ./baseq2/pak0.pak : models/tank/../ctank/skin.pcx\n
+66	contents	two dots
+67	print	FindFile: can't find models/ctank/skin.pcx\n
+67	missing	models/ctank/skin.pcx
+68	print	PackFile: ./baseq2/pak0.pak : textures/zor_temp\\door2.wal\n
+68	contents	a backslash
+69	print	FindFile: can't find textures/zor_temp/door2.wal\n
+69	missing	textures/zor_temp/door2.wal
+70	print	PackFile: ./baseq2/pak0.pak : empty.txt\n
+70	contents	
+71	print	FindFile: ./baseq2/empty-loose.txt\n
+71	contents	
+72	print	FindFile: ./baseq2/only.txt\n
+72	contents	only loose
+73	print	FindFile: ./baseq2//only.txt\n
+73	contents	only loose
+74	print	FindFile: ./baseq2/./only.txt\n
+74	contents	only loose
+75	print	FindFile: ./baseq2/../mod/only.txt\n
+75	contents	of the mod
+76	print	FindFile: can't find deep/folder\n
+76	missing	deep/folder
+77	print	FindFile: can't find nothing.txt\n
+77	missing	nothing.txt
+78	print	FindFile: can't find a.tx\n
+78	missing	a.tx
+79	print	FindFile: can't find a.txtt\n
+79	missing	a.txtt
+82	print	USAGE: link <from> <to>\n
+83	print	USAGE: link <from> <to>\n
+85	print	link file: other/maps/c.txt\n
+85	contents	linked
+86	missing	maps/d.txt
+87	print	FindFile: can't find Maps/c.txt\n
+87	missing	Maps/c.txt
+89	print	link file: baseq2/only.txt\n
+89	contents	only loose
+90	missing	a.txtt
+91	print	Current search path:\n----------\n./baseq2/pak2.pak (0 files)\n./baseq2/pak1.pak (1 files)\n./baseq2/pak0.pak (7 files)\n./baseq2\n\nLinks:\na.txt : baseq2/only.txt\nmaps/ : other/maps/\n
+93	print	link file: mod/only.txt\n
+93	contents	of the mod
+95	print	link file: other/maps/c.txt\n
+95	contents	linked
+96	print	Current search path:\n----------\n./baseq2/pak2.pak (0 files)\n./baseq2/pak1.pak (1 files)\n./baseq2/pak0.pak (7 files)\n./baseq2\n\nLinks:\nmaps/c : other/maps/c\na.txt : baseq2/only.txt\nmaps/ : mod/\n
+98	missing	maps/c.txt
+101	print	PackFile: ./baseq2/pak1.pak : a.txt\n
+101	contents	in pak1
+102	print	Current search path:\n----------\n./baseq2/pak2.pak (0 files)\n./baseq2/pak1.pak (1 files)\n./baseq2/pak0.pak (7 files)\n./baseq2\n\nLinks:\n
+104	print	link file: other/maps/c.txt\n
+104	contents	linked
+105	print	Added packfile ./mod/pak0.pak (512 files)\n
+106	print	link file: other/maps/c.txt\n
+106	contents	linked
+107	print	Current search path:\n./mod/pak0.pak (512 files)\n./mod\n----------\n./baseq2/pak2.pak (0 files)\n./baseq2/pak1.pak (1 files)\n./baseq2/pak0.pak (7 files)\n./baseq2\n\nLinks:\nonly : other/maps/c.txt\n
+109	print	FindFile: ./mod/only.txt\n
+109	contents	of the mod
+112	print	Unknown command "vid_restart"\nUnknown command "snd_restart"\n
+119	print	Unknown command "vid_restart"\nUnknown command "snd_restart"\nFindFile: ./baseq2/autoexec.cfg\nexecing autoexec.cfg\nof the base game \n
+121	print	Added packfile ./mod/pak0.pak (512 files)\n
+122	print	Unknown command "vid_restart"\nUnknown command "snd_restart"\nFindFile: ./mod/autoexec.cfg\nexecing autoexec.cfg\nof the mod \n
+124	print	FindFile: ./mod/autoexec.cfg\nexecing autoexec.cfg\nof the mod \n
+126	print	Added packfile ./mod/pak0.pak (512 files)\n
+127	print	Unknown command "vid_restart"\nUnknown command "snd_restart"\nFindFile: ./mod/autoexec.cfg\nexecing autoexec.cfg\nof the mod \nUnknown command "vid_restart"\nUnknown command "snd_restart"\nFindFile: ./mod/autoexec.cfg\nexecing autoexec.cfg\nof the mod \n
+132	print	FindFile: ./baseq2/autoexec.cfg\nexecing autoexec.cfg\nof the base game \n

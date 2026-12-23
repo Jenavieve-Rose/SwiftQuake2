@@ -1,0 +1,132 @@
+# T2.2: which copy of a file id's files.c gives, for files in every combination of the places they can be in.
+# Reference/headless/files_verb.c describes the steps. The bugs that the port fixes (Docs/id-bugs.md) are left out.
+
+everywhere
+
+# The base game, without and with a second folder below it (cddir).
+start		
+winners
+command	path
+game-folder
+start	cd	
+winners
+command	path
+
+# A game on top, from the command line and with the program running. Then back, to another, and to one that is not there.
+start		mod
+winners
+command	path
+game-folder
+start	cd	mod
+winners
+command	path
+variable	gamedir
+command	set game baseq2
+winners
+game-folder
+variable	game
+variable	gamedir
+command	path
+command	set game mod
+winners
+game-folder
+variable	game
+variable	gamedir
+command	path
+command	set game nowhere
+winners
+game-folder
+variable	game
+variable	gamedir
+command	path
+command	set game mod
+winners
+game-folder
+variable	game
+variable	gamedir
+command	path
+frame
+
+# Where a file comes from, and what its name may look like. Archives ignore case.
+archive	baseq2/pak0.pak	a.txt	in pak0	Deep/Folder/B.txt	mixed case	same.txt	first	SAME.TXT	second	models/tank/../ctank/skin.pcx	two dots	textures/zor_temp\\door2.wal	a backslash	empty.txt	
+archive	baseq2/pak1.pak	a.txt	in pak1
+archive	baseq2/pak2.pak
+loose	baseq2/a.txt	loose
+loose	baseq2/only.txt	only loose
+loose	baseq2/empty-loose.txt	
+loose	mod/only.txt	of the mod
+loose	other/maps/c.txt	linked
+start		
+load	a.txt
+load	A.TXT
+load	deep/folder/b.txt
+load	DEEP/FOLDER/B.TXT
+load	same.txt
+load	Same.Txt
+load	models/tank/../ctank/skin.pcx
+load	models/ctank/skin.pcx
+load	textures/zor_temp\\door2.wal
+load	textures/zor_temp/door2.wal
+load	empty.txt
+load	empty-loose.txt
+load	only.txt
+load	/only.txt
+load	./only.txt
+load	../mod/only.txt
+load	deep/folder
+load	nothing.txt
+load	a.tx
+load	a.txtt
+
+# Links come before everything else, the newest first. A link whose file is missing hides the others.
+command	link
+command	link maps/
+command	link maps/ other/maps/
+load	maps/c.txt
+load	maps/d.txt
+load	Maps/c.txt
+command	link a.txt baseq2/only.txt
+load	a.txt
+load	a.txtt
+command	path
+command	link maps/ mod/
+load	maps/only.txt
+command	link maps/c other/maps/c
+load	maps/c.txt
+command	path
+command	link maps/c ""
+load	maps/c.txt
+command	link maps/ ""
+command	link a.txt ""
+load	a.txt
+command	path
+command	link only other/maps/c.txt
+load	only
+command	set game mod
+load	only
+command	path
+command	link only ""
+load	only.txt
+
+# autoexec.cfg runs when it lies in the folder of the game, and what runs is the first in the search path.
+frame
+autoexec
+frame
+loose	baseq2/autoexec.cfg	echo of the base game\n
+autoexec
+frame
+command	set game baseq2
+frame
+loose	mod/autoexec.cfg	echo of the mod\n
+command	set game mod
+frame
+autoexec
+frame
+command	set game baseq2
+command	set game mod
+frame
+
+# With no video or sound to restart, and with a server running, when the change waits.
+command	set dedicated 1
+command	set game baseq2
+frame

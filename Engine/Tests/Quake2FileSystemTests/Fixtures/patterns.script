@@ -1,0 +1,139 @@
+# File lists (FS_ListFiles) and the patterns of linux/glob.c. The first number of a list asks for folders only (8),
+# the second leaves folders out (8), as SFF_SUBDIR does. Case is left out: the port ignores it, as Windows does.
+
+loose	baseq2/one.txt	x
+loose	baseq2/two.dat	x
+loose	baseq2/three.pcx	x
+loose	baseq2/three_i.pcx	x
+loose	baseq2/folder/inner.txt	x
+loose	baseq2/folder/tris.md2	x
+loose	baseq2/other/x	x
+loose	baseq2/.hidden	x
+loose	baseq2/dot.	x
+loose	baseq2/with space.txt	x
+loose	baseq2/[odd].txt	x
+start		
+list	./baseq2/*	0	0
+list	./baseq2/*	8	0
+list	./baseq2/*	0	8
+list	./baseq2/*.*	0	0
+list	./baseq2/*.*	8	0
+list	./baseq2/*.*	0	8
+list	./baseq2/*.txt	0	0
+list	./baseq2/*.txt	8	0
+list	./baseq2/*.txt	0	8
+list	./baseq2/*.pcx	0	0
+list	./baseq2/*.pcx	8	0
+list	./baseq2/*.pcx	0	8
+list	./baseq2/*_i.pcx	0	0
+list	./baseq2/*_i.pcx	8	0
+list	./baseq2/*_i.pcx	0	8
+list	./baseq2/f*	0	0
+list	./baseq2/f*	8	0
+list	./baseq2/f*	0	8
+list	./baseq2/folder/*	0	0
+list	./baseq2/folder/*	8	0
+list	./baseq2/folder/*	0	8
+list	./baseq2/folder	0	0
+list	./baseq2/folder	8	0
+list	./baseq2/folder	0	8
+list	./baseq2/folder/	0	0
+list	./baseq2/folder/	8	0
+list	./baseq2/folder/	0	8
+list	./baseq2/nothing*	0	0
+list	./baseq2/nothing*	8	0
+list	./baseq2/nothing*	0	8
+list	./nowhere/*	0	0
+list	./nowhere/*	8	0
+list	./nowhere/*	0	8
+list	./baseq2/t?o.*	0	0
+list	./baseq2/t?o.*	8	0
+list	./baseq2/t?o.*	0	8
+list	./baseq2/[ot]*	0	0
+list	./baseq2/[ot]*	8	0
+list	./baseq2/[ot]*	0	8
+
+# Patterns
+match		
+match		a
+match	*	
+match	*	a
+match	*	abc
+match	?	
+match	?	a
+match	?	ab
+match	a*c	ac
+match	a*c	abc
+match	a*c	abcc
+match	a*c	abcd
+match	*.txt	a.txt
+match	*.txt	.txt
+match	*.txt	a.txt.txt
+match	*.txt	a.tx
+match	*.txt	a.txtt
+match	**a	a
+match	**a	ba
+match	**a	b
+match	*?	
+match	*?	a
+match	*?	ab
+match	*?b	b
+match	*?b	ab
+match	*?b	aab
+match	[abc]	a
+match	[abc]	c
+match	[abc]	d
+match	[abc]	
+match	[abc]	ab
+match	[a-c]x	ax
+match	[a-c]x	cx
+match	[a-c]x	dx
+match	[!a-c]	a
+match	[!a-c]	d
+match	[!a-c]	
+match	[^a]	a
+match	[^a]	b
+match	[a-]	a
+match	[a-]	-
+match	[a-]	b
+match	[]a]	a
+match	[]a]	]
+match	[]a]	b
+match	[a	a
+match	[a	[a
+match	[]	a
+match	[]	]
+match	[]	[]
+match	[!]	a
+match	[!]	!
+match	*[0-9]	pak0
+match	*[0-9]	pak
+match	*[0-9]	9
+match	*[	a[
+match	*[	a
+match	a[b-d]*z	abz
+match	a[b-d]*z	acxz
+match	a[b-d]*z	aez
+match	a[b-d]*z	ab
+match	\\*	*
+match	\\*	a
+match	a\\?	a?
+match	a\\?	ab
+match	*\\*b	a*b
+match	*\\*b	ab
+match	*\\*b	*b
+match	[\\]]	]
+match	[\\]]	\\
+match	[\\]]	a
+match	[\\a-c]	b
+match	[\\a-c]	\\
+match	a-b	a-b
+match	pak?.pak	pak0.pak
+match	pak?.pak	pak10.pak
+match	*a*b*c*	abc
+match	*a*b*c*	xaybzc
+match	*a*b*c*	acb
+match	[a-\\c]	b
+match	[a-\\c]	d
+match	[z-a]	m
+match	[z-a]	z

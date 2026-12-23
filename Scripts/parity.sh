@@ -35,9 +35,9 @@ Reference/build.py
 
 # The reference sees id's archives and nothing else that is in the player's folder.
 staged=$root/Reference/build/data
-mkdir -p $staged/baseq2
-for archive in pak0 pak1 pak2; do
-    ln -sfn ${data:A}/baseq2/$archive.pak $staged/baseq2/$archive.pak
+mkdir -p $staged/{baseq2,xatrix,rogue}
+for archive in baseq2/pak0 baseq2/pak1 baseq2/pak2 xatrix/pak0 rogue/pak0; do
+    ln -sfn ${data:A}/$archive.pak $staged/$archive.pak
 done
 
 # Game libraries are loaded beside the program, each with its own copy of id's shared code. That is how retail
@@ -94,6 +94,12 @@ for script in commands variables exec; do
     capture 1 $console/reference-$script.tsv refverbs commands $root/$console/$script.script
 done
 capture 1 $console/reference-keys.tsv refkeys $root/$console/keys.script
+
+files=Engine/Tests/Quake2FileSystemTests/Fixtures
+for script in search patterns; do
+    capture 2 $files/reference-$script.tsv refverbs files $root/$files/$script.script
+done
+capture 2 $files/reference-mount.tsv refverbs mount $staged
 
 (( checked )) || { print -u2 "parity.sh: phase $only_phase has no captures"; exit 1 }
 print "parity.sh: $checked captures checked"

@@ -24,7 +24,8 @@ SOURCES = pathlib.Path(os.environ.get('QUAKE2_SOURCE', REFERENCE.parent.parent))
 IDENTITY = REFERENCE / 'sources.sha256'
 
 # What the reference compiles from Quake-2/. The other two source folders join in Phase 19.
-FOLDERS = ['Quake-2/qcommon', 'Quake-2/server', 'Quake-2/game', 'Quake-2/client', 'Quake-2/null']
+FOLDERS = ['Quake-2/qcommon', 'Quake-2/server', 'Quake-2/game', 'Quake-2/client', 'Quake-2/null',
+           'Quake-2/linux']
 
 # id's C is from 1997: tentative definitions shared between files, pointers of different types to the same
 # memory, and integers that wrap. The first flags give it the rules it was written to. Fused multiply-add is
@@ -35,8 +36,8 @@ FLAGS = ['-arch', 'arm64', '-mmacosx-version-min=27.0', '-std=gnu89', '-fgnu89-i
 # refkeys has its own stand-in for the client, so it goes without id's null/cl_null.c.
 PROGRAMS = {
     'refserver': ['headless/refserver.c', 'null/cl_null.c'],
-    'refverbs': ['headless/refverbs.c', 'headless/core_verbs.c', 'headless/math_verb.c', 'headless/script.c',
-                 'null/cl_null.c'],
+    'refverbs': ['headless/refverbs.c', 'headless/core_verbs.c', 'headless/math_verb.c', 'headless/files_verb.c',
+                 'headless/script.c', 'null/cl_null.c'],
     'refkeys': ['headless/refkeys.c', 'headless/core_verbs.c', 'headless/script.c', 'client/keys.c'],
 }
 VARIANTS = {
@@ -112,6 +113,7 @@ def build(variant):
     add(source / 'game/q_shared.c', program, 'reference_client_rand')
     add(source / 'null/cd_null.c', program, None)
     add(source / 'headless/platform.c', program, None)
+    add(source / 'linux/glob.c', program, None)
     own = {}
     for name in sorted({name for names in PROGRAMS.values() for name in names}):
         group = own[name] = []

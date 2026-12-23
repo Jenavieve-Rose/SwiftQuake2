@@ -22,7 +22,9 @@ Each is a diff in `patches`, applied to a copy. id's folders are never changed, 
 | Floating point is IEEE 754 single and double precision, with no fused operations (`-ffp-contract=off`) | arm64 has no x87 unit | Retail's x87 kept some values at higher precision, so the last bits can differ |
 | `C_ONLY`: id's C versions of the functions that also exist as x86 assembly | There is no x86 | The software renderer's pixels, from Phase 11 |
 | `-fwrapv` and `-fno-strict-aliasing` | id's code counts on integers that wrap and on reading memory as another type | Gives the code the meaning its compiler gave it |
-| Files are never searched for by pattern, and there is no network | No capture needs them yet | None in the captures there are. Phases 2 and 6 add what theirs need |
+| File searches use id's `linux/glob.c`, and list names in the order of their bytes | `win32/q_shwin.c` needs Windows, and a disk gives names in any order | Windows ignores case in a pattern and orders names as its disk does. The captures search only for names where the two agree |
+| `refverbs files` and `refverbs mount` clear `dedicated` while the file system starts | Retail starts its file system before that variable exists | None: it is as in retail |
+| There is no network | No capture needs one yet | None in the captures there are. Phase 6 adds what its captures need |
 | `refkeys` runs id's `keys.c` with a stand-in for the rest of the client, which only writes down what it is asked to do | The real client needs a window and a renderer | None on the keys. What the client then does isn't shown |
 | The clock moves only when the capture program says so | A capture has to be the same every time | A steady 100 ms for each server frame |
 

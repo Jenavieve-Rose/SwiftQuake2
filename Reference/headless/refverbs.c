@@ -8,6 +8,8 @@
  *     refverbs math                the math of q_shared.c
  *     refverbs text <script>       the text parser, path helpers and info strings of q_shared.c
  *     refverbs commands <script>   cmd.c and cvar.c
+ *     refverbs files <script>      files.c, on files that the script makes
+ *     refverbs mount <data folder> files.c on the retail archives
  *
  * The blocks of checksums are the text "123456789", whose CRC is published, and 64 blocks of 0 to 1,023 bytes from
  * SplitMix64, the generator that Quake2TestSupport calls SeededGenerator.
@@ -123,6 +125,10 @@ int main(int argc, char **argv)
         text_verb(argv[2]);
     else if (argc == 3 && !strcmp(verb, "commands"))
         commands_verb(argv[2]);
+    else if (argc == 3 && !strcmp(verb, "files"))
+        files_verb(argv[2]);
+    else if (argc == 3 && !strcmp(verb, "mount"))
+        mount_verb(argv[2]);
     else {
         fprintf(stderr, "refverbs: unknown verb, or a script is missing\n");
         return 2;
