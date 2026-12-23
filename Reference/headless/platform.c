@@ -191,7 +191,7 @@ void *Sys_GetGameAPI(void *import)
     return get_api(import);
 }
 
-/* ---- The network: none, but a capture program can give and take packets. Phase 6 adds loopback. ---- */
+/* ---- The network: none, but a capture program can give and take packets. ---- */
 
 qboolean (*reference_next_packet)(netadr_t *from, sizebuf_t *message);
 void (*reference_take_packet)(int length, void *data, netadr_t to);
@@ -224,7 +224,17 @@ qboolean NET_CompareAdr(netadr_t a, netadr_t b)
 }
 
 qboolean NET_IsLocalAddress(netadr_t address) { return address.type == NA_LOOPBACK; }
-char *NET_AdrToString(netadr_t address) { return "loopback"; }
+
+char *NET_AdrToString(netadr_t address)
+{
+    static char text[64];
+
+    if (address.type == NA_LOOPBACK)
+        return "loopback";
+    snprintf(text, sizeof(text), "%i.%i.%i.%i:%i", address.ip[0], address.ip[1], address.ip[2], address.ip[3],
+             (unsigned short)BigShort(address.port));
+    return text;
+}
 
 qboolean NET_StringToAdr(char *text, netadr_t *address)
 {

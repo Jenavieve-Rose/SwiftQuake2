@@ -1,0 +1,14 @@
+Bug B-6.21 (Docs/id-bugs.md): the entities of the players' old frames lay in one ring that had room for 64 in each frame,
+so that some were overwritten while they were still needed. The ring now has room for every entity in each of them.
+
+--- a/server/sv_init.c
++++ b/server/sv_init.c
+@@ -352,7 +352,7 @@
+ 
+ 	svs.spawncount = rand();
+ 	svs.clients = Z_Malloc (sizeof(client_t)*maxclients->value);
+-	svs.num_client_entities = maxclients->value*UPDATE_BACKUP*64;
++	svs.num_client_entities = maxclients->value*UPDATE_BACKUP*1024;
+ 	svs.client_entities = Z_Malloc (sizeof(entity_state_t)*svs.num_client_entities);
+ 
+ 	// init network stuff

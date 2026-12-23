@@ -151,3 +151,12 @@ struct ChannelTests {
         #expect(ends.client.receive() == nil)
     }
 }
+
+@Suite("Addresses")
+struct NetAddressTests {
+    @Test("An address is written as id's NET_AdrToString writes it")
+    func text() {
+        #expect(NetAddress.loopback.text == "loopback")
+        #expect(NetAddress(host: .ipv4(192, 168, 1, 20), port: 27910).text == "192.168.1.20:27910")
+    }
+}

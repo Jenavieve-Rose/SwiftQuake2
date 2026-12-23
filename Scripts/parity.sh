@@ -50,7 +50,8 @@ mkdir -p $captures
 checked=0
 
 # capture PHASE FIXTURE PROGRAM ARGUMENTS...: makes one capture three times and checks it. The word LIBRARY
-# in the arguments stands for the base game's library from the same build as the program.
+# in the arguments stands for the base game's library from the same build as the program, and SCRIPTED for the
+# scripted game's.
 capture() {
     local phase=$1 fixture=$2 program=$3
     shift 3
@@ -62,7 +63,9 @@ capture() {
         variant=plain
         [[ $run == sanitized ]] && variant=sanitized
         local build=$root/Reference/build/$variant
-        $build/$program "${@/#%LIBRARY/$build/game-base.dylib}" \
+        local library=("${@/#%LIBRARY/$build/game-base.dylib}")
+        library=("${library[@]/#%SCRIPTED/$build/game-scripted.dylib}")
+        $build/$program "${library[@]}" \
             > $captures/$name.$run.tsv 2> $captures/$name.$run.log &
         processes+=($!)
     done
@@ -124,6 +127,12 @@ for verb in primitives deltas channel; do
     capture 5 $networking/reference-$verb.tsv refnetwork $verb
 done
 capture 5 $networking/reference-demos.tsv refnetwork demos $staged
+
+server=Engine/Tests/Quake2ServerTests/Fixtures
+capture 6 $server/reference-world.tsv refworld $staged
+for run in alone crowd lossy wild together; do
+    capture 6 $server/reference-play-$run.tsv refplay $run $staged SCRIPTED
+done
 
 (( checked )) || { print -u2 "parity.sh: phase $only_phase has no captures"; exit 1 }
 print "parity.sh: $checked captures checked"

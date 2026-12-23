@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="#roadmap-and-progress"><img src="https://img.shields.io/badge/roadmap-6%20of%2020%20phases%20closed-e67e22" alt="Roadmap: 6 of 20 phases closed"></a>
+  <a href="#roadmap-and-progress"><img src="https://img.shields.io/badge/roadmap-7%20of%2020%20phases%20closed-e67e22" alt="Roadmap: 7 of 20 phases closed"></a>
   <a href="https://swift.org"><img src="https://img.shields.io/badge/Swift-6.4%20strict-F05138?logo=swift&amp;logoColor=white" alt="Swift 6.4, strict"></a>
   <a href="https://www.apple.com/macos/"><img src="https://img.shields.io/badge/macOS-27%2C%20Apple%20Silicon-000000?logo=apple&amp;logoColor=white" alt="macOS 27, Apple Silicon"></a>
   <a href="https://developer.apple.com/metal/"><img src="https://img.shields.io/badge/renderers-Metal%204%20%2B%20software-2980b9" alt="Renderers: Metal 4 and software"></a>
@@ -25,7 +25,7 @@
 > **You need your own copy of the game.** No game data is included in this repository, and none ever will be.
 
 > [!NOTE]
-> **There is nothing to play yet.** The foundation, the core runtime, the file system and the game's data are done: the checks, a build of id's own C to measure the port against, the console's language, settings, keys, text and math in Swift, and the reading of the game's archives and of every map, picture, model, sound and film in them. The game becomes playable in Phase 16. The whole plan is the design document, [Docs/DesignDoc.html](Docs/DesignDoc.html); download it and open it in a browser.
+> **There is nothing to play yet.** The groundwork is done: the checks, a build of id's own C to measure the port against, the console's language, settings, keys, text and math in Swift, the reading of the game's archives and of every map, picture, model, sound and film in them, collision, movement and network messages, and a server that sends the same bytes as id's. The game becomes playable in Phase 16. The whole plan is the design document, [Docs/DesignDoc.html](Docs/DesignDoc.html); download it and open it in a browser.
 
 ---
 
@@ -56,7 +56,7 @@
 | | |
 | --- | --- |
 | **Version** | 0.1.0 in the Xcode project; 1.0 is the end of Phase 19 |
-| **Status** | Phase 0, the foundation, Phase 1, the core runtime, Phase 2, the file system, Phase 3, the game's data, Phase 4, collision and movement, and Phase 5, network messages, are done. Phase 6, the server and the game's interface, is next |
+| **Status** | Phase 0, the foundation, Phase 1, the core runtime, Phase 2, the file system, Phase 3, the game's data, Phase 4, collision and movement, Phase 5, network messages, and Phase 6, the server and the game's interface, are done. Phase 7, the world of the native game, is next |
 | **Behaviour target** | *Quake II* 3.19, as in id's GPL source, with the fixes of the retail game's 3.20. What that code really does decides what is right |
 | **Games** | *Quake II*, *The Reckoning*, *Ground Zero* and *Capture the Flag*, all before 1.0 |
 | **Platform** | macOS 27 on Apple Silicon only (arm64), built with Xcode 27 and Swift 6.4 |
@@ -76,6 +76,9 @@
 - **The core runtime:** the console's language with its aliases, macros and scripts, the console variables, the key bindings and the console's line, and beneath them id's text parser, vector math, checksums, clock and random numbers. Each is checked against what id's own C does with the same input, bit for bit where it is a number.
 - **The file system:** PAK archives, loose files, game folders and links, searched in id's order. Every file in the archives of *Quake II* and both mission packs comes out as id's own code reads it. What the port writes goes to a folder of its own, never to yours.
 - **The game's data:** every map, picture, texture, sky, model, sprite, sound and film in *Quake II* and both mission packs decodes to exactly what id's own loaders read, and the ten music tracks of *Quake II* to within a rounding error of what ffmpeg makes of them. A damaged file is refused with a message and never crashes the game.
+- **Collision and movement:** what a shot, a step or a falling body meets in a map, and how a player walks, jumps, swims and slides, to the last bit of id's answer.
+- **Network messages:** protocol 34, with every message of the eight retail demos read and written again byte for byte.
+- **The server:** maps, players who join, leave and come back, sounds and messages for those who can hear or see them, and each player's view of the world, made side by side on every core. In five scripted games with up to 32 players and a bad line, all of its 21,000 packets are those of id's server. The game's rules come next.
 - **`q2tool assets`:** counts, describes and copies the files of your game from the command line.
 - **The app:** a window that says what it will be. It builds for Debug and Release without a warning.
 - **The gate:** one script that checks formatting, licences, imports and test coverage, builds everything from nothing, and runs the tests optimised and under the Thread Sanitizer.
@@ -84,7 +87,7 @@
 
 **Not yet**
 
-- Everything you would call a game: that is Phases 4 to 16.
+- Everything you would call a game: that is Phases 7 to 16.
 
 ---
 
@@ -385,7 +388,7 @@ Twenty phases, 0 to 19. Each is split into chunks, each chunk has its tests, and
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Docs/Images/roadmap-dark.svg">
-  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the twenty phases. Phases 0 to 5 are complete and the others have not started.">
+  <img src="Docs/Images/roadmap-light.svg" alt="Bar chart of the twenty phases. Phases 0 to 6 are complete and the others have not started.">
 </picture>
 
 ```mermaid
@@ -393,9 +396,9 @@ flowchart LR
     P0["0 Project<br/>foundation"]:::done --> P1["1 Core<br/>runtime"]:::done
     P1 --> P2["2 Files<br/>and PAK"]:::done --> P3["3 Game<br/>data"]:::done --> P4["4 Collision,<br/>movement"]:::done
     P1 --> P5["5 Network<br/>messages"]:::done
-    P4 --> P6["6 Server"]:::next
+    P4 --> P6["6 Server"]:::done
     P5 --> P6
-    P6 --> P7["7 Game:<br/>world"] --> P8["8 Game:<br/>player"] --> P9["9 Game:<br/>monsters"]
+    P6 --> P7["7 Game:<br/>world"]:::next --> P8["8 Game:<br/>player"] --> P9["9 Game:<br/>monsters"]
     P6 --> P10["10 Client,<br/>demos"]
     P10 --> P11["11 Software<br/>renderer"]
     P10 --> P12["12 Metal:<br/>2D"] --> P13["13 Metal:<br/>world"] --> P14["14 Metal:<br/>models"]
@@ -470,7 +473,7 @@ flowchart LR
 
 ## Bugs in id's code
 
-Reading and running a 1997 engine turns up bugs. Each one is written down in [Docs/id-bugs.md](Docs/id-bugs.md) with where it is, whether the game ever reaches it, what was decided and which test holds it. The first sixty-six range from a server that can be made to send its own memory or its password, to two aliases that freeze the game, to a brush with no texture whose surface is read from outside an array: 100 of the 104 retail maps have those.
+Reading and running a 1997 engine turns up bugs. Each one is written down in [Docs/id-bugs.md](Docs/id-bugs.md) with where it is, whether the game ever reaches it, what was decided and which test holds it. The first ninety-two (one turned out to be our own mistake) range from a server that can be made to send its own memory or its password, to two aliases that freeze the game, to a brush with no texture whose surface is read from outside an array: 100 of the 104 retail maps have those.
 
 ---
 

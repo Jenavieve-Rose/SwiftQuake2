@@ -47,6 +47,8 @@ PROGRAMS = {
                    'headless/network_channel.c', 'headless/network_client.c', 'headless/seeded_digest.c',
                    'headless/retail.c', 'client/cl_parse.c', 'client/cl_ents.c', 'client/cl_tent.c', 'client/cl_fx.c',
                    'client/cl_newfx.c', 'client/cl_inv.c', 'game/m_flash.c'],
+    'refworld': ['headless/refworld.c', 'headless/seeded_digest.c', 'headless/retail.c', 'null/cl_null.c'],
+    'refplay': ['headless/refplay.c', 'headless/seeded_digest.c', 'headless/retail.c', 'null/cl_null.c'],
     'refkeys': ['headless/refkeys.c', 'headless/core_verbs.c', 'headless/script.c', 'client/keys.c'],
 }
 # The files whose reads of a message a capture adds to its digest (headless/traced_reads.h).
@@ -109,7 +111,7 @@ def build(variant):
     shutil.copytree(REFERENCE / 'headless', source / 'headless')
 
     flags = FLAGS + VARIANTS[variant] + ['-I', source / 'headless/include']
-    jobs, program, game = [], [], []
+    jobs, program, game, scripted = [], [], [], []
 
     def add(path, group, stream):
         name = str(path.relative_to(source))
@@ -136,18 +138,22 @@ def build(variant):
         if path.name != 'q_shared.c':
             add(path, game, 'reference_game_rand')
     add(source / 'headless/game_random.c', game, None)
+    add(source / 'headless/game_random.c', scripted, None)
+    add(source / 'headless/scripted_game.c', scripted, 'reference_game_rand')
     # The game has its own copy of q_shared.c, as in retail, built for its own random stream.
     shared = objects / 'game_library_q_shared.o'
     jobs.append((source / 'game/q_shared.c', shared, ['-Drand=reference_game_rand']))
     game.append(shared)
+    scripted.append(shared)
 
     clang = compiler()
     compile_all(clang, jobs, flags)
     run([clang, *flags, '-dynamiclib', *game, '-o', root / 'game-base.dylib'])
+    run([clang, *flags, '-dynamiclib', *scripted, '-o', root / 'game-scripted.dylib'])
     for name, files in PROGRAMS.items():
         # What nothing calls is dropped first, so id's loaders need no stand-in for the rest of their renderer.
         run([clang, *flags, '-Wl,-dead_strip', *program, *(own[file][0] for file in files), '-o', root / name])
-    print(f'build.py: {variant}: {", ".join(PROGRAMS)} and game-base.dylib from {len(jobs)} files')
+    print(f'build.py: {variant}: {", ".join(PROGRAMS)} with the libraries of the games from {len(jobs)} files')
 
 
 def main(arguments):

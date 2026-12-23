@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// netadr_t of id's qcommon/qcommon.h.
+// netadr_t of id's qcommon/qcommon.h, and NET_AdrToString of win32/net_wins.c.
 
 /// Where a packet comes from or goes to (`netadr_t`).
 ///
@@ -33,5 +33,13 @@ public struct NetAddress: Sendable, Hashable {
     public init(host: Host, port: UInt16) {
         self.host = host
         self.port = port
+    }
+
+    /// The address as the console shows it and as the game gets it (`NET_AdrToString`).
+    public var text: String {
+        switch host {
+        case .loopback: "loopback"
+        case .ipv4(let first, let second, let third, let fourth): "\(first).\(second).\(third).\(fourth):\(port)"
+        }
     }
 }

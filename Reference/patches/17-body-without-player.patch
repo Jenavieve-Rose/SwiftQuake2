@@ -1,0 +1,84 @@
+Bug B-6.24 (Docs/id-bugs.md): a player who had reconnected, and then left or was refused before entering the map again,
+left a body behind. The next message that the game sent to it ended the program, because the place's buffers were gone.
+
+--- a/server/server.h
++++ b/server/server.h
+@@ -95,6 +95,7 @@
+ typedef struct client_s
+ {
+ 	client_state_t	state;
++	qboolean		has_body;			// the game has a body for the player in this map
+ 
+ 	char			userinfo[MAX_INFO_STRING];		// name, etc
+ 
+--- a/server/sv_init.c
++++ b/server/sv_init.c
+@@ -215,6 +215,7 @@
+ 		if (svs.clients[i].state > cs_connected)
+ 			svs.clients[i].state = cs_connected;
+ 		svs.clients[i].lastframe = -1;
++		svs.clients[i].has_body = false;
+ 		svs.clients[i].lastconnect = 0;		// svs.realtime starts again too
+ 	}
+ 
+--- a/server/sv_main.c
++++ b/server/sv_main.c
+@@ -72,11 +72,12 @@
+ 	// add the disconnect
+ 	MSG_WriteByte (&drop->netchan.message, svc_disconnect);
+ 
+-	if (drop->state == cs_spawned)
++	if (drop->has_body)
+ 	{
+ 		// call the prog function for removing a client
+ 		// this will remove the body, among other things
+ 		ge->ClientDisconnect (drop->edict);
++		drop->has_body = false;
+ 	}
+ 
+ 	if (drop->download)
+@@ -276,7 +277,7 @@
+ 	int			version;
+ 	int			qport;
+ 	int			challenge;
+-	qboolean	was_spawned;
++	qboolean	had_body;
+ 
+ 	adr = net_from;
+ 
+@@ -375,12 +376,13 @@
+ 	// build a new connection
+ 	// accept the new client
+ 	// this is the only place a client_t is ever initialized
+-	was_spawned = newcl->state == cs_spawned;
++	had_body = newcl->has_body;
+ 	*newcl = temp;
+ 	sv_client = newcl;
+ 	edictnum = (newcl-svs.clients)+1;
+ 	ent = EDICT_NUM(edictnum);
+ 	newcl->edict = ent;
++	newcl->has_body = had_body;
+ 	newcl->challenge = challenge; // save challenge for checksumming
+ 
+ 	// get the game a chance to reject this connection or modify the userinfo
+@@ -392,8 +394,9 @@
+ 		else
+ 			Netchan_OutOfBandPrint (NS_SERVER, adr, "print\nConnection refused.\n" );
+ 		Com_DPrintf ("Game rejected a connection.\n");
+-		if (was_spawned)
++		if (had_body)
+ 			ge->ClientDisconnect (ent);
++		newcl->has_body = false;
+ 		return;
+ 	}
+ 
+--- a/server/sv_user.c
++++ b/server/sv_user.c
+@@ -254,6 +254,7 @@
+ 	}
+ 
+ 	sv_client->state = cs_spawned;
++	sv_client->has_body = true;
+ 
+ 	// call the game begin function
+ 	ge->ClientBegin (sv_player);

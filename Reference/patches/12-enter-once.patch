@@ -1,0 +1,27 @@
+Bugs B-6.5 and B-6.6 (Docs/id-bugs.md): a player who was already in the game could enter it again, and one who hadn't
+entered yet could give the game commands. The owner chose this fix on 23 December 2026.
+
+--- a/server/sv_user.c
++++ b/server/sv_user.c
+@@ -244,6 +244,12 @@
+ 	{
+ 		Com_Printf ("SV_Begin_f from different level\n");
+ 		SV_New_f ();
++		return;
++	}
++
++	if (sv_client->state != cs_connected)
++	{
++		Com_Printf ("begin not valid -- already spawned\n");
+ 		return;
+ 	}
+ 
+@@ -490,7 +496,7 @@
+ 			break;
+ 		}
+ 
+-	if (!u->name && sv.state == ss_game)
++	if (!u->name && sv.state == ss_game && sv_client->state == cs_spawned)
+ 		ge->ClientCommand (sv_player);
+ 
+ //	SV_EndRedirect ();

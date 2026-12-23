@@ -1,0 +1,41 @@
+Bugs B-6.7 and B-6.8 (Docs/id-bugs.md): after a change of map a player who had lost the connection was refused until the
+new map had run as long as the old one, and a refused reconnect left a body without a player in the map. The owner chose
+this fix on 23 December 2026.
+
+--- a/server/sv_init.c
++++ b/server/sv_init.c
+@@ -215,6 +215,7 @@
+ 		if (svs.clients[i].state > cs_connected)
+ 			svs.clients[i].state = cs_connected;
+ 		svs.clients[i].lastframe = -1;
++		svs.clients[i].lastconnect = 0;		// svs.realtime starts again too
+ 	}
+ 
+ 	sv.time = 1000;
+--- a/server/sv_main.c
++++ b/server/sv_main.c
+@@ -276,6 +276,7 @@
+ 	int			version;
+ 	int			qport;
+ 	int			challenge;
++	qboolean	was_spawned;
+ 
+ 	adr = net_from;
+ 
+@@ -374,6 +375,7 @@
+ 	// build a new connection
+ 	// accept the new client
+ 	// this is the only place a client_t is ever initialized
++	was_spawned = newcl->state == cs_spawned;
+ 	*newcl = temp;
+ 	sv_client = newcl;
+ 	edictnum = (newcl-svs.clients)+1;
+@@ -390,6 +392,8 @@
+ 		else
+ 			Netchan_OutOfBandPrint (NS_SERVER, adr, "print\nConnection refused.\n" );
+ 		Com_DPrintf ("Game rejected a connection.\n");
++		if (was_spawned)
++			ge->ClientDisconnect (ent);
+ 		return;
+ 	}
+ 

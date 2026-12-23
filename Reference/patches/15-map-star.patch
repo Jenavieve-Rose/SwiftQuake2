@@ -1,0 +1,14 @@
+Bug B-6.23 (Docs/id-bugs.md): the star in front of a map's name was taken off by copying the text over itself, which C
+doesn't allow; on arm64 the program stopped there. The result is the same as on x86, so only the crash changes.
+
+--- a/server/sv_init.c
++++ b/server/sv_init.c
+@@ -432,7 +432,7 @@
+ 
+ 	// skip the end-of-unit flag if necessary
+ 	if (level[0] == '*')
+-		strcpy (level, level+1);
++		memmove (level, level+1, strlen(level));
+ 
+ 	l = strlen(level);
+ 	if (l > 4 && !strcmp (level+l-4, ".cin") )

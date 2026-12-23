@@ -1,0 +1,63 @@
+Bugs B-6.9 to B-6.11 (Docs/id-bugs.md): a sound number out of its range, or a moving entity without a brush model, ended
+the whole program; the fastest fade was sent as none; and a sound for everyone lost its wish to be sent reliably. The
+owner chose this fix on 23 December 2026.
+
+--- a/server/sv_send.c
++++ b/server/sv_send.c
+@@ -281,23 +281,32 @@
+ 	qboolean	use_phs;
+ 
+ 	if (volume < 0 || volume > 1.0)
+-		Com_Error (ERR_FATAL, "SV_StartSound: volume = %f", volume);
++	{
++		Com_Printf ("SV_StartSound: volume = %f\n", volume);
++		volume = volume < 0 ? 0 : 1;
++	}
+ 
+ 	if (attenuation < 0 || attenuation > 4)
+-		Com_Error (ERR_FATAL, "SV_StartSound: attenuation = %f", attenuation);
++	{
++		Com_Printf ("SV_StartSound: attenuation = %f\n", attenuation);
++		attenuation = attenuation < 0 ? 0 : 4;
++	}
+ 
+ //	if (channel < 0 || channel > 15)
+ //		Com_Error (ERR_FATAL, "SV_StartSound: channel = %i", channel);
+ 
+ 	if (timeofs < 0 || timeofs > 0.255)
+-		Com_Error (ERR_FATAL, "SV_StartSound: timeofs = %f", timeofs);
++	{
++		Com_Printf ("SV_StartSound: timeofs = %f\n", timeofs);
++		timeofs = timeofs < 0 ? 0 : 0.255;
++	}
+ 
+ 	ent = NUM_FOR_EDICT(entity);
+ 
+ 	if (channel & 8)	// no PHS flag
+ 	{
+ 		use_phs = false;
+-		channel &= 7;
++		channel &= ~8;
+ 	}
+ 	else
+ 		use_phs = true;
+@@ -345,7 +354,7 @@
+ 	if (flags & SND_VOLUME)
+ 		MSG_WriteByte (&sv.multicast, volume*255);
+ 	if (flags & SND_ATTENUATION)
+-		MSG_WriteByte (&sv.multicast, attenuation*64);
++		MSG_WriteByte (&sv.multicast, attenuation*64 > 255 ? 255 : attenuation*64);
+ 	if (flags & SND_OFFSET)
+ 		MSG_WriteByte (&sv.multicast, timeofs*1000);
+ 
+--- a/server/sv_world.c
++++ b/server/sv_world.c
+@@ -495,7 +495,7 @@
+ 		model = sv.models[ ent->s.modelindex ];
+ 
+ 		if (!model)
+-			Com_Error (ERR_FATAL, "MOVETYPE_PUSH with a non bsp model");
++			Com_Error (ERR_DROP, "MOVETYPE_PUSH with a non bsp model");
+ 
+ 		return model->headnode;
+ 	}

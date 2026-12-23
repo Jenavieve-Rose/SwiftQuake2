@@ -19,6 +19,13 @@ Each is a diff in `patches`, applied to a copy. id's folders are never changed, 
 | `09-gun-sway` | Bug B-5.2: the gun's place was sent only with a new frame of its animation | More player states have the gun's 7 bytes |
 | `10-text-and-skin` | Bug B-5.3: the byte 255 ended a text, and large skins were read as negative | Texts and skins with such values. No retail demo has one |
 | `11-unchanged-entities` | Bug B-5.5: an unchanged entity numbered 256 or higher was sent in every frame | Those empty changes are left out. A client ends up with the same entities |
+| `12-enter-once` | Bugs B-6.5 and B-6.6: a player could enter the game twice, and give it commands before entering | A second `begin` for the same map, and commands before the first, do nothing |
+| `13-reconnect` | Bugs B-6.7 and B-6.8: reconnecting after a change of map, and a refused reconnect | A player who comes back after a change of map is let in, and one who is refused leaves the game |
+| `14-sound-limits` | Bugs B-6.9 to B-6.11: sound numbers out of range, the fastest fade, and reliable sounds for everyone | Such numbers no longer end the program, a fade of 4 is sent as 255 of 64 parts, and such a sound goes into the reliable part |
+| `15-map-star` | Bug B-6.23: the star in front of a map's name was taken off by copying the text over itself | The program no longer stops on arm64. The result is the one that x86 gave |
+| `16-old-entities` | Bug B-6.21: the ring with the entities of old frames was too small when a player saw more than 64 | A frame that is described from an old one is described from what was really sent, as in the port |
+| `17-body-without-player` | Bug B-6.24: a player who reconnected and then left before entering again left a body behind | The body goes with the player, and a message to it no longer ends the program |
+| `18-real-address` | Bug B-6.25: a player could hide the address by which the game bans | The real address is in the settings after every change, and settings that hide it are refused |
 
 ## Differences without a patch
 

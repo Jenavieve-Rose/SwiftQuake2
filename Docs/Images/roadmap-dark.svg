@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="610" viewBox="0 0 920 610" role="img" font-family="-apple-system, Segoe UI, Helvetica, sans-serif">
 <title>Progress of the twenty phases</title>
 <rect width="920" height="610" fill="#0d1117"/>
-<text x="20" y="28" font-size="15" fill="#e8ebee" text-anchor="start" font-weight="600">104 of 366 chunks, tests and audit checks done</text>
+<text x="20" y="28" font-size="15" fill="#e8ebee" text-anchor="start" font-weight="600">123 of 366 chunks, tests and audit checks done</text>
 <text x="358" y="57" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">0 · Project foundation</text>
 <rect x="370" y="44" width="460" height="18" rx="3" fill="#2a3138"/>
 <rect x="370" y="44" width="460" height="18" rx="3" fill="#86b86f"/>
@@ -28,7 +28,8 @@
 <text x="838" y="198" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">16 of 16</text>
 <text x="358" y="225" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">6 · Server and game boundary</text>
 <rect x="370" y="212" width="460" height="18" rx="3" fill="#2a3138"/>
-<text x="838" y="226" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 19</text>
+<rect x="370" y="212" width="460" height="18" rx="3" fill="#86b86f"/>
+<text x="838" y="226" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">19 of 19</text>
 <text x="358" y="253" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">7 · Native game I: world</text>
 <rect x="370" y="240" width="460" height="18" rx="3" fill="#2a3138"/>
 <text x="838" y="254" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 20</text>

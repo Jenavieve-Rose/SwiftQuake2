@@ -15,6 +15,24 @@ extension Int32 {
     public init(truncatingLikeX86 value: Double) {
         self = Int32(exactly: value.rounded(.towardZero)) ?? .min
     }
+
+    /// Creates an integer from the front of a text, as the retail game's `atoi` did.
+    ///
+    /// It skips spaces, then reads a sign and digits, and ignores the rest. A number that is too large wraps around.
+    ///
+    /// ```swift
+    /// Int32(cText: "34 players")  // 34
+    /// ```
+    ///
+    /// - Parameter cText: The text. The result is 0 if it doesn't start with a number.
+    public init(cText: String) {
+        var rest = cText.utf8.drop { $0 == 32 || (9...13).contains($0) }
+        let isNegative = rest.first == UInt8(ascii: "-")
+        if isNegative || rest.first == UInt8(ascii: "+") { rest = rest.dropFirst() }
+        var number: Int32 = 0
+        for digit in rest.prefix(while: \.isASCIIDigit) { number = number &* 10 &+ Int32(digit - UInt8(ascii: "0")) }
+        self = isNegative ? 0 &- number : number
+    }
 }
 
 extension Double {
