@@ -1,0 +1,16 @@
+ClientThink puts a player's place and speed, in eighths of a unit, into 16 bits. A speed above 4,095 doesn't fit, and C
+leaves open what a floating-point number becomes then. Retail's compiler goes through an int and keeps the low 16 bits.
+
+--- a/game/p_client.c
++++ b/game/p_client.c
+@@ -1622,8 +1622,8 @@
+ 
+ 		for (i=0 ; i<3 ; i++)
+ 		{
+-			pm.s.origin[i] = ent->s.origin[i]*8;
+-			pm.s.velocity[i] = ent->velocity[i]*8;
++			pm.s.origin[i] = (int)(ent->s.origin[i]*8);
++			pm.s.velocity[i] = (int)(ent->velocity[i]*8);
+ 		}
+ 
+ 		if (memcmp(&client->old_pmove, &pm.s, sizeof(pm.s)))

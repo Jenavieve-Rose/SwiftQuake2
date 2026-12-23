@@ -176,7 +176,7 @@ extension GameWorld {
     mutating func teleport(
         _ other: EntityNumber, from number: EntityNumber, in engine: inout some GameEngine
     ) throws(EngineError) {
-        guard let commandAngles = self[player: other]?.commandAngles else { return }
+        guard let commandAngles = self[player: other]?.visit.commandAngles else { return }
         guard let target = self[number].keys.target, let exit = entity(named: target, after: nil, in: engine) else {
             engine.log("Couldn't find destination\n")
             return

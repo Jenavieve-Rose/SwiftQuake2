@@ -17,6 +17,15 @@ public enum ThinkAction: Sendable, Hashable {
     /// It sinks to the floor, as things that can be pushed do (`M_droptofloor`).
     case settleOnFloor
 
+    /// A grenade goes off (`Grenade_Explode`).
+    case grenadeExplode
+
+    /// The flying ball of the BFG10K burns those nearby (`bfg_think`).
+    case bfgBurn
+
+    /// The BFG10K flashes where its ball has hit (`bfg_explode`).
+    case bfgFlash
+
     /// An action that a mission pack brings.
     case added(AddedAction)
 

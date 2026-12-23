@@ -143,6 +143,10 @@ for verb in levels deeds items hits; do
     capture 7 $server/reference-$verb.tsv refgame $verb $staged LIBRARY
 done
 capture 7 $server/reference-rooms.tsv refgame rooms $staged LIBRARY $root/$server/rooms.txt
+
+for run in base1 frags armoury partners chat wet guests; do
+    capture 8 $server/reference-played-$run.tsv refplay $run $staged LIBRARY
+done
 for map in base1 fact1 jail1; do
     capture 7 $server/reference-frames-$map.tsv refgame frames $staged LIBRARY $map 1000
 done

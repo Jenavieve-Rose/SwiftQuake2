@@ -8,6 +8,9 @@ extension ScriptedGame {
     mutating func spawnEntities(
         ofMap map: String, text: String, spawnPoint: String, in engine: inout some GameEngine
     ) throws(EngineError) {
+        for number in (0..<MessageLimits.entityCount).compactMap({ EntityNumber($0) }) {
+            engine[number] = SharedEntity(number: number)
+        }
         life = Array(repeating: 0, count: Self.rocketCount)
         frame = 0
         noticed = 0

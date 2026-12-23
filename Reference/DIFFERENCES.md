@@ -38,6 +38,20 @@ Each is a diff in `patches`, applied to a copy. id's folders are never changed, 
 | `28-broken-steps` | Bug B-7.4: steps that lead through a null pointer, or to an entity that is gone | They do nothing, as in the port. No retail map reaches them in the captures; the made-up rooms of `refgame rooms` do |
 | `29-pain-of-a-dead-soldier` | Bug B-7.4: a dead soldier with the key `health` has no function for pain | Nothing is called |
 | `30-turning-with-a-mover` | Bug B-7.11: a player hardly turns with what turns under the feet | The view turns by the same angle |
+| `31-players-of-320` | Not a bug: what retail 3.20 changed in the players' code (design doc, D-23): `needpass`, joining during an intermission, clean flags on joining, and a railgun's shot that goes through gibs | As in retail 3.20 |
+| `32-speed-out-of-range` | Bug B-8.15: a speed that is too large for 16 bits | None on x86: C left it open, and now it is what retail's compiler did |
+| `33-item-before-the-first` | Bug B-8.4: the item before none | No read in front of the list. The same item is chosen |
+| `34-endless-shots` | Bug B-8.2: shots that never end between two players in one place | The shot ends when it comes to someone again |
+| `35-steps-of-others` | Bug B-8.9: one step of the bobbing view for all players | Each player has their own |
+| `36-dead-player-without-name` | Bug B-8.8: a dead player loses name and settings on the way to the next map | They are kept |
+| `37-talk-out-of-bounds` | Bug B-8.3: `say "` and `flood_msgs` out of range | No memory outside is touched, and the limit counts as 1 to 10 |
+| `38-address-filters` | Bug B-8.6: addresses that aren't any | They are refused, and take up no place |
+| `39-give-a-forbidden-item` | Bug B-8.1: `give` with an item that the rules leave out | Nothing is given, and the program goes on |
+| `40-quad-damage-of-others` | Bug B-8.10: a dying player's grenade with another's quad damage | The grenade has the player's own |
+| `41-gravity-of-players` | Bug B-8.7: `trigger_gravity` and players | Players feel it, and have the usual gravity in a new life |
+| `42-nearest-two-starts` | Bug B-8.11: the second nearest start was forgotten | Both of the nearest are left out |
+| `43-grenade-below-zero` | Bug B-8.12: a count of -1 | It stops at 0 |
+| `44-scores-at-death` | Bug B-8.14: death closed an open scoreboard | Death always shows it |
 
 ## Differences without a patch
 
@@ -54,7 +68,9 @@ Each is a diff in `patches`, applied to a copy. id's folders are never changed, 
 | `refnetwork demos` runs the files of the client that take messages apart, with stand-ins for the console, the sound, the screen and the renderer, and writes down each value as it is read (`traced_reads.h`) | The real client needs a window, a renderer and sound | None on the values. What the client then shows isn't seen |
 | `refkeys` runs id's `keys.c` with a stand-in for the rest of the client, which only writes down what it is asked to do | The real client needs a window and a renderer | None on the keys. What the client then does isn't shown |
 | `refassets` runs the loaders of both renderers without a window, with a stand-in for OpenGL's headers | The sky pictures' loader is only in `ref_gl` | None on what the loaders read. What OpenGL then does isn't shown |
-| `refgame` sets off, touches, hits and picks up things with a scripted player (`game_script.c`), and writes down what the game library knows (`game_state.c`) | The players' own code comes in Phase 8 | None on what the game then does |
+| `refgame` sets off, touches, hits and picks up things with a scripted player (`game_script.c`), and writes down what the game library knows (`game_state.c`) | So that the world could be compared before the players' own code was ported, in Phase 7 | None on what the game then does |
+| `refplay base1`, `frags` and the five others play id's own game with scripted clients and a scripted operator (`play_script.c`), without monsters until Phase 9 | A capture has to be the same every time | None on what the game then does. The operator moves players about, so that they meet more of the game |
+| `refplay` writes in a temporary folder of its own | `gamemap` loads the levels that an earlier run left in the game's folder | None: each run begins without saved levels |
 | `refcollision` calls the collision and movement code without a server or a client, and puts doors and monsters into the player's way as `cl_pred.c` does | Only so can the queries be seeded | None on what the functions answer |
 | `refcollision` doesn't ask whether a box in a single leaf can be seen by its node | id's code would then look at leaf 0. The server asks only about a box in many leafs | None: the game never asks |
 | `refassets` leaves out the bytes after the zero of a model's names | id's tools left stray bytes there in more than half of the models. The game never reads them | None |

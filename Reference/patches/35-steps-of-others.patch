@@ -1,0 +1,60 @@
+How far a player's view bobs in a frame is kept in one variable for all players. In the air it isn't set, and a player
+then goes on with the step of whoever came before.
+
+--- a/game/p_view.c
++++ b/game/p_view.c
+@@ -29,7 +29,6 @@
+ static	vec3_t	forward, right, up;
+ float	xyspeed;
+ 
+-float	bobmove;
+ int		bobcycle;		// odd cycles are right foot going forward
+ float	bobfracsin;		// sin(bobfrac*M_PI)
+ 
+@@ -802,7 +801,7 @@
+ 
+ 	if ( ent->groundentity && xyspeed > 225)
+ 	{
+-		if ( (int)(current_client->bobtime+bobmove) != bobcycle )
++		if ( (int)(current_client->bobtime+current_client->bobmove) != bobcycle )
+ 			ent->s.event = EV_FOOTSTEP;
+ 	}
+ }
+@@ -1015,20 +1014,20 @@
+ 
+ 	if (xyspeed < 5)
+ 	{
+-		bobmove = 0;
++		current_client->bobmove = 0;
+ 		current_client->bobtime = 0;	// start at beginning of cycle again
+ 	}
+ 	else if (ent->groundentity)
+ 	{	// so bobbing only cycles when on ground
+ 		if (xyspeed > 210)
+-			bobmove = 0.25;
+-		else if (xyspeed > 100)
+-			bobmove = 0.125;
++			current_client->bobmove = 0.25;
++		else if (xyspeed > 100)
++			current_client->bobmove = 0.125;
+ 		else
+-			bobmove = 0.0625;
++			current_client->bobmove = 0.0625;
+ 	}
+ 	
+-	bobtime = (current_client->bobtime += bobmove);
++	bobtime = (current_client->bobtime += current_client->bobmove);
+ 
+ 	if (current_client->ps.pmove.pm_flags & PMF_DUCKED)
+ 		bobtime *= 4;
+--- a/game/g_local.h
++++ b/game/g_local.h
+@@ -960,6 +960,8 @@
+ 
+ 	edict_t		*chase_target;		// player we are chasing
+ 	qboolean	update_chase;		// need to update chase info?
++
++	float		bobmove;			// how far the view bobs in a frame
+ };
+ 
+ 

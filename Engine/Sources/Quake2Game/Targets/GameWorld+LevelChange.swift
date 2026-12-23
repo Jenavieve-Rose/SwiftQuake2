@@ -70,6 +70,8 @@ extension GameWorld {
     /// - Throws: `EngineError` if the level can't go on.
     mutating func beginIntermission(to map: String, in engine: inout some GameEngine) throws(EngineError) {
         guard level.intermissionStart == 0 else { return }
+        session.isAutosaved = false
+        try reviveDeadPlayers(in: &engine)
         level.intermissionStart = level.time
         level.exitMap = map
         let isNewUnit = map.contains("*")
@@ -79,7 +81,7 @@ extension GameWorld {
         }
         if isNewUnit, engine.isCooperative { takeAllKeys(in: engine) }
         level.leavesIntermission = false
-        // The players, who respawn first and are then shown the result, come with Phase 8.
+        showIntermission(in: &engine)
     }
 
     /// Takes the keys from all players, who don't need them in the next unit.
@@ -97,11 +99,13 @@ extension GameWorld {
     /// Has the server load the next map (`ExitLevel`).
     ///
     /// - Parameter engine: What the game can ask of the server.
-    mutating func leaveLevel(in engine: inout some GameEngine) {
+    /// - Throws: `EngineError` if the level can't go on.
+    mutating func leaveLevel(in engine: inout some GameEngine) throws(EngineError) {
         engine.addCommand("gamemap \"\(level.exitMap ?? "")\"\n")
         level.exitMap = nil
         level.leavesIntermission = false
         level.intermissionStart = 0
+        try endPlayerFrames(in: &engine)
         for index in 1...session.maximumPlayers {
             guard let player = EntityNumber(index), engine[player].isInUse,
                 let maximum = self[player: player]?.belongings.maximumHealth
@@ -128,7 +132,7 @@ extension GameWorld {
         guard scoreLimit != 0 else { return }
         for index in 1...session.maximumPlayers {
             guard let player = EntityNumber(index), engine[player].isInUse,
-                let score = self[player: player]?.score, Float(score) >= scoreLimit
+                let score = self[player: player]?.visit.score, Float(score) >= scoreLimit
             else { continue }
             engine.broadcast("Fraglimit hit.\n", level: .high)
             try endDeathmatchLevel(in: &engine)

@@ -1,0 +1,22 @@
+ClientThink takes a player's gravity from sv_gravity alone, so that a trigger_gravity never changes how a player falls.
+Nothing set a player's own share back either, so it's 1 again when the player comes back to life.
+
+--- a/game/p_client.c
++++ b/game/p_client.c
+@@ -1175,6 +1175,7 @@
+ 	ent->inuse = true;
+ 	ent->classname = "player";
+ 	ent->mass = 200;
++	ent->gravity = 1.0;
+ 	ent->solid = SOLID_BBOX;
+ 	ent->deadflag = DEAD_NO;
+ 	ent->air_finished = level.time + 12;
+@@ -1624,7 +1625,7 @@
+ 		else
+ 			client->ps.pmove.pm_type = PM_NORMAL;
+ 
+-		client->ps.pmove.gravity = sv_gravity->value;
++		client->ps.pmove.gravity = (int)(sv_gravity->value * ent->gravity);
+ 		pm.s = client->ps.pmove;
+ 
+ 		for (i=0 ; i<3 ; i++)

@@ -3,14 +3,21 @@
  * refplay: id's server with the scripted game and scripted clients, on a line that loses, repeats and delays packets.
  *
  *     refplay alone|crowd|lossy|wild|together <data folder> <scripted game library>
+ *     refplay base1|frags|armoury|partners|chat|wet|guests <data folder> <base game library>
+ *
+ * The runs of the second line play id's own game without monsters, with the clients of play_script.c, and each row
+ * stands for all that the game knows as well. SWIFTQUAKE2_STEP=N lists every value after that step.
  *
  * The clients join, answer the sign-on, move, type commands, fall silent and leave. Each row stands for every packet
  * that the server sent in 100 steps of 50 ms, and for every entity after each of them. The steps come from SplitMix64, which the Swift tests have too.
  * SWIFTQUAKE2_EACH=1 in the environment writes a row for every packet, with its bytes,
  * and one for every step, with the clients' next random number.
  */
+#include <unistd.h>
 #include "../server/server.h"
+#include "play_script.h"
 #include "seeded_digest.h"
+#include "state_digest.h"
 #include "reference.h"
 #include "retail.h"
 
@@ -24,6 +31,7 @@ const char *reference_game_path;
 unsigned long long *reference_game_calls;
 extern cvar_t *qport, *developer;
 void Netchan_Init(void);
+void SV_WipeSavegame(char *name);
 
 typedef struct { int client, length, frame; byte data[MAX_MSGLEN]; } packet_t;
 typedef struct { packet_t *list; int count; } queue_t;
@@ -33,6 +41,7 @@ typedef struct {
     int players, mode, steps, loss, is_wild, seed; /* mode: 0 alone, 1 deathmatch, 2 co-operative */
     const char *spot[3], *next_spot[3];
     int movers, portals, areas;
+    int kind; /* PLAY_SCRIPTED, or what play_script.c does */
 } scenario_t;
 
 static const scenario_t scenarios[] = {
@@ -41,6 +50,13 @@ static const scenario_t scenarios[] = {
     {"lossy", "fact1", NULL, 8, 1, 1000, 25, 0, 0x6500, {"-496", "192", "24"}, {0}, 8, 9, 4},
     {"wild", "base1", "strike", 12, 1, 1600, 5, 1, 0x6600, {"-392", "840", "-104"}, {"2400", "32", "-592"}, 8, 3, 3},
     {"together", "jail1", "*base2$bunk1", 4, 2, 1000, 2, 1, 0x6610, {"-2984", "-792", "-88"}, {"-32", "-32", "8"}, 8, 1, 2},
+    {"base1", "base1", NULL, 1, 0, 4000, 0, 0, 0x8100, {0}, {0}, 0, 0, 0, PLAY_ALONE},
+    {"frags", "q2dm1", NULL, 4, 1, 4000, 0, 0, 0x8400, {0}, {0}, 0, 0, 0, PLAY_FRAGS},
+    {"armoury", "base1", NULL, 2, 1, 3520, 0, 0, 0x8200, {0}, {0}, 0, 0, 0, PLAY_ARMOURY},
+    {"partners", "base1", NULL, 3, 2, 4000, 0, 0, 0x8500, {0}, {0}, 0, 0, 0, PLAY_TOGETHER},
+    {"chat", "q2dm1", NULL, 8, 1, 2000, 0, 0, 0x8600, {0}, {0}, 0, 0, 0, PLAY_CHAT},
+    {"wet", "fact2", NULL, 3, 1, 3000, 0, 0, 0x8700, {0}, {0}, 0, 0, 0, PLAY_WET},
+    {"guests", "security$jail3", NULL, 3, 2, 1200, 0, 0, 0x8800, {0}, {0}, 0, 0, 0, PLAY_GUESTS},
 };
 
 typedef struct {
@@ -48,6 +64,7 @@ typedef struct {
     netchan_t channel;
     usercmd_t commands[3];
     queue_t inbox, late;
+    play_habit_t habit;
 } player_t;
 
 static const scenario_t *play;
@@ -56,6 +73,7 @@ static queue_t outbox, arriving;
 static int next_arrival, from_client; /* from_client: a scripted client sends, not the server */
 static player_t *sender;
 static int packet_count, byte_count, packet_number;
+static int current_step, listed_step;
 
 /* ---- The line ---- */
 
@@ -175,8 +193,14 @@ static char *settings(player_t *player)
 {
     static const char *skins[4] = {"male/grunt", "female/athena", "male/banned", "male/unwanted"};
     static char text[256];
-    int version = number_below(10), skin = number_below(play->is_wild ? 4 : 2), rate = 500 + number_below(15000);
-    int level = number_below(4), fov = number_below(200);
+    int version, skin, rate, level, fov;
+
+    if (play->kind) {
+        draw_settings(play->kind, player->number, text);
+        return text;
+    }
+    version = number_below(10), skin = number_below(play->is_wild ? 4 : 2), rate = 500 + number_below(15000);
+    level = number_below(4), fov = number_below(200);
 
     if (player->is_connected)
         skin &= 1;
@@ -194,14 +218,9 @@ static void transmit(player_t *player, sizebuf_t *message)
     from_client = false;
 }
 
-static void write_move(player_t *player, sizebuf_t *message)
+/* A movement of the scripted game's players. */
+static void draw_wild_move(usercmd_t *next)
 {
-    usercmd_t nothing, *next = &player->commands[2];
-    int start, last = player->last_frame, choice;
-
-    player->commands[0] = player->commands[1];
-    player->commands[1] = player->commands[2];
-    memset(next, 0, sizeof(*next));
     next->msec = number_below(20) ? STEP : 200;
     next->buttons = number_below(6) == 0;
     next->angles[0] = (short)(number_below(16384) - 8192);
@@ -211,11 +230,27 @@ static void write_move(player_t *player, sizebuf_t *message)
     next->upmove = (short)(number_below(5) == 0 ? 200 : number_below(9) == 0 ? -200 : 0);
     next->impulse = (byte)number_below(8);
     next->lightlevel = (byte)number_below(256);
-    choice = number_below(50);
-    if (choice == 0)
-        last = -1;
-    else if (choice < 4)
-        last -= number_below(15);
+}
+
+static void write_move(player_t *player, sizebuf_t *message)
+{
+    usercmd_t nothing, *next = &player->commands[2];
+    int start, last = player->last_frame, choice;
+
+    player->commands[0] = player->commands[1];
+    player->commands[1] = player->commands[2];
+    memset(next, 0, sizeof(*next));
+    if (play->kind) {
+        next->msec = STEP;
+        draw_move(play->kind, player->number, current_step, &player->habit, next);
+    } else {
+        draw_wild_move(next);
+        choice = number_below(50);
+        if (choice == 0)
+            last = -1;
+        else if (choice < 4)
+            last -= number_below(15);
+    }
 
     memset(&nothing, 0, sizeof(nothing));
     MSG_WriteByte(message, clc_move);
@@ -227,7 +262,7 @@ static void write_move(player_t *player, sizebuf_t *message)
     MSG_WriteDeltaUsercmd(message, &player->commands[1], &player->commands[2]);
     message->data[start] = COM_BlockSequenceCRCByte(message->data + start + 1, message->cursize - start - 1,
                                                     player->channel.outgoing_sequence);
-    if (number_below(100) == 0)
+    if (!play->kind && number_below(100) == 0)
         message->data[start] ^= 1;
 }
 
@@ -307,8 +342,20 @@ static void hear(player_t *player, packet_t *packet)
 static void do_something(player_t *player)
 {
     static const char *typed[6] = {"use blaster", "say hello there", "inven", "wave 1", "info", "score \"a b\" c"};
-    int choice = number_below(400);
+    int choice;
 
+    if (play->kind) {
+        const char *text = player->has_entered ? draw_command(play->kind, player->number, current_step) : NULL;
+
+        if (text)
+            command(player, text);
+        if (number_below(300) == 0) {
+            MSG_WriteByte(&player->channel.message, clc_userinfo);
+            MSG_WriteString(&player->channel.message, settings(player));
+        }
+        return;
+    }
+    choice = number_below(400);
     if (choice == 0 && play->is_wild) {
         player->silence = number_below(80);
     } else if (choice == 1 && play->is_wild) {
@@ -405,6 +452,10 @@ static void place_game(const char *const *spot)
 
 static void operate(int step)
 {
+    if (play->kind) {
+        operate_game(play->kind, step, play->map);
+        return;
+    }
     if (step == 300)
         Cvar_Set("sv_enforcetime", play->is_wild ? "0" : "1");
     if (step == 350)
@@ -420,6 +471,20 @@ static void operate(int step)
     if (step == 900) {
         place_game(play->spot);
         Cmd_ExecuteString(va("map %s", play->map));
+    }
+}
+
+/* Adds all that the game knows, and lists it for one step. */
+static void add_state(int step)
+{
+    int lists = writes_each;
+
+    writes_each = step == listed_step;
+    read_state(va("%i", step));
+    writes_each = lists;
+    if (writes_each) {
+        printf("state/%i\t%llu\t", step, *reference_game_calls);
+        peek_digest();
     }
 }
 
@@ -447,11 +512,16 @@ static void run_scenario(void)
     Cvar_SetValue("movers", play->movers);
     Cvar_SetValue("portals", play->portals);
     Cvar_SetValue("areas", play->areas);
-    place_game(play->spot);
-    Cmd_ExecuteString(va("map %s", play->map));
+    if (play->kind)
+        Cvar_Set("cheats", "1"); /* a new map takes it over */
+    else
+        place_game(play->spot);
+    /* In quotes the start behind the $ isn't taken for a variable, and only gamemap takes one. */
+    Cmd_ExecuteString(va(strchr(play->map, '$') ? "gamemap \"%s\"" : "map %s", play->map));
     packet_count = byte_count = packet_number = 0;
     begin_digest();
     for (step = 1; step <= play->steps; step++) {
+        current_step = step;
         operate(step);
         for (index = 0; index < play->players; index++)
             step_player(&players[index]);
@@ -460,6 +530,8 @@ static void run_scenario(void)
         SV_Frame(STEP);
         deliver();
         add_entities();
+        if (play->kind)
+            add_state(step);
         if (writes_each) {
             unsigned long long state = seed;
 
@@ -479,6 +551,29 @@ static void run_scenario(void)
 
 static void to_nowhere(char *text) {}
 
+/* The server keeps the levels it has left in the game's folder, and gamemap takes up what it finds there. Each process
+ * gets a folder of its own to write in, so that it finds nothing from another run. */
+static void write_apart(void)
+{
+    extern char fs_gamedir[MAX_OSPATH];
+    const char *temporary = getenv("TMPDIR");
+
+    snprintf(fs_gamedir, sizeof(fs_gamedir), "%s/refplay-XXXXXX", temporary ? temporary : "/tmp");
+    if (!mkdtemp(fs_gamedir))
+        Sys_Error("no folder to write in");
+}
+
+static void remove_what_was_written(void)
+{
+    static const char *folders[] = {"/save/current", "/save/save0", "/save", ""};
+    int index;
+
+    SV_WipeSavegame("current");
+    SV_WipeSavegame("save0");
+    for (index = 0; index < 4; index++)
+        rmdir(va("%s%s", FS_Gamedir(), folders[index]));
+}
+
 int main(int argc, char **argv)
 {
     extern cvar_t *host_speeds;
@@ -488,17 +583,26 @@ int main(int argc, char **argv)
         if (!strcmp(argv[1], scenarios[index].name))
             play = &scenarios[index];
     if (!play) {
-        fprintf(stderr, "usage: refplay alone|crowd|lossy|wild|together <data folder> <scripted game library>\n");
+        fprintf(stderr, "usage: refplay alone|crowd|lossy|wild|together <data folder> <scripted game library>\n"
+                        "       refplay base1|frags|armoury|partners|chat|wet|guests <data folder> <base game library>\n");
         return 2;
     }
     writes_each = getenv("SWIFTQUAKE2_EACH") != NULL;
+    listed_step = getenv("SWIFTQUAKE2_STEP") ? atoi(getenv("SWIFTQUAKE2_STEP")) : 0;
     reference_game_path = argv[3];
+    if (play->kind) {
+        reference_game_loaded = find_played_game;
+        tells_players = true;
+    }
     if (!getenv("SWIFTQUAKE2_CONSOLE"))
         reference_console = to_nowhere;
     start_qcommon(argv[2]);
+    write_apart();
     host_speeds = Cvar_Get("host_speeds", "0", 0);
     developer = Cvar_Get("developer", "0", 0);
     dedicated = Cvar_Get("dedicated", "0", CVAR_NOSET);
+    if (play->kind)
+        Cvar_Get("reference_monsters", "0", 0);
     Netchan_Init();
     SV_Init();
     reference_next_packet = next_packet;
@@ -506,5 +610,6 @@ int main(int argc, char **argv)
     printf("# id's server with the scripted game and scripted clients: what it sent in 100 steps of 50 ms, and its entities after each\n"
            "map\tplayers\tstep\tspawned\tpackets\tbytes\tdigest\n");
     run_scenario();
+    remove_what_was_written();
     return 0;
 }

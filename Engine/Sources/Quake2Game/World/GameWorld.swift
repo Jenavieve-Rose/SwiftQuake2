@@ -45,8 +45,22 @@ public struct GameWorld: Sendable {
     /// How many frames of quadruple damage a dropped one still has, or 0 for the usual (`quad_drop_timeout_hack`).
     var quadFramesLeft: Int32 = 0
 
+    /// The addresses that may not join, or the only ones that may (`ipfilters`).
+    var addressFilters = AddressFilterList()
+
+    /// Which of the three ways to be hurt was shown last (`i` in `P_DamageFeedback`).
+    var painCount = 0
+
+    /// Which of the three ways to die was shown last (`i` in `player_die`).
+    var deathCount = 0
+
     /// How the last one hurt was hurt (`meansOfDeath`).
     public var causeOfDeath = CauseOfDeath.unknown
+
+    /// Whether the players have their own part of each frame.
+    ///
+    /// Only the comparisons of Phase 7 turn it off, whose reference leaves that part out too (design doc, D-24).
+    var runsPlayers = true
 
     /// The model of a small lump of meat, which lies down when it lands (`sm_meat_index`).
     public var smallMeatModel = ModelIndex.none
@@ -160,7 +174,7 @@ public struct GameWorld: Sendable {
     /// - Parameters:
     ///   - number: The place.
     ///   - engine: What the game can ask of the server.
-    private mutating func prepare(_ number: EntityNumber, in engine: inout some GameEngine) {
+    mutating func prepare(_ number: EntityNumber, in engine: inout some GameEngine) {
         engine[number].isInUse = true
         entities[number.index].className = "noclass"
         entities[number.index].gravity = 1

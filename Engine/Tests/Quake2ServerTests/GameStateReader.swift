@@ -28,6 +28,9 @@ struct GameStateReader {
     /// What each line of the listing begins with.
     var label: String
 
+    /// Whether to add all that the game keeps of its players, and not only what items and hits change.
+    var tellsPlayers = false
+
     /// Creates a reader.
     ///
     /// - Parameters:
@@ -138,7 +141,7 @@ struct GameStateReader {
             read(engine[number], in: engine)
             let entity = world[number]
             readKeys(of: entity)
-            readActions(of: entity)
+            readActions(of: entity, isPlayer: world[player: number] != nil)
             readMovement(of: entity, in: engine)
             read(entity.mover)
             readHarm(of: entity)
@@ -146,6 +149,9 @@ struct GameStateReader {
             readNumbers(of: entity)
             if let player = world[player: number], let state = engine[player: number]?.state {
                 read(player, state)
+                if tellsPlayers { readRest(of: player, state, at: entity.teleportTime, in: engine) }
+            } else if tellsPlayers {
+                add("teleport_time", entity.teleportTime)
             }
             listing?.append("\n")
         }

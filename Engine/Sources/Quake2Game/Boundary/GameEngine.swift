@@ -91,6 +91,12 @@ public protocol GameEngine {
     /// - Returns: How far the box got, and what it hit: the map if nothing was hit.
     mutating func trace(_ query: TraceQuery, passing passed: EntityNumber?) -> MovementContact<EntityNumber>
 
+    /// Returns the name of a surface's texture (`csurface_t`).
+    ///
+    /// - Parameter surface: The surface, from a trace.
+    /// - Returns: The name, or an empty string for a surface without a texture.
+    func textureName(of surface: TraceSurface) -> String
+
     /// Returns what there is at a point (`pointcontents`).
     ///
     /// - Parameter point: The point.
@@ -206,4 +212,9 @@ public protocol GameEngine {
     ///
     /// - Parameter text: The command, with its new line.
     mutating func addCommand(_ text: String)
+
+    /// Leaves the list of addresses for the host to write to `listip.cfg`, in the folder that the port may write to.
+    ///
+    /// - Parameter text: The commands that make the list.
+    mutating func saveAddressList(_ text: String)
 }

@@ -63,6 +63,9 @@ public struct CollisionMap: Sendable {
     /// The doors between the areas.
     let areaPortals: [BSPAreaPortal]
 
+    /// The names of the textures, in the order of the map's list.
+    private let textureNames: [String]
+
     /// The tree of all models.
     let tree: CollisionTree
 
@@ -90,6 +93,7 @@ public struct CollisionMap: Sendable {
         areas = file.areas.map(\.portals)
         areaPortals = file.areaPortals
         tree = CollisionTree(file)
+        textureNames = file.textures.map(\.name)
     }
 
     /// Creates the map that is there while none is loaded.
@@ -102,6 +106,16 @@ public struct CollisionMap: Sendable {
         areas = [0..<0]
         areaPortals = []
         tree = CollisionTree(leafs: [CollisionTree.Leaf(contents: [], brushes: 0..<0)])
+        textureNames = []
+    }
+
+    /// Returns the name of a surface's texture.
+    ///
+    /// - Parameter surface: The surface, from a trace against this map.
+    /// - Returns: The name, or an empty string for a surface without a texture.
+    public func textureName(of surface: TraceSurface) -> String {
+        guard let index = surface.texture, textureNames.indices.contains(index) else { return "" }
+        return textureNames[index]
     }
 
     // MARK: - Places

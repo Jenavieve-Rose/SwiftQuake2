@@ -68,6 +68,15 @@ public enum TouchAction: Sendable, Hashable {
     /// A blaster bolt hurts what it meets (`blaster_touch`).
     case blasterBolt
 
+    /// A grenade goes off on who can be hurt, and bounces off the rest (`Grenade_Touch`).
+    case grenade
+
+    /// A rocket goes off (`rocket_touch`).
+    case rocket
+
+    /// The ball of the BFG10K goes off (`bfg_touch`).
+    case bfg
+
     /// An actor goes on to its next place (`target_actor_touch`).
     case actorCorner
 

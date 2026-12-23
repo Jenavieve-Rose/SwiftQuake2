@@ -1,0 +1,32 @@
+StringToFilter copies the digits of a number into 128 bytes without a limit, and takes numbers above 255 as if they
+fitted. SV_FilterPacket compares bytes that it never set when an address has fewer than four numbers. A filter that
+isn't one took a place in the list all the same, which wasn't free again.
+
+--- a/game/g_svcmds.c
++++ b/game/g_svcmds.c
+@@ -97,9 +97,16 @@
+ 		j = 0;
+ 		while (*s >= '0' && *s <= '9')
+ 		{
+-			num[j++] = *s++;
++			if (j < sizeof(num) - 1)
++				num[j++] = *s;
++			s++;
+ 		}
+ 		num[j] = 0;
++		if (strlen(num) > 3 || atoi(num) > 255)
++		{
++			gi.cprintf(NULL, PRINT_HIGH, "Bad filter address: %s\n", num);
++			return false;
++		}
+ 		b[i] = atoi(num);
+ 		if (b[i] != 0)
+ 			m[i] = 255;
+@@ -127,6 +134,7 @@
+ 	byte m[4];
+ 	char *p;
+ 
++	memset (m, 0, sizeof(m));
+ 	i = 0;
+ 	p = from;
+ 	while (*p && i < 4) {

@@ -24,6 +24,13 @@ final class PacketListing: Sendable {
         lines.withLock { $0 += "\(label)\t\(packet.hexadecimal)\n" }
     }
 
+    /// Adds lines as they are.
+    ///
+    /// - Parameter text: The lines, each with its end.
+    func add(lines text: String) {
+        lines.withLock { $0 += text }
+    }
+
     /// Adds a step.
     ///
     /// - Parameters:

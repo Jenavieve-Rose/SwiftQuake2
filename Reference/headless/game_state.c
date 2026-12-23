@@ -215,6 +215,122 @@ void reference_entity_state(int index, const struct state_reader *reader)
         tell_player(self->client);
 }
 
+/* What tell_player leaves out, because only a game with real players changes it. */
+static void tell_belongings(const client_persistant_t *pers)
+{
+    text("userinfo", pers->userinfo);
+    text("netname", pers->netname);
+    integer("hand", pers->hand);
+    integer("connected", pers->connected);
+    integer("pers.health", pers->health);
+    integer("pers.max_health", pers->max_health);
+    integer("savedFlags", pers->savedFlags);
+    integer("weapon", pers->weapon ? ITEM_INDEX(pers->weapon) : 0);
+    integer("lastweapon", pers->lastweapon ? ITEM_INDEX(pers->lastweapon) : 0);
+    integer("pers.score", pers->score);
+    integer("game_helpchanged", pers->game_helpchanged);
+    integer("pers.helpchanged", pers->helpchanged);
+    integer("pers.spectator", pers->spectator);
+}
+
+static void tell_visit(const gclient_t *client)
+{
+    const client_respawn_t *resp = &client->resp;
+    int index;
+
+    tell_belongings(&resp->coop_respawn);
+    for (index = 0; index < MAX_ITEMS; index++)
+        integer("coop.inventory", resp->coop_respawn.inventory[index]);
+    integer("enterframe", resp->enterframe);
+    integer("resp.score", resp->score);
+    vector("cmd_angles", resp->cmd_angles);
+    integer("resp.spectator", resp->spectator);
+}
+
+static void tell_view(const gclient_t *client)
+{
+    number("killer_yaw", client->killer_yaw);
+    vector("client.kick_angles", client->kick_angles);
+    vector("client.kick_origin", client->kick_origin);
+    number("v_dmg_roll", client->v_dmg_roll);
+    number("v_dmg_pitch", client->v_dmg_pitch);
+    number("v_dmg_time", client->v_dmg_time);
+    number("fall_time", client->fall_time);
+    number("fall_value", client->fall_value);
+    number("damage_alpha", client->damage_alpha);
+    vector("damage_blend", client->damage_blend);
+    number("bobtime", client->bobtime);
+    vector("oldviewangles", client->oldviewangles);
+    number("next_drown_time", client->next_drown_time);
+    integer("old_waterlevel", client->old_waterlevel);
+    integer("breather_sound", client->breather_sound);
+    integer("anim_end", client->anim_end);
+    integer("anim_priority", client->anim_priority);
+    integer("anim_duck", client->anim_duck);
+    integer("anim_run", client->anim_run);
+}
+
+static void tell_weapon(const gclient_t *client)
+{
+    integer("showscores", client->showscores);
+    integer("showinventory", client->showinventory);
+    integer("showhelp", client->showhelp);
+    integer("ammo_index", client->ammo_index);
+    integer("buttons", client->buttons);
+    integer("oldbuttons", client->oldbuttons);
+    integer("latched_buttons", client->latched_buttons);
+    integer("weapon_thunk", client->weapon_thunk);
+    integer("weaponstate", client->weaponstate);
+    integer("machinegun_shots", client->machinegun_shots);
+    integer("grenade_blew_up", client->grenade_blew_up);
+    number("grenade_time", client->grenade_time);
+    integer("weapon_sound", client->weapon_sound);
+    number("respawn_time", client->respawn_time);
+}
+
+static void tell_screen(const player_state_t *ps)
+{
+    int index;
+
+    integer("pm_type", ps->pmove.pm_type);
+    for (index = 0; index < 3; index++)
+        integer("pm_origin", ps->pmove.origin[index]);
+    for (index = 0; index < 3; index++)
+        integer("pm_velocity", ps->pmove.velocity[index]);
+    integer("pm_gravity", ps->pmove.gravity);
+    vector("viewoffset", ps->viewoffset);
+    vector("kick_angles", ps->kick_angles);
+    vector("gunangles", ps->gunangles);
+    vector("gunoffset", ps->gunoffset);
+    integer("gunindex", ps->gunindex);
+    integer("gunframe", ps->gunframe);
+    for (index = 0; index < 4; index++)
+        number("blend", ps->blend[index]);
+    number("fov", ps->fov);
+    integer("rdflags", ps->rdflags);
+}
+
+void reference_player_state(int index, const struct state_reader *reader)
+{
+    const gclient_t *client = g_edicts[index].client;
+    int message;
+
+    out = reader;
+    number("teleport_time", g_edicts[index].teleport_time);
+    if (!client)
+        return;
+    tell_belongings(&client->pers);
+    tell_visit(client);
+    tell_view(client);
+    tell_weapon(client);
+    tell_screen(&client->ps);
+    entity("chase_target", client->chase_target);
+    number("flood_locktill", client->flood_locktill);
+    for (message = 0; message < 10; message++)
+        number("flood_when", client->flood_when[message]);
+    integer("flood_whenhead", client->flood_whenhead);
+}
+
 void reference_level_state(const struct state_reader *reader)
 {
     out = reader;

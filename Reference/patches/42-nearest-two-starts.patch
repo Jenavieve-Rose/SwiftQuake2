@@ -1,0 +1,14 @@
+SelectRandomDeathmatchSpawnPoint is to leave out the two places nearest to other players. When it finds a nearer one, it
+forgets the nearest so far, which should become the second.
+
+--- a/game/p_client.c
++++ b/game/p_client.c
+@@ -747,6 +747,8 @@
+ 		range = PlayersRangeFromSpot(spot);
+ 		if (range < range1)
+ 		{
++			range2 = range1;
++			spot2 = spot1;
+ 			range1 = range;
+ 			spot1 = spot;
+ 		}

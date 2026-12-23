@@ -1,0 +1,19 @@
+PutClientInServer gives a player who comes dead into a level all new belongings, and with them no name and no settings.
+
+--- a/game/p_client.c
++++ b/game/p_client.c
+@@ -1153,7 +1153,14 @@
+ 	memset (client, 0, sizeof(*client));
+ 	client->pers = saved;
+ 	if (client->pers.health <= 0)
++	{
+ 		InitClientPersistant(client);
++		memcpy (client->pers.userinfo, saved.userinfo, sizeof(saved.userinfo));
++		memcpy (client->pers.netname, saved.netname, sizeof(saved.netname));
++		client->pers.hand = saved.hand;
++		client->pers.spectator = saved.spectator;
++		client->pers.score = saved.score;
++	}
+ 	client->resp = resp;
+ 
+ 	// copy some data from the client to the entity

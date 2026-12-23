@@ -60,18 +60,20 @@ public struct ServerWorld: Sendable {
     /// The server looks at it whenever the game returns, and ends the level.
     public internal(set) var failure: EngineError?
 
-    /// Creates the world of a map with nothing in it but the map itself.
+    /// Creates the world of a map with nothing linked into it but the map itself.
+    ///
+    /// The entities of the last map stay as they were, because the game still reads the players' health from them. It
+    /// empties the places itself when it fills the new map, as in id's code.
     ///
     /// - Parameters:
     ///   - map: The map.
     ///   - previous: The world of the last map, or `nil`. References into it lead to nothing in the new one.
     public init(map: CollisionMap, after previous: ServerWorld? = nil) {
         self.map = map
-        entities = (0..<MessageLimits.entityCount).compactMap { EntityNumber($0) }.map { number in
-            var entity = SharedEntity(number: number)
-            entity.generation = previous.map { $0[number].generation &+ 1 } ?? 0
-            return entity
-        }
+        entities =
+            previous?.entities
+            ?? (0..<MessageLimits.entityCount).compactMap { EntityNumber($0) }.map { SharedEntity(number: $0) }
+        if previous != nil { for index in entities.indices { entities[index].generation &+= 1 } }
         links = Array(repeating: nil, count: entities.count)
         tree = AreaTree(bounds: map.models.first?.bounds ?? .point)
         brushModels[1] = 0

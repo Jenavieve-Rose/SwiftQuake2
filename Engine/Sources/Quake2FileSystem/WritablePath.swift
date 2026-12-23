@@ -4,8 +4,8 @@
 
 /// The path of a file that the port may write, below the write folder.
 ///
-/// There is one way to make each kind of file. A name can come from a server or an archive, so it is refused if it could
-/// lead out of its folder on any system (bug B-2.3).
+/// There is one way to make each kind of file. A name can come from a server or an archive, so it is refused if it
+/// could lead out of its folder on any system (bug B-2.3).
 ///
 /// ```swift
 /// let demo = try WritablePath.demo(named: "base1", in: files.game)  // baseq2/demos/base1.dm2
@@ -48,6 +48,14 @@ public struct WritablePath: Hashable, Sendable {
     /// - Returns: The path.
     public static func configuration(in game: GameFolder) -> WritablePath {
         WritablePath(["config.cfg"], in: game)
+    }
+
+    /// Returns the path of the addresses that a server's operator has listed, `listip.cfg`.
+    ///
+    /// - Parameter game: The game.
+    /// - Returns: The path.
+    public static func addressList(in game: GameFolder) -> WritablePath {
+        WritablePath(["listip.cfg"], in: game)
     }
 
     /// Returns the path of a demo that is recorded.

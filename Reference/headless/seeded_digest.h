@@ -28,5 +28,6 @@ void add_vector(vec3_t value);
 void add_block(const void *bytes, int length);
 void end_item(const char *label, int index); /* the item's own digest, only when every item is written */
 void write_digest(void);
+void peek_digest(void); /* the digest of the row so far, which goes on */
 
 #endif

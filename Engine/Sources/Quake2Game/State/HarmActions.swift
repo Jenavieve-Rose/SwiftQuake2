@@ -7,6 +7,9 @@
 /// world[pet].pain = .added(AddedAction(1))
 /// ```
 public enum PainAction: Sendable, Hashable {
+    /// A player's pain is shown at the end of the frame (`player_pain`).
+    case player
+
     /// An action that a mission pack brings.
     case added(AddedAction)
 }
@@ -34,6 +37,12 @@ public enum DeathAction: Sendable, Hashable {
 
     /// An exploding box goes off a little later (`barrel_delay`).
     case barrel
+
+    /// A player dies (`player_die`).
+    case player
+
+    /// A body that a player left behind falls to pieces (`body_die`).
+    case body
 
     /// A dead soldier falls to pieces (`misc_deadsoldier_die`).
     case deadSoldier

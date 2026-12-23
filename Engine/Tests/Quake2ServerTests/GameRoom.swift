@@ -37,14 +37,16 @@ final class GameRoom {
     ///   - world: More keys of the world.
     ///   - settings: Console variables that are set before.
     ///   - rules: What is added to the rules.
+    ///   - hasFloor: Whether the rock under the room stops what moves and hides what is in it.
     /// - Throws: An error if the level doesn't start.
     init(
         entities: [[String: String]] = [], world: [String: String] = [:], settings: [String: String] = [:],
-        rules: any GameRules = BaseRules()
+        rules: any GameRules = BaseRules(), hasFloor: Bool = false
     ) async throws {
         folder = try TemporaryFolder()
         var builder = BSPBuilder()
         builder.lumps[13] += builder.lumps[13]
+        if hasFloor { builder.put(Int16(1), in: 8, at: 26) }  // the number of brushes in the rock
         let all = [["classname": "worldspawn"].merging(world) { $1 }] + entities
         let text = all.map { keys in
             "{\n" + keys.sorted { $0.key < $1.key }.map { "\"\($0.key)\" \"\($0.value)\"\n" }.joined() + "}\n"

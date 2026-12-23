@@ -21,121 +21,20 @@
 
 #include "../server/server.h"
 #include "game_script.h"
-#include "game_state.h"
 #include "reference.h"
 #include "retail.h"
 #include "seeded_digest.h"
+#include "state_digest.h"
 
 int reference_clock;
 const char *reference_game_path;
 unsigned long long *reference_game_calls;
 
-static entity_state_function *tell_entity;
-static level_state_function *tell_level;
 static const struct game_script *script;
 
 /* The text that stands for the map's own while it isn't NULL. */
 static char *entity_text;
 static void (*spawn_entities)(char *map, char *text, char *spawn_point);
-
-/* ---- The digest of the state ---- */
-
-static void read_integer(const char *name, int value)
-{
-    add_integer(value);
-    if (writes_each)
-        printf(" %s=%i", name, value);
-}
-
-static void read_number(const char *name, float value)
-{
-    add_float(value);
-    if (writes_each) {
-        unsigned bits;
-
-        memcpy(&bits, &value, sizeof(bits));
-        printf(" %s=x%x", name, bits);
-    }
-}
-
-static void read_text(const char *name, const char *value)
-{
-    int length = value ? (int)strlen(value) : -1;
-
-    add_integer(length);
-    if (value)
-        add_block(value, length);
-    if (writes_each && value) {
-        printf(" %s=", name);
-        for (; *value; value++)
-            putchar(*value == '\n' ? '/' : *value);
-    }
-}
-
-static const struct state_reader reader = {read_integer, read_number, read_text};
-
-static void read_vector(const char *name, const float *value)
-{
-    int axis;
-
-    for (axis = 0; axis < 3; axis++)
-        read_number(name, value[axis]);
-}
-
-static void read_shared(const edict_t *entity)
-{
-    const entity_state_t *state = &entity->s;
-
-    read_vector("origin", state->origin);
-    read_vector("angles", state->angles);
-    read_vector("old_origin", state->old_origin);
-    read_integer("modelindex", state->modelindex);
-    read_integer("modelindex2", state->modelindex2);
-    read_integer("frame", state->frame);
-    read_integer("skinnum", state->skinnum);
-    read_integer("effects", (int)state->effects);
-    read_integer("renderfx", state->renderfx);
-    read_integer("s.solid", state->solid);
-    read_integer("sound", state->sound);
-    read_integer("event", state->event);
-    read_integer("linkcount", entity->linkcount);
-    read_integer("svflags", entity->svflags);
-    read_vector("mins", entity->mins);
-    read_vector("maxs", entity->maxs);
-    read_vector("absmin", entity->absmin);
-    read_vector("absmax", entity->absmax);
-    read_vector("size", entity->size);
-    read_integer("solid", entity->solid);
-    read_integer("clipmask", entity->clipmask);
-    read_integer("owner", entity->owner && entity->owner->inuse ? NUM_FOR_EDICT(entity->owner) : -1);
-}
-
-/* Adds every entity, and returns how many are in use. */
-static int read_state(const char *label)
-{
-    int index, used = 0;
-
-    if (writes_each)
-        printf("%s level", label);
-    tell_level(&reader);
-    if (writes_each)
-        printf("\n");
-    for (index = 0; index < ge->num_edicts; index++) {
-        edict_t *entity = EDICT_NUM(index);
-
-        add_integer(entity->inuse);
-        if (!entity->inuse)
-            continue;
-        used++;
-        if (writes_each)
-            printf("%s %i", label, index);
-        read_shared(entity);
-        tell_entity(index, &reader);
-        if (writes_each)
-            printf("\n");
-    }
-    return used;
-}
 
 /* ---- The game ---- */
 
@@ -152,11 +51,10 @@ static void find_game_state(void *functions)
     game_export_t *game = functions;
     void *library = reference_game_library;
 
-    tell_entity = (entity_state_function *)dlsym(library, "reference_entity_state");
-    tell_level = (level_state_function *)dlsym(library, "reference_level_state");
+    find_state();
     script = dlsym(library, "reference_game_script");
-    if (!tell_entity || !tell_level || !script)
-        Sys_Error("the game library doesn't tell its state");
+    if (!script)
+        Sys_Error("the game library has no script");
     spawn_entities = game->SpawnEntities;
     game->SpawnEntities = spawn_own_entities;
     *(unsigned *)dlsym(library, "reference_game_rand_state") = 1;

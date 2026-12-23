@@ -32,6 +32,7 @@ extension GameWorld {
     ///   - place: Where the player stands, or `nil` for the map's start.
     ///   - engine: The engine.
     mutating func beginScript(at place: SIMD3<Float>?, in engine: inout ServerEngine) {
+        runsPlayers = false
         for index in (session.maximumPlayers + 1)..<engine.entityCount {
             guard let number = EntityNumber(index), engine[number].isInUse else { continue }
             let isWeapon = self[number].item.map { items[$0].flags.contains(.weapon) } ?? false
@@ -52,10 +53,10 @@ extension GameWorld {
         engine[player].box = BoundingBox(from: SIMD3(-16, -16, -24), to: SIMD3(16, 16, 32))
         var belongings = Belongings()
         belongings.name = "ranger"
+        try? belongings.userInfo.set("male/grunt", forKey: "skin")
         belongings.limits = Self.scriptedLimits
         for index in items.indices { belongings[index] = items[index].flags.contains(.key) ? 1 : 0 }
         self[player: player]?.belongings = belongings
-        self[player: player]?.skin = "male/grunt"
         if let place {
             engine[player].state.origin = place
         } else {

@@ -1,0 +1,29 @@
+Cmd_Say_f takes the last character off a text in quotes, and writes before the text if there is only one quote. With
+flood_msgs above 10 or below 0 it reads outside of the ten times that it keeps.
+
+--- a/game/g_cmds.c
++++ b/game/g_cmds.c
+@@ -818,7 +818,8 @@
+ 		if (*p == '"')
+ 		{
+ 			p++;
+-			p[strlen(p)-1] = 0;
++			if (*p)
++				p[strlen(p)-1] = 0;
+ 		}
+ 		strcat(text, p);
+ 	}
+@@ -837,7 +838,12 @@
+ 				(int)(cl->flood_locktill - level.time));
+             return;
+         }
+-        i = cl->flood_whenhead - flood_msgs->value + 1;
++        i = flood_msgs->value;
++        if (i < 1)
++            i = 1;
++        if (i > 10)
++            i = 10;
++        i = cl->flood_whenhead - i + 1;
+         if (i < 0)
+             i = (sizeof(cl->flood_when)/sizeof(cl->flood_when[0])) + i;
+ 		if (cl->flood_when[i] && 

@@ -82,6 +82,9 @@ public struct ServerEngine: GameEngine, Sendable {
     /// The commands that wait for the console.
     var commandText = ""
 
+    /// The list of addresses that the game wants to be written, if any.
+    var addressList: String?
+
     /// The texts that wait for the console.
     var output = ""
 
@@ -220,6 +223,12 @@ public struct ServerEngine: GameEngine, Sendable {
         world.trace(query, passing: passed)
     }
 
+    /// Returns the name of a surface's texture (`csurface_t`).
+    ///
+    /// - Parameter surface: The surface, from a trace.
+    /// - Returns: The name, or an empty string for a surface without a texture.
+    public func textureName(of surface: TraceSurface) -> String { world.map.textureName(of: surface) }
+
     /// Returns what there is at a point (`pointcontents`).
     ///
     /// - Parameter point: The point.
@@ -277,4 +286,9 @@ public struct ServerEngine: GameEngine, Sendable {
     ///
     /// - Parameter text: The command, with its new line.
     public mutating func addCommand(_ text: String) { commandText += text }
+
+    /// Leaves the list of addresses for the host to write.
+    ///
+    /// - Parameter text: The commands that make the list.
+    public mutating func saveAddressList(_ text: String) { addressList = text }
 }

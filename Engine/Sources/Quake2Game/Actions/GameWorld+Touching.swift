@@ -44,6 +44,9 @@ extension GameWorld {
         case .bombExplode: try explodeBomb(number, in: &engine)
         case .teleporter: try teleport(other, from: number, in: &engine)
         case .blasterBolt: try touchBolt(number, by: other, contact: contact, in: &engine)
+        case .grenade: try touchGrenade(number, by: other, contact: contact, in: &engine)
+        case .rocket: try touchRocket(number, by: other, contact: contact, in: &engine)
+        case .bfg: try touchBFG(number, by: other, contact: contact, in: &engine)
         case .added(let action):
             let rules = rules
             try rules.touch(number, by: other, contact: contact, action, world: &self, engine: &engine)
@@ -87,6 +90,7 @@ extension GameWorld {
         _ number: EntityNumber, by hit: Hit, damage: Int32, _ action: PainAction, in engine: inout some GameEngine
     ) throws(EngineError) {
         switch action {
+        case .player: break  // It is shown at the end of the frame, by showHarm.
         case .added(let action):
             let rules = rules
             try rules.feelPain(number, by: hit, damage: damage, action, world: &self, engine: &engine)
@@ -114,6 +118,8 @@ extension GameWorld {
             try openSecretDoor(number, in: &engine)
         case .explosive: try breakExplosive(number, by: hit.inflictor, attacker: hit.attacker, in: &engine)
         case .barrel: lightBarrel(number, by: hit.attacker, in: &engine)
+        case .player: try killPlayer(number, by: hit, damage: damage, in: &engine)
+        case .body: try hitBody(number, damage: damage, in: &engine)
         case .deadSoldier: try tearDeadSoldier(number, damage: damage, in: &engine)
         case .added(let action):
             let rules = rules

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="610" viewBox="0 0 920 610" role="img" font-family="-apple-system, Segoe UI, Helvetica, sans-serif">
 <title>Progress of the twenty phases</title>
 <rect width="920" height="610" fill="#0d1117"/>
-<text x="20" y="28" font-size="15" fill="#e8ebee" text-anchor="start" font-weight="600">143 of 366 chunks, tests and audit checks done</text>
+<text x="20" y="28" font-size="15" fill="#e8ebee" text-anchor="start" font-weight="600">161 of 366 chunks, tests and audit checks done</text>
 <text x="358" y="57" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">0 · Project foundation</text>
 <rect x="370" y="44" width="460" height="18" rx="3" fill="#2a3138"/>
 <rect x="370" y="44" width="460" height="18" rx="3" fill="#86b86f"/>
@@ -36,7 +36,8 @@
 <text x="838" y="254" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">20 of 20</text>
 <text x="358" y="281" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">8 · Native game II: player</text>
 <rect x="370" y="268" width="460" height="18" rx="3" fill="#2a3138"/>
-<text x="838" y="282" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 18</text>
+<rect x="370" y="268" width="460" height="18" rx="3" fill="#86b86f"/>
+<text x="838" y="282" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">18 of 18</text>
 <text x="358" y="309" font-size="14" fill="#e8ebee" text-anchor="end" font-weight="400">9 · Native game III: monsters and saves</text>
 <rect x="370" y="296" width="460" height="18" rx="3" fill="#2a3138"/>
 <text x="838" y="310" font-size="13" fill="#9aa3ac" text-anchor="start" font-weight="400">0 of 19</text>

@@ -32,8 +32,10 @@ output=$PWD/.build/verify
 rm -rf -- "${output:?}"
 mkdir -p $output
 
-# The one warning that doesn't count: Xcode's remark that an app without App Intents has none.
-harmless='warning: Metadata extraction skipped, no AppIntents.framework dependency found'
+# The two warnings that don't count: Xcode's remark that an app without App Intents has none, and SwiftPM's when
+# two test processes that start together both make the link to the build folder. One of them makes it.
+harmless=(-e 'warning: Metadata extraction skipped, no AppIntents.framework dependency found'
+    -e "warning: unable to create symbolic link at $output/threads/debug: ")
 
 # step NAME COMMAND...: runs a command with its output in a log. It fails if the command does, or if the log
 # holds a warning: some of the tools' warnings aren't errors even when the compiler's are.
@@ -91,8 +93,11 @@ step 'imports' Scripts/check-imports.sh
 step 'test targets' Scripts/check-test-targets.sh
 
 # The long tests of the game on retail maps have processes of their own under the Thread Sanitizer, which would
-# take one process many minutes. Each of the six gets every sixth map (SWIFTQUAKE2_PART).
+# take one process many minutes. Each of the six gets every sixth map (SWIFTQUAKE2_PART). The runs with players
+# follow, each in its own process, so that the Mac isn't asked for more than it has.
 long='Quake2ServerTests\.RetailGameTests/'
+played='Quake2ServerTests\.PlayedGameTests/'
+played_runs=(alone armoury frags partners chat wet guests)
 shares=6
 has_long=$all
 
@@ -102,7 +107,10 @@ if ! $all; then
     [[ -n $names[1] ]] || { print -u2 'verify.sh: FAILED: no test file has changed in this phase'; exit 1 }
     for name in $names; do
         filters+=(--filter $name)
-        case $name in '^Quake2ServerTests\.' | '^Quake2ServerTests\.RetailGameTests/') has_long=true ;; esac
+        case $name in
+            '^Quake2ServerTests\.' | '^Quake2ServerTests\.RetailGameTests/' | '^Quake2ServerTests\.PlayedGameTests/')
+                has_long=true ;;
+        esac
     done
 fi
 package=(--package-path Engine)
@@ -127,12 +135,18 @@ thread_tests() {
         tests $name $run $filters
         return
     fi
-    ( tests $name $run $filters --skip $long ) &
+    ( tests $name $run $filters --skip $long --skip $played ) &
     running+=($!)
     ( tests "$name, long but the maps" $run --filter $long --skip ${long}every ) &
     running+=($!)
     for part in {1..$shares}; do
         ( tests "$name, maps $part of $shares" env SWIFTQUAKE2_PART=$part/$shares $run --filter ${long}every ) &
+        running+=($!)
+    done
+    for job in $running; do wait $job || failed=true; done
+    running=()
+    for part in $played_runs; do
+        ( tests "$name, played $part" $run --filter "$played$part" ) &
         running+=($!)
     done
     for job in $running; do wait $job || failed=true; done

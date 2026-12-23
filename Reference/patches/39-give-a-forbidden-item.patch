@@ -1,0 +1,25 @@
+Cmd_Give_f makes an item and lets the player touch it. If the rules leave such items out (dmflags), SpawnItem has
+removed it already, and the touch reads an item that isn't there, which ends the server.
+
+--- a/game/g_cmds.c
++++ b/game/g_cmds.c
+@@ -237,8 +237,9 @@
+ 		it_ent = G_Spawn();
+ 		it_ent->classname = it->classname;
+ 		SpawnItem (it_ent, it);
+-		Touch_Item (it_ent, ent, NULL, NULL);
+ 		if (it_ent->inuse)
++			Touch_Item (it_ent, ent, NULL, NULL);
++		if (it_ent->inuse)
+ 			G_FreeEdict(it_ent);
+ 
+ 		if (!give_all)
+@@ -291,6 +292,8 @@
+ 		it_ent = G_Spawn();
+ 		it_ent->classname = it->classname;
+ 		SpawnItem (it_ent, it);
++		if (!it_ent->inuse)
++			return;
+ 		Touch_Item (it_ent, ent, NULL, NULL);
+ 		if (it_ent->inuse)
+ 			G_FreeEdict(it_ent);

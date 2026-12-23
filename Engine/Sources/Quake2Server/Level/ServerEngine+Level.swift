@@ -19,7 +19,7 @@ extension ServerEngine {
         phase = .dead
     }
 
-    /// Makes room for a new level, with nothing in it but the map.
+    /// Makes room for a new level, with nothing linked into it but the map.
     ///
     /// - Parameter map: The map.
     mutating func startLevel(on map: CollisionMap) {

@@ -40,7 +40,7 @@ extension GameWorld {
                 bullets: 300, shells: 200, rockets: 100, grenades: 100, cells: 300, slugs: 100)
             let names = ["Bullets", "Shells", "Cells", "Grenades", "Rockets", "Slugs"]
             return pickUpContainer(number, limits: limits, with: names, by: player, in: &engine)
-        case .weapon: return false  // Pickup_Weapon is in p_weapon.c, which Phase 8 ports.
+        case .weapon: return pickUpWeapon(number, index, by: player, in: &engine)
         case .added(let action):
             let rules = rules
             return try rules.pickUp(number, by: player, action, world: &self, engine: &engine)

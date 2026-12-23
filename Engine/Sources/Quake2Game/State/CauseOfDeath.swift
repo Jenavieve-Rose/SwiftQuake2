@@ -32,8 +32,50 @@ public struct CauseOfDeath: RawRepresentable, Sendable, Hashable {
     /// The blaster (`MOD_BLASTER`).
     public static let blaster = CauseOfDeath(rawValue: 1)
 
+    /// The shotgun (`MOD_SHOTGUN`).
+    public static let shotgun = CauseOfDeath(rawValue: 2)
+
+    /// The super shotgun (`MOD_SSHOTGUN`).
+    public static let superShotgun = CauseOfDeath(rawValue: 3)
+
+    /// The machine gun (`MOD_MACHINEGUN`).
+    public static let machineGun = CauseOfDeath(rawValue: 4)
+
+    /// The chaingun (`MOD_CHAINGUN`).
+    public static let chaingun = CauseOfDeath(rawValue: 5)
+
+    /// A grenade of the launcher that hit (`MOD_GRENADE`).
+    public static let grenade = CauseOfDeath(rawValue: 6)
+
+    /// A grenade of the launcher that went off nearby (`MOD_G_SPLASH`).
+    public static let grenadeSplash = CauseOfDeath(rawValue: 7)
+
+    /// A rocket that hit (`MOD_ROCKET`).
+    public static let rocket = CauseOfDeath(rawValue: 8)
+
+    /// A rocket that went off nearby (`MOD_R_SPLASH`).
+    public static let rocketSplash = CauseOfDeath(rawValue: 9)
+
     /// A bolt of the hyperblaster (`MOD_HYPERBLASTER`).
     public static let hyperblaster = CauseOfDeath(rawValue: 10)
+
+    /// The railgun (`MOD_RAILGUN`).
+    public static let railgun = CauseOfDeath(rawValue: 11)
+
+    /// A ray from the flying ball of the BFG10K (`MOD_BFG_LASER`).
+    public static let bfgLaser = CauseOfDeath(rawValue: 12)
+
+    /// The ball of the BFG10K (`MOD_BFG_BLAST`).
+    public static let bfgBlast = CauseOfDeath(rawValue: 13)
+
+    /// The flash of the BFG10K, for those in sight (`MOD_BFG_EFFECT`).
+    public static let bfgEffect = CauseOfDeath(rawValue: 14)
+
+    /// A thrown grenade that hit (`MOD_HANDGRENADE`).
+    public static let handGrenade = CauseOfDeath(rawValue: 15)
+
+    /// A thrown grenade that went off nearby (`MOD_HG_SPLASH`).
+    public static let handGrenadeSplash = CauseOfDeath(rawValue: 16)
 
     /// Water (`MOD_WATER`).
     public static let water = CauseOfDeath(rawValue: 17)
@@ -49,6 +91,15 @@ public struct CauseOfDeath: RawRepresentable, Sendable, Hashable {
 
     /// Someone who appeared in the same place (`MOD_TELEFRAG`).
     public static let telefrag = CauseOfDeath(rawValue: 21)
+
+    /// A long fall (`MOD_FALLING`).
+    public static let falling = CauseOfDeath(rawValue: 22)
+
+    /// The player's own choice (`MOD_SUICIDE`).
+    public static let suicide = CauseOfDeath(rawValue: 23)
+
+    /// A grenade that was held too long (`MOD_HELD_GRENADE`).
+    public static let heldGrenade = CauseOfDeath(rawValue: 24)
 
     /// Something that broke apart (`MOD_EXPLOSIVE`).
     public static let explosive = CauseOfDeath(rawValue: 25)
@@ -70,6 +121,9 @@ public struct CauseOfDeath: RawRepresentable, Sendable, Hashable {
 
     /// A dangerous place (`MOD_TRIGGER_HURT`).
     public static let trigger = CauseOfDeath(rawValue: 31)
+
+    /// A blow or a bite (`MOD_HIT`).
+    public static let hit = CauseOfDeath(rawValue: 32)
 
     /// A blaster of the map (`MOD_TARGET_BLASTER`).
     public static let mapBlaster = CauseOfDeath(rawValue: 33)

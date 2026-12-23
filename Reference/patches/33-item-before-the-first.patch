@@ -1,0 +1,14 @@
+SelectPrevItem comes back to the selected item last. When none is selected, which is -1, it then reads the number before
+the inventory and an item before the first.
+
+--- a/game/g_cmds.c
++++ b/game/g_cmds.c
+@@ -112,6 +112,8 @@
+ 	for (i=1 ; i<=MAX_ITEMS ; i++)
+ 	{
+ 		index = (cl->pers.selected_item + MAX_ITEMS - i)%MAX_ITEMS;
++		if (index < 0)
++			break;
+ 		if (!cl->pers.inventory[index])
+ 			continue;
+ 		it = &itemlist[index];

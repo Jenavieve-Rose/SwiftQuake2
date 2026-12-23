@@ -34,6 +34,24 @@ public struct LevelState: Sendable {
     /// A Boolean value that indicates whether a player wants to go on to the next map (`exitintermission`).
     public var leavesIntermission = false
 
+    /// Where the players' eyes are during the pause between two maps (`intermission_origin`).
+    public var intermissionOrigin = SIMD3<Float>.zero
+
+    /// Where the players look during the pause (`intermission_angle`).
+    public var intermissionAngles = SIMD3<Float>.zero
+
+    /// Which of the bodies' places is used next (`body_que`).
+    public var nextBody = 0
+
+    /// The marks that a player leaves behind, which monsters follow (`trail`).
+    public var trail = PlayerTrail()
+
+    /// What monsters hear: the last noise of a player or a weapon (`sound_entity`).
+    public var noise = HeardNoise()
+
+    /// What monsters hear of shots that hit something (`sound2_entity`).
+    public var impactNoise = HeardNoise()
+
     /// The player that monsters look for in this frame (`sight_client`).
     public var sightClient: EntityReference?
 
@@ -78,6 +96,29 @@ public struct LevelState: Sendable {
     }
 }
 
+/// The last noise of a kind that monsters can hear (`sound_entity` and `sound_entity_framenum`).
+///
+/// ```swift
+/// world.level.noise = HeardNoise(source: source, frame: world.level.frameNumber)
+/// ```
+public struct HeardNoise: Sendable, Hashable {
+    /// The entity that marks where the noise was, or `nil` if there hasn't been one.
+    public var source: EntityReference?
+
+    /// The frame in which it was heard.
+    public var frame: Int32
+
+    /// Creates a noise.
+    ///
+    /// - Parameters:
+    ///   - source: The entity that marks where the noise was, or `nil` for none.
+    ///   - frame: The frame in which it was heard.
+    public init(source: EntityReference? = nil, frame: Int32 = 0) {
+        self.source = source
+        self.frame = frame
+    }
+}
+
 /// What the game knows from its first map to its last (`game_locals_t`).
 ///
 /// ```swift
@@ -107,6 +148,9 @@ public struct SessionState: Sendable {
 
     /// What was set off on other maps of the unit (`serverflags`).
     public var crossLevelFlags: Int32 = 0
+
+    /// Whether the players' belongings come from a saved game or the map before (`autosaved`).
+    public var isAutosaved = false
 
     /// Creates a game that hasn't begun.
     public init() {}

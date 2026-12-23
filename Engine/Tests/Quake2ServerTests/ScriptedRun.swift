@@ -77,7 +77,8 @@ struct ScriptedRun: Sendable {
     ///   - server: The server, which is new.
     ///   - transport: Its transport.
     /// - Returns: The rows that the capture has for the run. With `SWIFTQUAKE2_EACH=1` the file
-    ///   `swiftquake2-packets-<map>-<players>.tsv` in the temporary folder gets a row for every packet, as the reference writes them.
+    ///   `swiftquake2-packets-<map>-<players>.tsv` in the temporary folder gets a row for every packet,
+    ///   as the reference writes them.
     /// - Throws: An error if the level ends.
     @ServerActor
     func rows(on server: GameServer<ScriptedGame>, transport: ScriptedTransport) async throws -> [[String]] {
@@ -157,7 +158,7 @@ struct ScriptedRun: Sendable {
     }
 
     /// What a hundred steps gave.
-    private struct Row {
+    struct Row {
         /// How many packets the server sent.
         private var packetCount = 0
 
@@ -165,7 +166,7 @@ struct ScriptedRun: Sendable {
         private var byteCount = 0
 
         /// All of them.
-        private var digest = CaptureDigest()
+        var digest = CaptureDigest()
 
         /// The last columns of the row.
         var columns: [String] { ["\(packetCount)", "\(byteCount)", digest.text] }

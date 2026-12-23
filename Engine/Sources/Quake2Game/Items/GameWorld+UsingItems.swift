@@ -20,30 +20,31 @@ extension GameWorld {
         _ index: ItemIndex, by player: EntityNumber, in engine: inout some GameEngine
     ) throws(EngineError) {
         switch items[index].use {
-        case nil, .weapon: return  // Use_Weapon is in p_weapon.c, which Phase 8 ports.
+        case nil: return
+        case .weapon: useWeapon(index, by: player, in: &engine)
         case .added(let action):
             let rules = rules
             try rules.useItem(index, by: player, action, world: &self, engine: &engine)
         case .powerArmor: switchPowerArmor(of: player, in: &engine)
         case .quad:
-            useUp(index, of: player)
+            useUp(index, of: player, in: engine)
             let frames = quadFramesLeft != 0 ? quadFramesLeft : Self.powerUpFrames
             quadFramesLeft = 0
             prolong(\.quadEnd, of: player, by: frames)
             engine.play("items/damage.wav", of: player, on: .item)
         case .breather:
-            useUp(index, of: player)
+            useUp(index, of: player, in: engine)
             prolong(\.breatherEnd, of: player, by: Self.powerUpFrames)
         case .environmentSuit:
-            useUp(index, of: player)
+            useUp(index, of: player, in: engine)
             prolong(\.environmentSuitEnd, of: player, by: Self.powerUpFrames)
         case .invulnerability:
-            useUp(index, of: player)
+            useUp(index, of: player, in: engine)
             prolong(\.invulnerabilityEnd, of: player, by: Self.powerUpFrames)
             engine.play("items/protect.wav", of: player, on: .item)
         case .silencer:
-            useUp(index, of: player)
-            self[player: player]?.silencedShots += 30
+            useUp(index, of: player, in: engine)
+            self[player: player]?.weaponry.silencedShots += 30
         }
     }
 
@@ -52,9 +53,10 @@ extension GameWorld {
     /// - Parameters:
     ///   - index: The item.
     ///   - player: The player.
-    private mutating func useUp(_ index: ItemIndex, of player: EntityNumber) {
+    ///   - engine: What the game can ask of the server.
+    private mutating func useUp(_ index: ItemIndex, of player: EntityNumber, in engine: borrowing some GameEngine) {
         self[player: player]?.belongings[index] -= 1
-        validateSelection(of: player)
+        validateSelection(of: player, in: engine)
     }
 
     /// Lets a power-up last longer, or begin.
@@ -100,11 +102,17 @@ extension GameWorld {
 
     /// Chooses another item if the player has none left of the chosen one (`ValidateSelectedItem`).
     ///
-    /// - Parameter player: The player.
-    mutating func validateSelection(of player: EntityNumber) {
+    /// The search for another item also moves a player who watches on to the next one to follow, as in id's code. The
+    /// choice then stays as it is.
+    ///
+    /// - Parameters:
+    ///   - player: The player.
+    ///   - engine: What the game can ask of the server.
+    mutating func validateSelection(of player: EntityNumber, in engine: borrowing some GameEngine) {
         guard let belongings = self[player: player]?.belongings, let selected = belongings.selectedItem,
             belongings[selected] == 0
         else { return }
+        if self[player: player]?.chaseTarget != nil { return chaseNext(by: player, step: 1, in: engine) }
         let count = ItemCatalogue.limit
         let usable = items.indices.filter { items[$0].use != nil && !items[$0].flags.isEmpty && belongings[$0] != 0 }
         // The search begins after the item that was chosen, and starts again at the end of the list.
@@ -128,20 +136,21 @@ extension GameWorld {
         _ index: ItemIndex, by player: EntityNumber, in engine: inout some GameEngine
     ) throws(EngineError) {
         switch items[index].drop {
-        case nil, .weapon: return  // Drop_Weapon is in p_weapon.c, which Phase 8 ports.
+        case nil: return
+        case .weapon: try dropWeapon(index, by: player, in: &engine)
         case .added(let action):
             let rules = rules
             try rules.dropItem(index, by: player, action, world: &self, engine: &engine)
         case .ammunition: try dropAmmunition(index, by: player, in: &engine)
         case .general:
             try throwItem(index, from: player, in: &engine)
-            useUp(index, of: player)
+            useUp(index, of: player, in: engine)
         case .powerArmor:
             if self[player].flags.contains(.powerArmor), self[player: player]?.belongings[index] == 1 {
                 switchPowerArmor(of: player, in: &engine)
             }
             try throwItem(index, from: player, in: &engine)
-            useUp(index, of: player)
+            useUp(index, of: player, in: engine)
         }
     }
 
@@ -166,7 +175,7 @@ extension GameWorld {
             return
         }
         self[player: player]?.belongings[index] -= amount
-        validateSelection(of: player)
+        validateSelection(of: player, in: engine)
     }
 
     /// Throws an item out in front of an entity (`Drop_Item`).

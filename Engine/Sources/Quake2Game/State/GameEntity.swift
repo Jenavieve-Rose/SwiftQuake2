@@ -171,7 +171,16 @@ public struct GameEntity: Sendable {
     /// The first part of its team (`teammaster`).
     public var teamLeader: EntityReference?
 
+    /// The invisible entity that marks a player's own last noise (`mynoise`).
+    public var noiseMark: EntityReference?
+
+    /// The invisible entity that marks where a player's last shot hit (`mynoise2`).
+    public var impactMark: EntityReference?
+
     // MARK: Time
+
+    /// When it was last put to another place (`teleport_time`).
+    public var teleportTime: Float = 0
 
     /// When something about it began or ends (`timestamp`).
     public var timestamp: Float = 0

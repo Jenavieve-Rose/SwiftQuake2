@@ -61,6 +61,9 @@ struct ScriptedClient {
     /// The last three movements.
     private var commands = [UserCommand](repeating: UserCommand(), count: 3)
 
+    /// What a player of id's own game goes on doing.
+    private var habit = PlayerHabit()
+
     /// The packets that have come.
     var inbox: [Arrival] = []
 
@@ -140,6 +143,7 @@ struct ScriptedClient {
     /// - Parameter line: The line, whose numbers are used.
     /// - Returns: The settings as an info string.
     private func settings(_ line: inout ScriptedLine) -> String {
+        if let script = line.script { return script.settings(of: number, using: &line.generator) }
         let version = line.generator.number(below: 10)
         var skin = line.generator.number(below: line.conditions.isWild ? 4 : 2)
         let rate = 500 + line.generator.number(below: 15000)
@@ -155,6 +159,13 @@ struct ScriptedClient {
     ///
     /// - Parameter line: The line.
     private mutating func doSomething(_ line: inout ScriptedLine) {
+        if let script = line.script {
+            if hasEntered, let text = script.command(of: number, using: &line.generator) { type(text) }
+            if line.generator.number(below: 300) == 0 {
+                channel.reliable.write(.userInfo(settings(&line)), sequence: 0)
+            }
+            return
+        }
         let isWild = line.conditions.isWild
         switch line.generator.number(below: 400) {
         case 0 where isWild: silence = line.generator.number(below: 80)
@@ -171,34 +182,50 @@ struct ScriptedClient {
         }
     }
 
-    /// Returns the message of a random movement.
+    /// Returns the message of the next movement.
     ///
     /// - Parameter line: The line.
-    /// - Returns: The message. One of a hundred has a wrong checksum.
+    /// - Returns: The message. One of a hundred of the scripted game has a wrong checksum.
     private mutating func nextMove(_ line: inout ScriptedLine) -> [UInt8] {
-        var next = UserCommand()
-        next.milliseconds = line.generator.number(below: 20) != 0 ? ScriptedConditions.step : 200
-        next.buttons = line.generator.number(below: 6) == 0 ? 1 : 0
-        next.angles.x = Int16(line.generator.number(below: 16384) - 8192)
-        next.angles.y = Int16(line.generator.number(below: 65536) - 32768)
-        next.forward = Int16(line.generator.number(below: 3) * 200 - 200)
-        next.side = Int16(line.generator.number(below: 3) * 200 - 200)
-        if line.generator.number(below: 5) == 0 {
-            next.up = 200
-        } else if line.generator.number(below: 9) == 0 {
-            next.up = -200
-        }
-        next.impulse = UInt8(line.generator.number(below: 8))
-        next.lightLevel = UInt8(line.generator.number(below: 256))
-        commands = [commands[1], commands[2], next]
         var last = lastFrame
-        let choice = line.generator.number(below: 50)
-        if choice == 0 { last = -1 } else if choice < 4 { last -= Int32(line.generator.number(below: 15)) }
+        let next: UserCommand
+        if let script = line.script {
+            next = script.move(of: number, habit: &habit, using: &line.generator)
+        } else {
+            next = Self.wildMove(using: &line.generator)
+        }
+        commands = [commands[1], commands[2], next]
+        if line.script == nil {
+            let choice = line.generator.number(below: 50)
+            if choice == 0 { last = -1 } else if choice < 4 { last -= Int32(line.generator.number(below: 15)) }
+        }
         var writer = MessageWriter()
         writer.write(.move(MoveMessage(lastFrame: last, commands: commands)), sequence: channel.outgoingSequence)
         var bytes = writer.bytes
-        if line.generator.number(below: 100) == 0 { bytes[1] ^= 1 }
+        if line.script == nil, line.generator.number(below: 100) == 0 { bytes[1] ^= 1 }
         return bytes
+    }
+
+    /// Returns a random movement of the scripted game's players.
+    ///
+    /// - Parameter generator: The source of its numbers.
+    /// - Returns: The movement.
+    private static func wildMove(using generator: inout SeededGenerator) -> UserCommand {
+        var next = UserCommand()
+        next.milliseconds = generator.number(below: 20) != 0 ? ScriptedConditions.step : 200
+        next.buttons = generator.number(below: 6) == 0 ? 1 : 0
+        next.angles.x = Int16(generator.number(below: 16384) - 8192)
+        next.angles.y = Int16(generator.number(below: 65536) - 32768)
+        next.forward = Int16(generator.number(below: 3) * 200 - 200)
+        next.side = Int16(generator.number(below: 3) * 200 - 200)
+        if generator.number(below: 5) == 0 {
+            next.up = 200
+        } else if generator.number(below: 9) == 0 {
+            next.up = -200
+        }
+        next.impulse = UInt8(generator.number(below: 8))
+        next.lightLevel = UInt8(generator.number(below: 256))
+        return next
     }
 
     // MARK: Hearing
@@ -272,4 +299,7 @@ struct ScriptedLine {
 
     /// The source of every chance.
     var generator: SeededGenerator
+
+    /// What the players do in id's own game, or `nil` for the scripted one.
+    var script: PlayerScript?
 }

@@ -1,0 +1,15 @@
+player_die shows the scores with the command that switches them, which hides them if the player has them open.
+
+--- a/game/p_client.c
++++ b/game/p_client.c
+@@ -528,7 +528,10 @@
+ 		ClientObituary (self, inflictor, attacker);
+ 		TossClientWeapon (self);
+ 		if (deathmatch->value)
++		{
++			self->client->showscores = false;
+ 			Cmd_Help_f (self);		// show scores
++		}
+ 
+ 		// clear inventory
+ 		// this is kind of ugly, but it's how we want to handle keys in coop

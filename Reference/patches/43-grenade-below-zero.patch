@@ -1,0 +1,14 @@
+weapon_grenade_fire takes a grenade off without looking whether the player still has one.
+
+--- a/game/p_weapon.c
++++ b/game/p_weapon.c
+@@ -567,7 +567,8 @@
+ 	fire_grenade2 (ent, start, forward, damage, speed, timer, radius, held);
+ 
+ 	if (! ( (int)dmflags->value & DF_INFINITE_AMMO ) )
+-		ent->client->pers.inventory[ent->client->ammo_index]--;
++		if (ent->client->pers.inventory[ent->client->ammo_index] > 0)
++			ent->client->pers.inventory[ent->client->ammo_index]--;
+ 
+ 	ent->client->grenade_time = level.time + 1.0;
+ 

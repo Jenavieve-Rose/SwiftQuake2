@@ -4,18 +4,6 @@
 import Quake2Foundation
 import Quake2Networking
 
-/// The statistics on a player's screen that items change (`STAT_`).
-enum PlayerStatistic {
-    /// The picture of the last item picked up (`STAT_PICKUP_ICON`).
-    static let pickUpIcon = 7
-
-    /// The name of the last item picked up (`STAT_PICKUP_STRING`).
-    static let pickUpName = 8
-
-    /// The item that the player has chosen (`STAT_SELECTED_ITEM`).
-    static let selectedItem = 12
-}
-
 extension GameWorld {
     /// Lets a player pick up an item (`Touch_Item`).
     ///
@@ -143,7 +131,7 @@ extension GameWorld {
         if isWeapon, before[index] == 0, before.weapon != index,
             !engine.isDeathmatch || before.weapon == items.index(named: "Blaster")
         {
-            self[player: player]?.nextWeapon = index
+            self[player: player]?.weaponry.nextWeapon = index
         }
         let dropped = ItemSpawnFlags.dropped | ItemSpawnFlags.droppedByDead
         respawnLater(number, after: 30, unless: dropped, in: &engine)

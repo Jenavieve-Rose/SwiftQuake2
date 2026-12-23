@@ -61,7 +61,7 @@ extension GameWorld {
     ///
     /// - Parameter damage: How hard the hit was.
     /// - Returns: The velocity.
-    private mutating func gibVelocity(for damage: Int32) -> SIMD3<Float> {
+    mutating func gibVelocity(for damage: Int32) -> SIMD3<Float> {
         let x = Float(100 * random.signedValue())
         let y = Float(100 * random.signedValue())
         let z = Float(200 + 100 * Double(random.unitValue()))

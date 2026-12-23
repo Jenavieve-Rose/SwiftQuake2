@@ -173,4 +173,28 @@ public protocol GameRules: Sendable {
         _ item: ItemIndex, by player: EntityNumber, _ action: AddedAction, world: inout GameWorld,
         engine: inout some GameEngine
     ) throws(EngineError)
+
+    /// Moves a weapon of the pack on by one picture.
+    ///
+    /// - Parameters:
+    ///   - player: The player who holds it.
+    ///   - action: The weapon.
+    ///   - world: The state of the game.
+    ///   - engine: What the game can ask of the server.
+    /// - Throws: `EngineError` if the level can't go on.
+    func thinkWithWeapon(
+        of player: EntityNumber, _ action: AddedAction, world: inout GameWorld, engine: inout some GameEngine
+    ) throws(EngineError)
+
+    /// Lets a weapon of the pack do what it does in this picture of firing.
+    ///
+    /// - Parameters:
+    ///   - player: The player who holds it.
+    ///   - action: The weapon.
+    ///   - world: The state of the game.
+    ///   - engine: What the game can ask of the server.
+    /// - Throws: `EngineError` if the level can't go on.
+    func fireWeapon(
+        of player: EntityNumber, _ action: AddedAction, world: inout GameWorld, engine: inout some GameEngine
+    ) throws(EngineError)
 }

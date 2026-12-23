@@ -208,7 +208,7 @@ extension GameWorld {
         let isLivingMonster = engine[target].flags.contains(.monster) && self[target].life != .dead
         if isLivingMonster, !self[target].monster.flags.contains(.isFriend) {
             level.killedMonsterCount += 1
-            if engine.isCooperative, let attacker = hit.attacker { self[player: attacker]?.score += 1 }
+            if engine.isCooperative, let attacker = hit.attacker { self[player: attacker]?.visit.score += 1 }
         }
         // id's code called a function that wasn't there if something without an end was killed.
         guard let action = self[target].death else { return }

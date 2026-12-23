@@ -67,6 +67,13 @@ static void write_context(CC_SHA256_CTX *context)
 
 void write_digest(void) { write_context(&row); }
 
+void peek_digest(void)
+{
+    CC_SHA256_CTX copy = row;
+
+    write_context(&copy);
+}
+
 void end_item(const char *label, int index)
 {
     if (!writes_each)

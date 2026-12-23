@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// SpawnEntities, ED_CallSpawn and G_FindTeams of id's game/g_spawn.c, and PlayerTrail_Init of p_trail.c.
+// SpawnEntities, ED_CallSpawn and G_FindTeams of id's game/g_spawn.c.
 import Quake2Commands
 import Quake2Foundation
 public import Quake2Networking
@@ -35,6 +35,7 @@ extension GameWorld {
         ofMap map: String, text: String, spawnPoint: String, in engine: inout some GameEngine
     ) throws(EngineError) {
         limitSkill(in: &engine)
+        savePlayers(in: engine)
         level = LevelState()
         removeAllEntities(in: &engine)
         level.mapName = String(map.prefix(63))
@@ -63,17 +64,6 @@ extension GameWorld {
         engine.log("\(leftOutCount) entities inhibited\n")
         findTeams(in: &engine)
         try placeTrail(in: &engine)
-    }
-
-    /// Makes the marks that a player leaves behind, which monsters follow (`PlayerTrail_Init`).
-    ///
-    /// They are used once there are monsters, in Phase 9.
-    ///
-    /// - Parameter engine: What the game can ask of the server.
-    /// - Throws: `EngineError.drop` if the game is full.
-    private mutating func placeTrail(in engine: inout some GameEngine) throws(EngineError) {
-        guard !engine.isDeathmatch else { return }
-        for _ in 0..<8 { self[try spawn(in: &engine)].className = "player_trail" }
     }
 
     /// Makes the skill one of the four that there are.

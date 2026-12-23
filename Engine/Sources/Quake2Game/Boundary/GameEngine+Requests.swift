@@ -104,6 +104,12 @@ public struct DeathmatchRules: OptionSet, Sendable, Hashable {
     /// Players of a team can't hurt each other (`DF_NO_FRIENDLY_FIRE`).
     public static let noFriendlyFire = DeathmatchRules(rawValue: 0x100)
 
+    /// Players come back at the start that is farthest from the others (`DF_SPAWN_FARTHEST`).
+    public static let farthestStart = DeathmatchRules(rawValue: 0x200)
+
+    /// The dead come back without pressing a key (`DF_FORCE_RESPAWN`).
+    public static let forcesRespawn = DeathmatchRules(rawValue: 0x400)
+
     /// There is no armour (`DF_NO_ARMOR`).
     public static let noArmor = DeathmatchRules(rawValue: 0x800)
 
@@ -115,4 +121,7 @@ public struct DeathmatchRules: OptionSet, Sendable, Hashable {
 
     /// Players who die leave their quadruple damage behind (`DF_QUAD_DROP`).
     public static let dropsQuad = DeathmatchRules(rawValue: 0x4000)
+
+    /// Everyone sees equally wide (`DF_FIXED_FOV`).
+    public static let fixedFieldOfView = DeathmatchRules(rawValue: 0x8000)
 }

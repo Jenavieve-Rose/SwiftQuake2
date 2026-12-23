@@ -38,6 +38,9 @@ extension GameWorld {
         case .itemDropToFloor: dropToFloor(number, in: &engine)
         case .itemRespawn: respawnItem(number, in: &engine)
         case .itemMakeTouchable: makeTouchable(number, in: engine)
+        case .grenadeExplode: try explodeGrenade(number, in: &engine)
+        case .bfgBurn: try burnWithBFG(number, in: &engine)
+        case .bfgFlash: try flashBFG(number, in: &engine)
         case .megaHealth: wearOffHealth(number, in: &engine)
         case .gibSettle, .viewThing, .objectRelease, .barrelExplode, .animate, .commanderBodyFall, .commanderBodyDrop,
             .satelliteDishTurn, .clockCount, .bombTilt, .nameStart, .addStarts:

@@ -6,7 +6,7 @@ public import Quake2Networking
 
 /// The game itself, as the server runs it: `baseq2`, or a mission pack that adds its own rules.
 ///
-/// Players come with Phase 8. Until then no one can join, and the levels run by themselves.
+/// Its state is in one value, ``GameWorld``, whose extensions hold the rules.
 ///
 /// ```swift
 /// let server = GameServer(game: BaseGame(), …)
@@ -65,7 +65,7 @@ public struct BaseGame: GameModule {
     public mutating func connect(
         _ player: EntityNumber, userInfo: inout InfoString, in engine: inout some GameEngine
     ) throws(EngineError) -> Bool {
-        false
+        world.connect(player, settings: &userInfo, in: &engine)
     }
 
     /// Puts a player into the map (`ClientBegin`).
@@ -74,7 +74,9 @@ public struct BaseGame: GameModule {
     ///   - player: The player's entity.
     ///   - engine: What the game can ask of the server.
     /// - Throws: `EngineError` if the level can't go on.
-    public mutating func begin(_ player: EntityNumber, in engine: inout some GameEngine) throws(EngineError) {}
+    public mutating func begin(_ player: EntityNumber, in engine: inout some GameEngine) throws(EngineError) {
+        try world.begin(player, in: &engine)
+    }
 
     /// Takes over changed settings of a player, such as the name (`ClientUserinfoChanged`).
     ///
@@ -85,7 +87,9 @@ public struct BaseGame: GameModule {
     /// - Throws: `EngineError` if the level can't go on.
     public mutating func update(
         _ userInfo: inout InfoString, of player: EntityNumber, in engine: inout some GameEngine
-    ) throws(EngineError) {}
+    ) throws(EngineError) {
+        world.takeOver(&userInfo, of: player, in: &engine)
+    }
 
     /// Takes a player out of the map (`ClientDisconnect`).
     ///
@@ -93,7 +97,9 @@ public struct BaseGame: GameModule {
     ///   - player: The player's entity.
     ///   - engine: What the game can ask of the server.
     /// - Throws: `EngineError` if the level can't go on.
-    public mutating func disconnect(_ player: EntityNumber, in engine: inout some GameEngine) throws(EngineError) {}
+    public mutating func disconnect(_ player: EntityNumber, in engine: inout some GameEngine) throws(EngineError) {
+        world.disconnect(player, in: &engine)
+    }
 
     /// Carries out a command that a player typed (`ClientCommand`).
     ///
@@ -103,7 +109,9 @@ public struct BaseGame: GameModule {
     ///   - player: The player's entity.
     ///   - engine: What the game can ask of the server.
     /// - Throws: `EngineError` if the level can't go on.
-    public mutating func runCommand(of player: EntityNumber, in engine: inout some GameEngine) throws(EngineError) {}
+    public mutating func runCommand(of player: EntityNumber, in engine: inout some GameEngine) throws(EngineError) {
+        try world.runCommand(of: player, in: &engine)
+    }
 
     /// Moves a player by one command (`ClientThink`).
     ///
@@ -114,7 +122,9 @@ public struct BaseGame: GameModule {
     /// - Throws: `EngineError` if the level can't go on.
     public mutating func move(
         _ player: EntityNumber, by command: UserCommand, in engine: inout some GameEngine
-    ) throws(EngineError) {}
+    ) throws(EngineError) {
+        try world.move(player, by: command, in: &engine)
+    }
 
     /// Lets a tenth of a second pass (`RunFrame`).
     ///
@@ -130,5 +140,7 @@ public struct BaseGame: GameModule {
     ///
     /// - Parameter engine: What the game can ask of the server.
     /// - Throws: `EngineError` if the level can't go on.
-    public mutating func runServerCommand(in engine: inout some GameEngine) throws(EngineError) {}
+    public mutating func runServerCommand(in engine: inout some GameEngine) throws(EngineError) {
+        world.runServerCommand(in: &engine)
+    }
 }

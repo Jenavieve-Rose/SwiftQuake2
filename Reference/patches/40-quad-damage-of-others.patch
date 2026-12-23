@@ -1,0 +1,13 @@
+Whether a player has the quad damage is kept in one variable for all, which only Think_Weapon sets. A player who dies
+with a grenade in the hand throws it before that, with the damage of whoever fired before.
+
+--- a/game/p_weapon.c
++++ b/game/p_weapon.c
+@@ -179,6 +179,7 @@
+ 	{
+ 		ent->client->grenade_time = level.time;
+ 		ent->client->weapon_sound = 0;
++		is_quad = (ent->client->quad_framenum > level.framenum);
+ 		weapon_grenade_fire (ent, false);
+ 		ent->client->grenade_time = 0;
+ 	}

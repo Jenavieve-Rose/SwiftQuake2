@@ -56,6 +56,9 @@ public struct Item: Sendable {
     /// The number of the weapon that others see in the player's hands, or 0 (`weapmodel`).
     public var weaponModel: UInt8
 
+    /// How it works in the player's hands, or `nil` if it can't be taken in hand (`weaponthink`).
+    public var weapon: WeaponKind?
+
     /// How the armour protects, or `nil` for anything else (`info`).
     public var armor: ArmorKind?
 
@@ -86,6 +89,7 @@ public struct Item: Sendable {
     ///   - quantity: How much there is, or how much a shot takes, or the seconds until it is back.
     ///   - ammunition: The name of the ammunition that a weapon takes.
     ///   - weaponModel: The number of the weapon that others see in the player's hands.
+    ///   - weapon: How it works in the player's hands.
     ///   - armor: How the armour protects.
     ///   - ammunitionKind: Which ammunition it is.
     ///   - isArmorShard: Whether it is the small piece that adds to any armour.
@@ -94,7 +98,8 @@ public struct Item: Sendable {
         className: String? = nil, name: String, icon: String, flags: ItemFlags, pickUp: PickUpAction? = nil,
         use: ItemUse? = nil, drop: ItemDrop? = nil, pickUpSound: String? = nil, worldModel: String? = nil,
         worldEffects: EntityEffects = [], viewModel: String? = nil, countWidth: Int = 0, quantity: Int32 = 0,
-        ammunition: String? = nil, weaponModel: UInt8 = 0, armor: ArmorKind? = nil,
+        ammunition: String? = nil, weaponModel: UInt8 = 0, weapon: WeaponKind? = nil,
+        armor: ArmorKind? = nil,
         ammunitionKind: AmmunitionKind? = nil, isArmorShard: Bool = false, files: [String] = []
     ) {
         self.className = className
@@ -112,6 +117,7 @@ public struct Item: Sendable {
         self.quantity = quantity
         self.ammunition = ammunition
         self.weaponModel = weaponModel
+        self.weapon = weapon
         self.armor = armor
         self.ammunitionKind = ammunitionKind
         self.isArmorShard = isArmorShard

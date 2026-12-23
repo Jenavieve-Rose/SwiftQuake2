@@ -48,8 +48,9 @@ PROGRAMS = {
                    'headless/retail.c', 'client/cl_parse.c', 'client/cl_ents.c', 'client/cl_tent.c', 'client/cl_fx.c',
                    'client/cl_newfx.c', 'client/cl_inv.c', 'game/m_flash.c'],
     'refworld': ['headless/refworld.c', 'headless/seeded_digest.c', 'headless/retail.c', 'null/cl_null.c'],
-    'refplay': ['headless/refplay.c', 'headless/seeded_digest.c', 'headless/retail.c', 'null/cl_null.c'],
-    'refgame': ['headless/refgame.c', 'headless/seeded_digest.c', 'headless/retail.c', 'null/cl_null.c'],
+    'refplay': ['headless/refplay.c', 'headless/play_script.c', 'headless/state_digest.c',
+                'headless/seeded_digest.c', 'headless/retail.c', 'null/cl_null.c'],
+    'refgame': ['headless/refgame.c', 'headless/state_digest.c', 'headless/seeded_digest.c', 'headless/retail.c', 'null/cl_null.c'],
     'refkeys': ['headless/refkeys.c', 'headless/core_verbs.c', 'headless/script.c', 'client/keys.c'],
 }
 # The files whose reads of a message a capture adds to its digest (headless/traced_reads.h).

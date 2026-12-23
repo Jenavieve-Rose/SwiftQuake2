@@ -1,0 +1,52 @@
+A railgun's shot and the rays of a BFG10K go on behind each player and monster that they hit, but only leave out the last
+one. Two in the same place take turns to stop them for ever, and the server hangs. Now a shot ends when it comes to
+someone for the second time.
+
+--- a/game/g_weapon.c
++++ b/game/g_weapon.c
+@@ -667,6 +667,9 @@
+ 	edict_t		*ignore;
+ 	int			mask;
+ 	qboolean	water;
++	byte		passed[MAX_EDICTS];
++
++	memset (passed, 0, sizeof(passed));
+ 
+ 	VectorMA (start, 8192, aimdir, end);
+ 	VectorCopy (start, from);
+@@ -684,6 +687,10 @@
+ 		}
+ 		else
+ 		{
++			if (passed[tr.ent - g_edicts])
++				break;
++			passed[tr.ent - g_edicts] = true;
++
+ 			if ((tr.ent->svflags & SVF_MONSTER) || (tr.ent->client) ||
+ 				(tr.ent->solid == SOLID_BBOX))
+ 				ignore = tr.ent;
+@@ -816,6 +823,7 @@
+ 	vec3_t	end;
+ 	int		dmg;
+ 	trace_t	tr;
++	byte	passed[MAX_EDICTS];
+ 
+ 	if (deathmatch->value)
+ 		dmg = 5;
+@@ -845,12 +853,16 @@
+ 		ignore = self;
+ 		VectorCopy (self->s.origin, start);
+ 		VectorMA (start, 2048, dir, end);
++		memset (passed, 0, sizeof(passed));
+ 		while(1)
+ 		{
+ 			tr = gi.trace (start, NULL, NULL, end, ignore, CONTENTS_SOLID|CONTENTS_MONSTER|CONTENTS_DEADMONSTER);
+ 
+ 			if (!tr.ent)
+ 				break;
++			if (passed[tr.ent - g_edicts])
++				break;
++			passed[tr.ent - g_edicts] = true;
+ 
+ 			// hurt it if we can
+ 			if ((tr.ent->takedamage) && !(tr.ent->flags & FL_IMMUNE_LASER) && (tr.ent != self->owner))

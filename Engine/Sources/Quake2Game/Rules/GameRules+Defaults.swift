@@ -135,8 +135,32 @@ extension GameRules {
     /// Does nothing.
     ///
     /// - Parameters:
-    ///   - item: The item.
     ///   - player: The player.
+    ///   - action: What happens.
+    ///   - world: The game's state.
+    ///   - engine: What the game can ask of the server.
+    /// - Throws: `EngineError` if the level can't go on.
+    public func thinkWithWeapon(
+        of player: EntityNumber, _ action: AddedAction, world: inout GameWorld, engine: inout some GameEngine
+    ) throws(EngineError) {}
+
+    /// Does nothing.
+    ///
+    /// - Parameters:
+    ///   - player: The player.
+    ///   - action: What happens.
+    ///   - world: The game's state.
+    ///   - engine: What the game can ask of the server.
+    /// - Throws: `EngineError` if the level can't go on.
+    public func fireWeapon(
+        of player: EntityNumber, _ action: AddedAction, world: inout GameWorld, engine: inout some GameEngine
+    ) throws(EngineError) {}
+
+    /// Does nothing.
+    ///
+    /// - Parameters:
+    ///   - item: The item.
+    ///   - player: Who uses it.
     ///   - action: What happens.
     ///   - world: The game's state.
     ///   - engine: What the game can ask of the server.

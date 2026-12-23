@@ -39,6 +39,9 @@ public enum ServerRequest: Sendable, Hashable {
     /// Open the network for other players, or close it (`NET_Config`).
     case openNetwork(Bool)
 
+    /// Write the operator's list of addresses to `WritablePath.addressList(in:)` (`SVCmd_WriteIP_f`).
+    case writeAddressList(String)
+
     /// Run a command that came over the network with the right password, and send what it prints to the address
     /// with ``GameServer/reply(_:to:)`` (`SVC_RemoteCommand`).
     case remoteCommand(String, NetAddress)
@@ -219,6 +222,10 @@ public final class GameServer<Game: GameModule> {
     /// Passes the commands and texts that the game left on to the host.
     private func passOnCommands() {
         engine.collectWorldOutput()
+        if let list = engine.addressList {
+            ask(.writeAddressList(list))
+            engine.addressList = nil
+        }
         guard !engine.commandText.isEmpty else { return }
         ask(.run(engine.commandText))
         engine.commandText = ""

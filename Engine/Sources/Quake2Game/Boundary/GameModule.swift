@@ -32,6 +32,9 @@ public protocol GameModule: Sendable {
 
     /// Fills a new map with its entities (`SpawnEntities`).
     ///
+    /// The places still hold the entities of the last map, so that the game can save what the players take along. The
+    /// game empties them all before it adds new ones.
+    ///
     /// - Parameters:
     ///   - map: The map's name without folder and extension.
     ///   - text: The map's own list of entities.

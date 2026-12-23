@@ -62,16 +62,18 @@ extension GameStateReader {
 
     /// Adds what an entity does.
     ///
-    /// - Parameter entity: The entity.
-    mutating func readActions(of entity: GameEntity) {
+    /// - Parameters:
+    ///   - entity: The entity.
+    ///   - isPlayer: Whether it is a player, whose pain and death the reference leaves out.
+    mutating func readActions(of entity: GameEntity, isPlayer: Bool) {
         add(action: "prethink", entity.preThink)
         add(action: "think", entity.think)
         add("nextthink", entity.nextThink)
         add(action: "blocked", entity.blocked)
         add(action: "touch", entity.touch)
         add(action: "use", entity.use)
-        add(action: "pain", entity.pain)
-        add(action: "die", entity.death)
+        add(action: "pain", isPlayer ? nil : entity.pain)
+        add(action: "die", isPlayer ? nil : entity.death)
     }
 
     /// Adds how an entity moves.
@@ -117,7 +119,7 @@ extension GameStateReader {
         add("max_cells", belongings.limits.cells)
         add("max_slugs", belongings.limits.slugs)
         add("pers.power_cubes", belongings.powerCubes)
-        add("newweapon", Int(player.nextWeapon?.rawValue ?? 0))
+        add("newweapon", Int(player.weaponry.nextWeapon?.rawValue ?? 0))
         add("damage_armor", player.harm.armor)
         add("damage_parmor", player.harm.powerArmor)
         add("damage_blood", player.harm.blood)
@@ -130,7 +132,7 @@ extension GameStateReader {
         add("invincible_framenum", player.invulnerabilityEnd)
         add("breather_framenum", player.breatherEnd)
         add("enviro_framenum", player.environmentSuitEnd)
-        add("silencer_shots", player.silencedShots)
+        add("silencer_shots", player.weaponry.silencedShots)
         add("pickup_msg_time", player.pickUpMessageEnd)
         add("pm_flags", Int(state.movement.flags.rawValue))
         add("pm_time", Int(state.movement.timer))
