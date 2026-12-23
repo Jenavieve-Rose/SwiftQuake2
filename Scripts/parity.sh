@@ -39,6 +39,7 @@ mkdir -p $staged/{baseq2,xatrix,rogue}
 for archive in baseq2/pak0 baseq2/pak1 baseq2/pak2 xatrix/pak0 rogue/pak0; do
     ln -sfn ${data:A}/$archive.pak $staged/$archive.pak
 done
+for game in baseq2 xatrix rogue; do ln -sfn ${data:A}/$game/video $staged/$game/video; done
 
 # Game libraries are loaded beside the program, each with its own copy of id's shared code. That is how retail
 # works too, so the sanitizer's check for a name defined twice is off.
@@ -55,16 +56,23 @@ capture() {
     shift 3
     [[ -z $only_phase || $only_phase == $phase ]] || return 0
     local name=${fixture:t:r} run variant
+    local processes=()
+    # The three runs don't depend on each other, so they go side by side.
     for run in first second sanitized; do
         variant=plain
         [[ $run == sanitized ]] && variant=sanitized
         local build=$root/Reference/build/$variant
-        if ! $build/$program "${@/#%LIBRARY/$build/game-base.dylib}" \
-            > $captures/$name.$run.tsv 2> $captures/$name.$run.log; then
+        $build/$program "${@/#%LIBRARY/$build/game-base.dylib}" \
+            > $captures/$name.$run.tsv 2> $captures/$name.$run.log &
+        processes+=($!)
+    done
+    for run in first second sanitized; do
+        if ! wait $processes[1]; then
             tail -20 $captures/$name.$run.log >&2
             print -u2 "parity.sh: $name: the $run run failed"
             return 1
         fi
+        shift processes
         cmp $captures/$name.first.tsv $captures/$name.$run.tsv
     done
     if $update; then
@@ -100,6 +108,11 @@ for script in search patterns; do
     capture 2 $files/reference-$script.tsv refverbs files $root/$files/$script.script
 done
 capture 2 $files/reference-mount.tsv refverbs mount $staged
+
+assets=Engine/Tests/Quake2AssetsTests/Fixtures
+for kind in images models sounds maps cinematics; do
+    capture 3 $assets/reference-$kind.tsv refassets $kind $staged
+done
 
 (( checked )) || { print -u2 "parity.sh: phase $only_phase has no captures"; exit 1 }
 print "parity.sh: $checked captures checked"

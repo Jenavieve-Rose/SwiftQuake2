@@ -1,0 +1,7 @@
+# id's S_LoadSound on the retail archives, with the mixer at each sound's own rate
+archive	kind	files	sha256
+baseq2/pak0	wav	546	2c0b8251dd082c641402af2b8e0687fb4480bb08b7d49eb74ce48e0bd2b42950
+baseq2/pak1	wav	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+baseq2/pak2	wav	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+xatrix/pak0	wav	67	6cecf061dc8039030729ffba4d4f09fc96d3b1affabc78e5712fb7d516a5f19f
+rogue/pak0	wav	117	3654b2bc74dbe8c2b8d2a342788eea292f93f537498df0f0bcc6dae319ce85d2

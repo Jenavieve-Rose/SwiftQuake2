@@ -26,6 +26,8 @@ Each is a diff in `patches`, applied to a copy. id's folders are never changed, 
 | `refverbs files` and `refverbs mount` clear `dedicated` while the file system starts | Retail starts its file system before that variable exists | None: it is as in retail |
 | There is no network | No capture needs one yet | None in the captures there are. Phase 6 adds what its captures need |
 | `refkeys` runs id's `keys.c` with a stand-in for the rest of the client, which only writes down what it is asked to do | The real client needs a window and a renderer | None on the keys. What the client then does isn't shown |
+| `refassets` runs the loaders of both renderers without a window, with a stand-in for OpenGL's headers | The sky pictures' loader is only in `ref_gl` | None on what the loaders read. What OpenGL then does isn't shown |
+| `refassets` leaves out the bytes after the zero of a model's names | id's tools left stray bytes there in more than half of the models. The game never reads them | None |
 | The clock moves only when the capture program says so | A capture has to be the same every time | A steady 100 ms for each server frame |
 
 ## The sanitizers

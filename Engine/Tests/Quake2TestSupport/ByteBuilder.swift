@@ -23,8 +23,12 @@ public struct ByteBuilder: Sendable, Hashable {
     ///
     /// - Parameter value: The integer; its type decides how many bytes are written.
     public mutating func append<Value: FixedWidthInteger>(_ value: Value) {
-        for shift in stride(from: 0, to: Value.bitWidth, by: 8) {
-            bytes.append(UInt8(truncatingIfNeeded: value >> shift))
+        var rest = UInt64(truncatingIfNeeded: value)
+        var count = 0
+        while count < Value.bitWidth {
+            bytes.append(UInt8(truncatingIfNeeded: rest))
+            rest >>= 8
+            count += 8
         }
     }
 
@@ -33,6 +37,27 @@ public struct ByteBuilder: Sendable, Hashable {
     /// - Parameter value: The number; its exact bits are written, so a NaN keeps its payload.
     public mutating func append(_ value: Float) {
         append(value.bitPattern)
+    }
+
+    /// Appends 16-bit integers, one after the other.
+    ///
+    /// - Parameter values: The integers.
+    public mutating func append(shorts values: [Int16]) {
+        for value in values { append(value) }
+    }
+
+    /// Appends 32-bit integers, one after the other.
+    ///
+    /// - Parameter values: The integers.
+    public mutating func append(integers values: [Int32]) {
+        for value in values { append(value) }
+    }
+
+    /// Appends 32-bit floating-point numbers, one after the other.
+    ///
+    /// - Parameter values: The numbers.
+    public mutating func append(floats values: [Float]) {
+        for value in values { append(value) }
     }
 
     /// Appends raw bytes.

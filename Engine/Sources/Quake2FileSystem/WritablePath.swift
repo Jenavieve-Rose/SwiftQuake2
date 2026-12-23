@@ -4,8 +4,8 @@
 
 /// The path of a file that the port may write, below the write folder.
 ///
-/// There is one way to make each kind of file, and no way to make a path from any text. A name can come from a server,
-/// so it is refused if it could lead out of its folder on any system (bug B-2.3).
+/// There is one way to make each kind of file. A name can come from a server or an archive, so it is refused if it could
+/// lead out of its folder on any system (bug B-2.3).
 ///
 /// ```swift
 /// let demo = try WritablePath.demo(named: "base1", in: files.game)  // baseq2/demos/base1.dm2
@@ -121,6 +121,19 @@ public struct WritablePath: Hashable, Sendable {
             types.contains(file[file.index(after: dot)...].lowercased())
         else { throw .notDownloadable(name) }
         return WritablePath(names, in: names[0].lowercased() == "players" ? .base : game)
+    }
+
+    /// Returns the path of a file that `q2tool` copies out of an archive.
+    ///
+    /// The tool writes to a folder that its user names, never to that of the game, so files of every kind may go there.
+    ///
+    /// - Parameters:
+    ///   - name: The file's name in the archive.
+    ///   - game: The game.
+    /// - Returns: The path.
+    /// - Throws: ``WriteError/unsafePath(_:)`` if the name could lead elsewhere.
+    public static func extracted(named name: String, in game: GameFolder) throws(WriteError) -> WritablePath {
+        WritablePath(try components(of: name), in: game)
     }
 
     /// The path that holds a download until all of it has come: the same with the extension `tmp`.

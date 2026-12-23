@@ -25,7 +25,7 @@ IDENTITY = REFERENCE / 'sources.sha256'
 
 # What the reference compiles from Quake-2/. The other two source folders join in Phase 19.
 FOLDERS = ['Quake-2/qcommon', 'Quake-2/server', 'Quake-2/game', 'Quake-2/client', 'Quake-2/null',
-           'Quake-2/linux']
+           'Quake-2/linux', 'Quake-2/ref_soft', 'Quake-2/ref_gl']
 
 # id's C is from 1997: tentative definitions shared between files, pointers of different types to the same
 # memory, and integers that wrap. The first flags give it the rules it was written to. Fused multiply-add is
@@ -38,6 +38,9 @@ PROGRAMS = {
     'refserver': ['headless/refserver.c', 'null/cl_null.c'],
     'refverbs': ['headless/refverbs.c', 'headless/core_verbs.c', 'headless/math_verb.c', 'headless/files_verb.c',
                  'headless/script.c', 'null/cl_null.c'],
+    'refassets': ['headless/refassets.c', 'headless/asset_files.c', 'headless/image_loader.c',
+                  'headless/model_loader.c', 'headless/tga_loader.c', 'ref_soft/r_model.c',
+                  'client/snd_mem.c', 'client/cl_cin.c', 'null/cl_null.c'],
     'refkeys': ['headless/refkeys.c', 'headless/core_verbs.c', 'headless/script.c', 'client/keys.c'],
 }
 VARIANTS = {
@@ -97,7 +100,7 @@ def build(variant):
         run(['patch', '--strip=1', '--fuzz=0', '--batch', '--input', patch], cwd=source)
     shutil.copytree(REFERENCE / 'headless', source / 'headless')
 
-    flags = FLAGS + VARIANTS[variant]
+    flags = FLAGS + VARIANTS[variant] + ['-I', source / 'headless/include']
     jobs, program, game = [], [], []
 
     def add(path, group, stream):
@@ -131,7 +134,8 @@ def build(variant):
     compile_all(clang, jobs, flags)
     run([clang, *flags, '-dynamiclib', *game, '-o', root / 'game-base.dylib'])
     for name, files in PROGRAMS.items():
-        run([clang, *flags, *program, *(own[file][0] for file in files), '-o', root / name])
+        # What nothing calls is dropped first, so id's loaders need no stand-in for the rest of their renderer.
+        run([clang, *flags, '-Wl,-dead_strip', *program, *(own[file][0] for file in files), '-o', root / name])
     print(f'build.py: {variant}: {", ".join(PROGRAMS)} and game-base.dylib from {len(jobs)} files')
 
 

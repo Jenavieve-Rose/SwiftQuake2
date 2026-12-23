@@ -98,7 +98,7 @@ public struct BinaryReader: Sendable {
         return bytes[position..<position + count]
     }
 
-    /// Reads an integer of any size.
+    /// Reads an integer of up to 64 bits.
     ///
     /// - Parameter type: The integer's type, such as `Int16.self`.
     /// - Returns: The integer.
@@ -106,11 +106,20 @@ public struct BinaryReader: Sendable {
     public mutating func readInteger<Value: FixedWidthInteger>(
         as type: Value.Type
     ) throws(MalformedDataError) -> Value {
-        var value: Value = 0
-        for (index, byte) in try readBytes(Value.bitWidth / 8).enumerated() {
-            value |= Value(truncatingIfNeeded: byte) << (index * 8)
+        let size = Value.bitWidth / 8
+        guard size <= remainingCount else {
+            let reason = MalformedDataError.Reason.truncated(needed: size, available: remainingCount)
+            throw MalformedDataError(file: file, section: section, offset: position, reason: reason)
         }
-        return value
+        // A plain loop, since a map has half a million integers and a debug build has to read them too.
+        var bits: UInt64 = 0
+        var index = position + size
+        while index > position {
+            index -= 1
+            bits = bits << 8 | UInt64(bytes[index])
+        }
+        position += size
+        return Value(truncatingIfNeeded: bits)
     }
 
     /// Reads a single-precision number.
