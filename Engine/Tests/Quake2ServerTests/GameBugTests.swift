@@ -152,7 +152,7 @@ struct GameBugTests {
             let turret = try world.spawn(in: &engine)
             engine[turret].state.angles = [1e30, -1e30, 0]
             world[turret].aimAngles = [-1e30, 1e30, 0]
-            world.aimTurret(turret, in: &engine)
+            try world.aimTurret(turret, in: &engine)
         }
     }
 

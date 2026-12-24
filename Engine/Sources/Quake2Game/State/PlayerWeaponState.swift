@@ -7,7 +7,7 @@ public import Quake2Networking
 /// ```swift
 /// if record.weaponry.phase == .ready { fire() }
 /// ```
-public enum WeaponPhase: Int32, Sendable {
+public enum WeaponPhase: Int32, Sendable, Codable {
     /// It waits for the trigger (`WEAPON_READY`).
     case ready = 0
 
@@ -26,7 +26,7 @@ public enum WeaponPhase: Int32, Sendable {
 /// ```swift
 /// world[player: number]?.weaponry.nextWeapon = items.index(named: "Shotgun")
 /// ```
-public struct PlayerWeaponry: Sendable, Hashable {
+public struct PlayerWeaponry: Sendable, Hashable, Codable {
     /// What the weapon is doing (`weaponstate`).
     public var phase = WeaponPhase.ready
 
@@ -63,7 +63,7 @@ public struct PlayerWeaponry: Sendable, Hashable {
 /// ```swift
 /// if record.latchedButtons.contains(.attack) { fire() }
 /// ```
-public struct PlayerButtons: OptionSet, Sendable, Hashable {
+public struct PlayerButtons: OptionSet, Sendable, Hashable, Codable {
     /// The keys as id's bits.
     public let rawValue: UInt8
 
@@ -89,7 +89,7 @@ public struct PlayerButtons: OptionSet, Sendable, Hashable {
 /// ```swift
 /// world[player: number]?.belongings.hand = .left
 /// ```
-public enum Handedness: Int32, Sendable {
+public enum Handedness: Int32, Sendable, Codable {
     /// The right hand (`RIGHT_HANDED`).
     case right = 0
 
@@ -112,7 +112,7 @@ public enum Handedness: Int32, Sendable {
 /// ```swift
 /// if record.chat.silencedUntil > level.time { return }
 /// ```
-public struct ChatHistory: Sendable, Hashable {
+public struct ChatHistory: Sendable, Hashable, Codable {
     /// How many times are kept (the size of `flood_when`).
     public static let capacity = 10
 

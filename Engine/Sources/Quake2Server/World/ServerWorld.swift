@@ -26,13 +26,13 @@ public struct ServerWorld: Sendable {
     public let map: CollisionMap
 
     /// Every place for an entity, used or not, so that each ``EntityNumber`` leads to one.
-    private var entities: [SharedEntity]
+    var entities: [SharedEntity]
 
     /// Where each entity is linked in, or `nil`.
-    private var links: [AreaTree.Link?]
+    var links: [AreaTree.Link?]
 
     /// The entities by their place in the map.
-    private var tree: AreaTree
+    var tree: AreaTree
 
     /// Which model of the map each model index stands for, or `nil` for a model of its own file.
     private var brushModels = [Int?](repeating: nil, count: 256)
@@ -179,12 +179,7 @@ public struct ServerWorld: Sendable {
             entities[number.index].state.oldOrigin = entities[number.index].state.origin
         }
         entities[number.index].linkCount += 1
-        let kind: AreaKind
-        switch entities[number.index].solidity {
-        case .none: return
-        case .trigger: kind = .trigger
-        case .box, .brushModel: kind = .solid
-        }
+        guard let kind = entities[number.index].solidity.kind else { return }
         links[number.index] = tree.insert(number, box: entities[number.index].absoluteBox, kind: kind)
     }
 
@@ -239,5 +234,16 @@ extension BoundingBox {
     fileprivate func touches(_ other: BoundingBox) -> Bool {
         !(minimum.x > other.maximum.x || minimum.y > other.maximum.y || minimum.z > other.maximum.z
             || maximum.x < other.minimum.x || maximum.y < other.minimum.y || maximum.z < other.minimum.z)
+    }
+}
+
+extension Solidity {
+    /// Which of the world's lists holds such an entity, or `nil` if nothing can meet it.
+    var kind: AreaKind? {
+        switch self {
+        case .none: nil
+        case .trigger: .trigger
+        case .box, .brushModel: .solid
+        }
     }
 }

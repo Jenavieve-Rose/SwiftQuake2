@@ -31,12 +31,17 @@ struct GameStateReader {
     /// Whether to add all that the game keeps of its players, and not only what items and hits change.
     var tellsPlayers = false
 
+    /// Whether to add what the monsters keep to themselves.
+    var tellsMonsters = false
+
     /// Creates a reader.
     ///
     /// - Parameters:
     ///   - label: What each line of the listing begins with.
     ///   - isListing: Whether to keep every value as text.
-    init(label: String = "", isListing: Bool = false) {
+    ///   - tellsMonsters: Whether to add what the monsters keep to themselves.
+    init(label: String = "", isListing: Bool = false, tellsMonsters: Bool = false) {
+        self.tellsMonsters = tellsMonsters
         self.label = label
         listing = isListing ? "" : nil
     }
@@ -131,6 +136,7 @@ struct GameStateReader {
     mutating func read(_ world: GameWorld, in engine: ServerEngine) {
         list(" level")
         readLevel(world)
+        if tellsMonsters { readAlarm(of: world.level, in: engine) }
         listing?.append("\n")
         for index in 0..<engine.entityCount {
             guard let number = EntityNumber(index) else { continue }
@@ -153,6 +159,7 @@ struct GameStateReader {
             } else if tellsPlayers {
                 add("teleport_time", entity.teleportTime)
             }
+            if tellsMonsters { readMonster(number, of: world) }
             listing?.append("\n")
         }
     }

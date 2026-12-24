@@ -12,7 +12,7 @@ import Quake2Networking
 /// ```swift
 /// if let mark = level.trail.lastMark { world.isVisible(mark, from: player, in: &engine) }
 /// ```
-public struct PlayerTrail: Sendable, Hashable {
+public struct PlayerTrail: Sendable, Hashable, Codable {
     /// How many places are kept (`TRAIL_LENGTH`).
     public static let length = 8
 

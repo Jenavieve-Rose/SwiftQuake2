@@ -76,7 +76,7 @@ extension GameWorld {
         self[bolt].className = "bolt"
         self[bolt].spawnFlags = cause == .hyperblaster ? 1 : cause == .mapBlaster ? 2 : 0
         engine.link(bolt)
-        letMonsterDodge(shotOf: number, in: engine)
+        try letMonsterDodge(shotOf: number, from: start, along: direction, speed: speed, in: &engine)
         let query = TraceQuery(from: engine[number].state.origin, to: start, box: .point, mask: .shotMask)
         let hit = engine.trace(query, passing: bolt)
         guard hit.trace.fraction < 1 else { return }

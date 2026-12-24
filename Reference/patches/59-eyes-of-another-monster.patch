@@ -1,0 +1,14 @@
+A monster that walks towards a sound returns before it looks for its enemy, and then goes by what the last monster that
+looked has seen. If that one saw the enemy, this one moves twice in a frame and knows where the enemy is. It now sees
+nothing until it has looked itself.
+
+--- a/game/g_ai.c
++++ b/game/g_ai.c
+@@ -806,6 +806,7 @@
+ 			else
+ 			{
+ 				self->show_hostile = level.time + 1;
++				enemy_vis = false;
+ 				return false;
+ 			}
+ 		}

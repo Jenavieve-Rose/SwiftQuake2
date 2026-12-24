@@ -56,7 +56,7 @@
 | | |
 | --- | --- |
 | **Version** | 0.1.0 in the Xcode project; 1.0 is the end of Phase 19 |
-| **Status** | Phase 0, the foundation, Phase 1, the core runtime, Phase 2, the file system, Phase 3, the game's data, Phase 4, collision and movement, Phase 5, network messages, Phase 6, the server and the game's interface, Phase 7, the world of the native game, and Phase 8, its players, are done. Phase 9, the monsters, is next |
+| **Status** | Phase 0, the foundation, Phase 1, the core runtime, Phase 2, the file system, Phase 3, the game's data, Phase 4, collision and movement, Phase 5, network messages, Phase 6, the server and the game's interface, Phase 7, the world of the native game, Phase 8, its players, and Phase 9, its monsters and saved games, are done. Phase 10, the client, is next |
 | **Behaviour target** | *Quake II* 3.19, as in id's GPL source, with the fixes of the retail game's 3.20. What that code really does decides what is right |
 | **Games** | *Quake II*, *The Reckoning*, *Ground Zero* and *Capture the Flag*, all before 1.0 |
 | **Platform** | macOS 27 on Apple Silicon only (arm64), built with Xcode 27 and Swift 6.4 |
@@ -81,6 +81,8 @@
 - **The server:** maps, players who join, leave and come back, sounds and messages for those who can hear or see them, and each player's view of the world, made side by side on every core. In five scripted games with up to 32 players and a bad line, all of its 21,000 packets are those of id's server.
 - **The game's world:** everything in a map that isn't a monster: doors, lifts, trains, buttons, traps, triggers, lasers, items, damage and physics. On all 47 retail maps and in 24 made-up rooms, a scripted player uses, touches and hurts 1,500 things in each, and the game's state stays that of id's, bit for bit.
 - **The players:** joining, dying and coming back, the view and its bobbing, all eleven weapons, the scoreboard, the commands, the chat with its flood control, and the rules of deathmatch and co-operative games. In seven scripted games with up to eight players, every packet and everything that the game knows is what id's own game gives, after each of 21,700 steps.
+- **The monsters:** all of them, with their senses, hunts, attacks and quarrels, the medic who revives the others, and the bosses. In 125 rounds in an arena, four battles, five retail maps and a journey through the first unit, everything that the game knows is what id's own game gives, bit for bit.
+- **Saved games:** a game can be saved anywhere and goes on as if it had never stopped. A file that is damaged, or belongs to another game or a later version, is refused with a message before anything changes.
 - **`q2tool assets`:** counts, describes and copies the files of your game from the command line.
 - **The app:** a window that says what it will be. It builds for Debug and Release without a warning.
 - **The gate:** one script that checks formatting, licences, imports and test coverage, builds everything from nothing, and runs the tests optimised and under the Thread Sanitizer.
@@ -89,7 +91,7 @@
 
 **Not yet**
 
-- Everything you would call a game: the monsters, the picture and the sound. That is Phases 9 to 16.
+- Everything you would see or hear: the picture, the sound and the controls. That is Phases 10 to 16.
 
 ---
 
@@ -400,8 +402,8 @@ flowchart LR
     P1 --> P5["5 Network<br/>messages"]:::done
     P4 --> P6["6 Server"]:::done
     P5 --> P6
-    P6 --> P7["7 Game:<br/>world"]:::next --> P8["8 Game:<br/>player"] --> P9["9 Game:<br/>monsters"]
-    P6 --> P10["10 Client,<br/>demos"]
+    P6 --> P7["7 Game:<br/>world"]:::done --> P8["8 Game:<br/>player"]:::done --> P9["9 Game:<br/>monsters"]:::done
+    P6 --> P10["10 Client,<br/>demos"]:::next
     P10 --> P11["11 Software<br/>renderer"]
     P10 --> P12["12 Metal:<br/>2D"] --> P13["13 Metal:<br/>world"] --> P14["14 Metal:<br/>models"]
     P10 --> P15["15 PHASE<br/>audio"]
@@ -469,13 +471,13 @@ flowchart LR
 
 ### The gate
 
-`Scripts/verify.sh` has to pass before a phase closes. It lints, checks licences, imports and test coverage, and that the Xcode project is current; builds Debug and Release from nothing without a warning; then runs the phase's tests optimised under Metal's validation, again under the Thread Sanitizer, and the app's own. A written audit follows, such as [the one for Phase 8](Docs/audit-phase8.md).
+`Scripts/verify.sh` has to pass before a phase closes. It lints, checks licences, imports and test coverage, and that the Xcode project is current; builds Debug and Release from nothing without a warning; then runs the phase's tests optimised under Metal's validation, again under the Thread Sanitizer, and the app's own. A written audit follows, such as [the one for Phase 9](Docs/audit-phase9.md).
 
 ---
 
 ## Bugs in id's code
 
-Reading and running a 1997 engine turns up bugs. Each one is written down in [Docs/id-bugs.md](Docs/id-bugs.md) with where it is, whether the game ever reaches it, what was decided and which test holds it. The first hundred and nineteen (one turned out to be our own mistake) range from a server that can be made to send its own memory or its password, to two aliases that freeze the game, to a brush with no texture whose surface is read from outside an array: 100 of the 104 retail maps have those.
+Reading and running a 1997 engine turns up bugs. Each one is written down in [Docs/id-bugs.md](Docs/id-bugs.md) with where it is, whether the game ever reaches it, what was decided and which test holds it. The first hundred and fifty-three (two turned out to be our own mistakes) range from a server that can be made to send its own memory or its password, to two aliases that freeze the game, to a brush with no texture whose surface is read from outside an array: 100 of the 104 retail maps have those.
 
 ---
 

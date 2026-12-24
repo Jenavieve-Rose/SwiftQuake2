@@ -6,9 +6,12 @@
 /// ```swift
 /// world[pet].pain = .added(AddedAction(1))
 /// ```
-public enum PainAction: Sendable, Hashable {
+public enum PainAction: Sendable, Hashable, Codable {
     /// A player's pain is shown at the end of the frame (`player_pain`).
     case player
+
+    /// A monster feels pain in its own way.
+    case monster
 
     /// An action that a mission pack brings.
     case added(AddedAction)
@@ -19,7 +22,7 @@ public enum PainAction: Sendable, Hashable {
 /// ```swift
 /// world[barrel].death = .barrel
 /// ```
-public enum DeathAction: Sendable, Hashable {
+public enum DeathAction: Sendable, Hashable, Codable {
     /// It leaves the game (`gib_die` and `debris_die`).
     case free
 
@@ -46,6 +49,9 @@ public enum DeathAction: Sendable, Hashable {
 
     /// A dead soldier falls to pieces (`misc_deadsoldier_die`).
     case deadSoldier
+
+    /// A monster dies in its own way.
+    case monster
 
     /// An action that a mission pack brings.
     case added(AddedAction)

@@ -91,14 +91,21 @@ step 'Xcode project' xcode_project
 step 'import check itself' Scripts/check-imports.sh --self-test
 step 'imports' Scripts/check-imports.sh
 step 'test targets' Scripts/check-test-targets.sh
+[[ -d ../Quake-2 ]] && step 'tables of monsters' python3 Reference/monster-tables.py --check
 
 # The long tests of the game on retail maps have processes of their own under the Thread Sanitizer, which would
-# take one process many minutes. Each of the six gets every sixth map (SWIFTQUAKE2_PART). The runs with players
-# follow, each in its own process, so that the Mac isn't asked for more than it has.
+# take one process many minutes. Each of the six gets every sixth map (SWIFTQUAKE2_PART). The runs with players and
+# those with monsters follow, each in its own process and only so many at a time, so that the Mac isn't asked for more
+# than it has.
 long='Quake2ServerTests\.RetailGameTests/'
+mapped='Quake2ServerTests\.MonsterMapTests/'
 played='Quake2ServerTests\.PlayedGameTests/'
+hunted='Quake2ServerTests\.HuntTests/'
 played_runs=(alone armoury frags partners chat wet guests)
+hunts=(fact1 jail5 city2 lab strike)
+brawls=(troops heavy air mixed)
 shares=6
+at_once=$(( $(sysctl -n hw.ncpu) * 2 / 3 ))
 has_long=$all
 
 filters=()
@@ -108,7 +115,8 @@ if ! $all; then
     for name in $names; do
         filters+=(--filter $name)
         case $name in
-            '^Quake2ServerTests\.' | '^Quake2ServerTests\.RetailGameTests/' | '^Quake2ServerTests\.PlayedGameTests/')
+            '^Quake2ServerTests\.' | '^Quake2ServerTests\.RetailGameTests/' | '^Quake2ServerTests\.PlayedGameTests/' \
+                | '^Quake2ServerTests\.MonsterMapTests/' | '^Quake2ServerTests\.HuntTests/')
                 has_long=true ;;
         esac
     done
@@ -135,18 +143,36 @@ thread_tests() {
         tests $name $run $filters
         return
     fi
-    ( tests $name $run $filters --skip $long --skip $played ) &
-    running+=($!)
-    ( tests "$name, long but the maps" $run --filter $long --skip ${long}every ) &
-    running+=($!)
+    # Each job is a name, what is set for it, and its filter and what that leaves out.
+    local jobs=() words
+    jobs+=("$name, long but the maps|-|$long|${long}every")
+    jobs+=("$name, frames with monsters|-|$mapped|${mapped}every")
     for part in {1..$shares}; do
-        ( tests "$name, maps $part of $shares" env SWIFTQUAKE2_PART=$part/$shares $run --filter ${long}every ) &
-        running+=($!)
+        jobs+=("$name, maps $part of $shares|SWIFTQUAKE2_PART=$part/$shares|${long}every|-")
+        jobs+=("$name, maps with monsters $part of $shares|SWIFTQUAKE2_PART=$part/$shares|${mapped}every|-")
+        jobs+=("$name, arena $part of $shares|SWIFTQUAKE2_PART=$part/$shares|${hunted}round|-")
     done
-    for job in $running; do wait $job || failed=true; done
-    running=()
-    for part in $played_runs; do
-        ( tests "$name, played $part" $run --filter "$played$part" ) &
+    for part in $played_runs; do jobs+=("$name, played $part|-|$played$part|-"); done
+    for part in $hunts tour; do jobs+=("$name, hunt $part|SWIFTQUAKE2_ROUND=$part|${hunted}hunt|-"); done
+    for part in $hunts; do jobs+=("$name, saves $part|SWIFTQUAKE2_ROUND=$part|${hunted}saves|-"); done
+    for part in $brawls; do jobs+=("$name, brawl $part|SWIFTQUAKE2_ROUND=$part|${hunted}brawl|-"); done
+
+    ( tests $name $run $filters --skip $long --skip $played --skip $mapped --skip $hunted ) &
+    running+=($!)
+    for job in $jobs; do
+        words=("${(@s:|:)job}")
+        # Begin the next one as soon as any has ended.
+        while (( ${#running} >= at_once )); do
+            for part in $running; do
+                kill -0 $part 2> /dev/null && continue
+                wait $part || failed=true
+                running=(${running:#$part})
+            done
+            (( ${#running} < at_once )) || sleep 0.5
+        done
+        [[ $words[2] == - ]] && words[2]=SWIFTQUAKE2_ANY=1
+        [[ $words[4] == - ]] && words[4]=NOTHING_IS_LEFT_OUT
+        ( tests $words[1] env $words[2] $run --filter $words[3] --skip $words[4] ) &
         running+=($!)
     done
     for job in $running; do wait $job || failed=true; done

@@ -1,0 +1,198 @@
+round troops ware2 1 4000
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_medic"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m0"
+}
+{
+"classname" "monster_soldier"
+"origin" "224 672 -100"
+"angle" "45"
+"targetname" "m1"
+}
+{
+"classname" "monster_soldier_light"
+"origin" "-16 672 -100"
+"angle" "90"
+"targetname" "m2"
+}
+{
+"classname" "monster_infantry"
+"origin" "104 802 -100"
+"angle" "135"
+"targetname" "m3"
+}
+{
+"classname" "monster_gunner"
+"origin" "104 542 -100"
+"angle" "180"
+"targetname" "m4"
+}
+{
+"classname" "monster_berserk"
+"origin" "234 802 -100"
+"angle" "225"
+"targetname" "m5"
+}
+{
+"classname" "monster_chick"
+"origin" "-26 542 -100"
+"angle" "270"
+"targetname" "m6"
+}
+round heavy ware2 2 4000
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_medic"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m0"
+}
+{
+"classname" "monster_tank"
+"origin" "254 672 -100"
+"angle" "45"
+"targetname" "m1"
+}
+{
+"classname" "monster_gladiator"
+"origin" "-46 672 -100"
+"angle" "90"
+"targetname" "m2"
+}
+{
+"classname" "monster_brain"
+"origin" "104 822 -100"
+"angle" "135"
+"targetname" "m3"
+}
+{
+"classname" "monster_mutant"
+"origin" "104 522 -100"
+"angle" "180"
+"targetname" "m4"
+}
+{
+"classname" "monster_parasite"
+"origin" "254 822 -100"
+"angle" "225"
+"targetname" "m5"
+}
+{
+"classname" "monster_medic"
+"origin" "-46 822 -100"
+"angle" "270"
+"targetname" "m6"
+}
+round air ware2 3 4000
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_medic"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m0"
+}
+{
+"classname" "monster_hover"
+"origin" "224 672 -100"
+"angle" "45"
+"targetname" "m1"
+}
+{
+"classname" "monster_floater"
+"origin" "-16 672 -100"
+"angle" "90"
+"targetname" "m2"
+}
+{
+"classname" "monster_flyer"
+"origin" "104 802 -100"
+"angle" "135"
+"targetname" "m3"
+}
+{
+"classname" "monster_hover"
+"origin" "104 542 -100"
+"angle" "180"
+"targetname" "m4"
+}
+{
+"classname" "monster_floater"
+"origin" "234 802 -100"
+"angle" "225"
+"targetname" "m5"
+}
+round mixed ware2 0 4000
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_medic"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m0"
+}
+{
+"classname" "monster_soldier_ss"
+"origin" "264 672 -100"
+"angle" "45"
+"targetname" "m1"
+}
+{
+"classname" "monster_tank_commander"
+"origin" "-56 672 -100"
+"angle" "90"
+"targetname" "m2"
+}
+{
+"classname" "monster_flyer"
+"origin" "104 832 -100"
+"angle" "135"
+"targetname" "m3"
+}
+{
+"classname" "monster_supertank"
+"origin" "104 512 -100"
+"angle" "180"
+"targetname" "m4"
+}
+{
+"classname" "misc_insane"
+"origin" "264 832 -100"
+"angle" "225"
+"targetname" "m5"
+}
+{
+"classname" "monster_infantry"
+"origin" "-56 512 -100"
+"angle" "270"
+"targetname" "m6"
+}

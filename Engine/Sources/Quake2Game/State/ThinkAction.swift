@@ -7,7 +7,7 @@
 /// world[door].think = .doorGoDown
 /// world[door].nextThink = world.level.time(after: 3)
 /// ```
-public enum ThinkAction: Sendable, Hashable {
+public enum ThinkAction: Sendable, Hashable, Codable {
     /// It leaves the game (`G_FreeEdict`).
     case free
 
@@ -28,6 +28,44 @@ public enum ThinkAction: Sendable, Hashable {
 
     /// An action that a mission pack brings.
     case added(AddedAction)
+
+    // MARK: Monsters
+
+    /// A monster does what it does in a frame (`monster_think`).
+    case monster
+
+    /// A monster begins what its map wants of it (`walkmonster_start_go` and its likes).
+    case monsterStart(MonsterMotion)
+
+    /// A hidden monster appears (`monster_triggered_spawn`).
+    case monsterAppear
+
+    /// Flies come to a dead monster (`M_FliesOn`).
+    case fliesArrive
+
+    /// The flies leave it (`M_FliesOff`).
+    case fliesLeave
+
+    /// The driver of a turret finds it (`turret_driver_link`).
+    case driverStart
+
+    /// The driver of a turret aims it (`turret_driver_think`).
+    case driver
+
+    /// A big monster explodes piece by piece (`BossExplode`).
+    case bossExplode
+
+    /// A shot down icarus falls until it explodes (`hover_deadthink`).
+    case icarusFall
+
+    /// The empty body of the Makron twitches (`makron_torso_think`).
+    case makronTorso
+
+    /// The Makron leaves Jorg (`MakronSpawn`).
+    case makronAppear
+
+    /// The Makron stands where the player can't reach him (`Think_Boss3Stand`).
+    case bossStand
 
     // MARK: Movers
 
@@ -175,7 +213,7 @@ public enum ThinkAction: Sendable, Hashable {
 /// ```swift
 /// world[tank].think = .animate(.easterTank)
 /// ```
-public enum AnimationLoop: Sendable, Hashable {
+public enum AnimationLoop: Sendable, Hashable, Codable {
     /// The black hole (`misc_blackhole_think`).
     case blackHole
 
@@ -210,7 +248,7 @@ public enum AnimationLoop: Sendable, Hashable {
 /// ```swift
 /// world[turret].think = .added(AddedAction(3))
 /// ```
-public struct AddedAction: Sendable, Hashable {
+public struct AddedAction: Sendable, Hashable, Codable {
     /// The pack's number for the action.
     public let number: UInt16
 

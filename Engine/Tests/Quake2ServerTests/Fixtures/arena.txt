@@ -1,0 +1,4998 @@
+round soldier_light-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_soldier_light"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round soldier_light-1 base1 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_soldier_light"
+"origin" "-392 840 -104"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round soldier_light-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_soldier_light"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round soldier_light-3 base1 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_soldier_light"
+"origin" "-392 840 -104"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round soldier-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_soldier"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round soldier-1 base1 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_soldier"
+"origin" "-392 840 -104"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round soldier-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_soldier"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round soldier-3 base1 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_soldier"
+"origin" "-392 840 -104"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round soldier_ss-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_soldier_ss"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round soldier_ss-1 base1 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_soldier_ss"
+"origin" "-392 840 -104"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round soldier_ss-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_soldier_ss"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round soldier_ss-3 base1 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_soldier_ss"
+"origin" "-392 840 -104"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round infantry-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_infantry"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round infantry-1 base1 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_infantry"
+"origin" "-392 840 -104"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round infantry-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_infantry"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round infantry-3 base1 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_infantry"
+"origin" "-392 840 -104"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round gunner-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_gunner"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round gunner-1 base1 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_gunner"
+"origin" "-392 840 -104"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round gunner-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_gunner"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round gunner-3 base1 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_gunner"
+"origin" "-392 840 -104"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round berserk-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_berserk"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round berserk-1 base1 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_berserk"
+"origin" "-392 840 -104"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round berserk-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_berserk"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round berserk-3 base1 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_berserk"
+"origin" "-392 840 -104"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round chick-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_chick"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round chick-1 base1 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_chick"
+"origin" "-392 840 -104"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round chick-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_chick"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round chick-3 base1 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_chick"
+"origin" "-392 840 -104"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round tank-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_tank"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round tank-1 ware2 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_tank"
+"origin" "104 672 -100"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round tank-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_tank"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round tank-3 ware2 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_tank"
+"origin" "104 672 -100"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round tank_commander-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_tank_commander"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round tank_commander-1 ware2 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_tank_commander"
+"origin" "104 672 -100"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round tank_commander-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_tank_commander"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round tank_commander-3 ware2 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_tank_commander"
+"origin" "104 672 -100"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round gladiator-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_gladiator"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round gladiator-1 ware2 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_gladiator"
+"origin" "104 672 -100"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round gladiator-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_gladiator"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round gladiator-3 ware2 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_gladiator"
+"origin" "104 672 -100"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round medic-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_medic"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round medic-1 base1 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_medic"
+"origin" "-392 840 -104"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round medic-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_medic"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round medic-3 base1 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_medic"
+"origin" "-392 840 -104"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round supertank-0 ware2 0 600
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_supertank"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round supertank-1 ware2 1 600
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_supertank"
+"origin" "104 672 -100"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round supertank-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_supertank"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round supertank-3 ware2 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_supertank"
+"origin" "104 672 -100"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round brain-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_brain"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round brain-1 base1 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_brain"
+"origin" "-392 840 -104"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round brain-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_brain"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round brain-3 base1 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_brain"
+"origin" "-392 840 -104"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round flyer-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_flyer"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round flyer-1 ware2 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_flyer"
+"origin" "104 672 -100"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round flyer-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_flyer"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round flyer-3 ware2 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_flyer"
+"origin" "104 672 -100"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round floater-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_floater"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round floater-1 ware2 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_floater"
+"origin" "104 672 -100"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round floater-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_floater"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round floater-3 ware2 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_floater"
+"origin" "104 672 -100"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round hover-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_hover"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round hover-1 ware2 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_hover"
+"origin" "104 672 -100"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round hover-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_hover"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round hover-3 ware2 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_hover"
+"origin" "104 672 -100"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round flipper-0 strike 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-380 -464 -360"
+"angle" "180"
+}
+{
+"classname" "monster_flipper"
+"origin" "-512 -464 -360"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-512 -330 -360"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-640 -500 -380"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-640 -500 -380"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-512 -464 -360"
+}
+round flipper-1 strike 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-380 -464 -360"
+"angle" "180"
+}
+{
+"classname" "monster_flipper"
+"origin" "-512 -464 -360"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-512 -330 -360"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-640 -500 -380"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-640 -500 -380"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-512 -464 -360"
+}
+round flipper-2 strike 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-380 -464 -360"
+"angle" "180"
+}
+{
+"classname" "monster_flipper"
+"origin" "-512 -464 -360"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-512 -330 -360"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-640 -500 -380"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-640 -500 -380"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-512 -464 -360"
+}
+round flipper-3 strike 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-380 -464 -360"
+"angle" "180"
+}
+{
+"classname" "monster_flipper"
+"origin" "-512 -464 -360"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-512 -330 -360"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-640 -500 -380"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-640 -500 -380"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-512 -464 -360"
+}
+round mutant-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_mutant"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round mutant-1 base1 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_mutant"
+"origin" "-392 840 -104"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round mutant-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_mutant"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round mutant-3 base1 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_mutant"
+"origin" "-392 840 -104"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round parasite-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_parasite"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round parasite-1 base1 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_parasite"
+"origin" "-392 840 -104"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round parasite-2 ware2 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_parasite"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round parasite-3 base1 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_parasite"
+"origin" "-392 840 -104"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round boss2-0 ware2 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_boss2"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round boss2-1 ware2 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_boss2"
+"origin" "104 672 -100"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round boss2-2 ware2 2 600
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_boss2"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round boss2-3 ware2 3 600
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_boss2"
+"origin" "104 672 -100"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round jorg-0 ware2 0 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_jorg"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round jorg-1 ware2 1 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_jorg"
+"origin" "104 672 -100"
+"angle" "90"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round jorg-2 ware2 2 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_jorg"
+"origin" "104 672 -100"
+"angle" "180"
+"targetname" "m"
+"spawnflags" "2"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round jorg-3 ware2 3 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_jorg"
+"origin" "104 672 -100"
+"angle" "270"
+"targetname" "m"
+"combattarget" "p1"
+"deathtarget" "gone"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-40 672 -103"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "104 672 -100"
+}
+round insane-0 base1 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+round insane-1 base1 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "1"
+"targetname" "m"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+round insane-2 base1 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "2"
+"targetname" "m"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+round insane-4 base1 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "4"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+round insane-8 base1 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "8"
+"targetname" "m"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+round insane-16 base1 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "16"
+"targetname" "m"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+round insane-32 base1 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "32"
+"targetname" "m"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+round insane-20 base1 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "20"
+"targetname" "m"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+round actor-0 base1 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_actor"
+"origin" "-392 840 -104"
+"angle" "0"
+"targetname" "m"
+"target" "a1"
+}
+{
+"classname" "target_actor"
+"targetname" "a1"
+"target" "a2"
+"origin" "-392 900 -104"
+"angle" "90"
+"message" "follow me"
+"spawnflags" "0"
+"pathtarget" "victim"
+}
+{
+"classname" "target_actor"
+"targetname" "a2"
+"origin" "-300 800 -104"
+"angle" "180"
+}
+{
+"classname" "monster_infantry"
+"origin" "-250 760 -104"
+"angle" "90"
+"targetname" "victim"
+"spawnflags" "1"
+}
+round actor-1 base1 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_actor"
+"origin" "-392 840 -104"
+"angle" "0"
+"targetname" "m"
+"target" "a1"
+}
+{
+"classname" "target_actor"
+"targetname" "a1"
+"target" "a2"
+"origin" "-392 900 -104"
+"angle" "90"
+"message" "follow me"
+"spawnflags" "1"
+"pathtarget" "victim"
+}
+{
+"classname" "target_actor"
+"targetname" "a2"
+"target" "a1"
+"origin" "-300 800 -104"
+"angle" "180"
+}
+{
+"classname" "monster_infantry"
+"origin" "-250 760 -104"
+"angle" "90"
+"targetname" "victim"
+"spawnflags" "1"
+}
+round actor-4 base1 2 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_actor"
+"origin" "-392 840 -104"
+"angle" "0"
+"targetname" "m"
+"target" "a1"
+}
+{
+"classname" "target_actor"
+"targetname" "a1"
+"target" "a2"
+"origin" "-392 900 -104"
+"angle" "90"
+"message" "follow me"
+"spawnflags" "4"
+"pathtarget" "victim"
+}
+{
+"classname" "target_actor"
+"targetname" "a2"
+"origin" "-300 800 -104"
+"angle" "180"
+}
+{
+"classname" "monster_infantry"
+"origin" "-250 760 -104"
+"angle" "90"
+"targetname" "victim"
+"spawnflags" "1"
+}
+round actor-20 base1 3 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_actor"
+"origin" "-392 840 -104"
+"angle" "0"
+"targetname" "m"
+"target" "a1"
+}
+{
+"classname" "target_actor"
+"targetname" "a1"
+"target" "a2"
+"origin" "-392 900 -104"
+"angle" "90"
+"message" "follow me"
+"spawnflags" "20"
+"pathtarget" "victim"
+}
+{
+"classname" "target_actor"
+"targetname" "a2"
+"target" "a1"
+"origin" "-300 800 -104"
+"angle" "180"
+}
+{
+"classname" "monster_infantry"
+"origin" "-250 760 -104"
+"angle" "90"
+"targetname" "victim"
+"spawnflags" "1"
+}
+round actor-36 base1 0 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_actor"
+"origin" "-392 840 -104"
+"angle" "0"
+"targetname" "m"
+"target" "a1"
+}
+{
+"classname" "target_actor"
+"targetname" "a1"
+"target" "a2"
+"origin" "-392 900 -104"
+"angle" "90"
+"message" "follow me"
+"spawnflags" "36"
+"pathtarget" "victim"
+}
+{
+"classname" "target_actor"
+"targetname" "a2"
+"origin" "-300 800 -104"
+"angle" "180"
+}
+{
+"classname" "monster_infantry"
+"origin" "-250 760 -104"
+"angle" "90"
+"targetname" "victim"
+"spawnflags" "1"
+}
+round stand-0 ware2 1 400
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_boss3_stand"
+"origin" "104 672 -100"
+"angle" "90"
+"targetname" "m"
+}
+round turret-0 strike 0 800
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-1900 984 40"
+"angle" "180"
+}
+{
+"classname" "info_notnull"
+"targetname" "t235"
+"origin" "-2060 984 84"
+}
+{
+"classname" "turret_breach"
+"model" "*50"
+"origin" "-2184 984 88"
+"angle" "180"
+"target" "t235"
+"targetname" "t234"
+"team" "turret"
+}
+{
+"classname" "turret_base"
+"model" "*51"
+"origin" "-2184 984 12"
+"angle" "180"
+"team" "turret"
+}
+{
+"classname" "turret_driver"
+"origin" "-2224 984 88"
+"angle" "0"
+"target" "t234"
+}
+round turret-1 strike 1 800
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-1900 984 40"
+"angle" "180"
+}
+{
+"classname" "info_notnull"
+"targetname" "t235"
+"origin" "-2060 984 84"
+}
+{
+"classname" "turret_breach"
+"model" "*50"
+"origin" "-2184 984 88"
+"angle" "180"
+"target" "t235"
+"targetname" "t234"
+"team" "turret"
+}
+{
+"classname" "turret_base"
+"model" "*51"
+"origin" "-2184 984 12"
+"angle" "180"
+"team" "turret"
+}
+{
+"classname" "turret_driver"
+"origin" "-2224 984 88"
+"angle" "0"
+"target" "t234"
+}
+round turret-3 strike 3 800
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-1900 984 40"
+"angle" "180"
+}
+{
+"classname" "info_notnull"
+"targetname" "t235"
+"origin" "-2060 984 84"
+}
+{
+"classname" "turret_breach"
+"model" "*50"
+"origin" "-2184 984 88"
+"angle" "180"
+"target" "t235"
+"targetname" "t234"
+"team" "turret"
+}
+{
+"classname" "turret_base"
+"model" "*51"
+"origin" "-2184 984 12"
+"angle" "180"
+"team" "turret"
+}
+{
+"classname" "turret_driver"
+"origin" "-2224 984 88"
+"angle" "0"
+"target" "t234"
+}
+round boss-0 ware2 0 1600
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_jorg"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "30"
+"origin" "104 672 60"
+}
+round boss-1 ware2 1 1600
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_jorg"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "60"
+"origin" "104 672 60"
+}
+round boss-2 ware2 2 1600
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_jorg"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "130"
+"origin" "104 672 60"
+}
+round boss-3 ware2 3 1600
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_jorg"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "200"
+"origin" "104 672 60"
+}
+round boss-4 ware2 1 1600
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "700 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_jorg"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "45"
+"origin" "104 672 60"
+}
+round boss-5 ware2 2 1600
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_jorg"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "20"
+"origin" "104 672 60"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "0"
+"dmg" "40"
+"origin" "-100 560 -60"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "0"
+"dmg" "40"
+"origin" "-100 780 -60"
+}
+round boss-6 ware2 0 1600
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_jorg"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "120"
+"origin" "104 672 60"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "0"
+"dmg" "200"
+"origin" "-100 560 -60"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "0"
+"dmg" "200"
+"origin" "-100 780 -60"
+}
+round boss-7 ware2 3 1600
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-40 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_jorg"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "90"
+"origin" "104 672 60"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "0"
+"dmg" "120"
+"origin" "-100 560 -60"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "0"
+"dmg" "120"
+"origin" "-100 780 -60"
+}
+round boss-8 ware2 1 1600
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "304 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_jorg"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "160"
+"origin" "104 672 60"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "0"
+"dmg" "90"
+"origin" "-100 560 -60"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "0"
+"dmg" "90"
+"origin" "-100 780 -60"
+}
+round boss-9 ware2 0 1600
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "500 672 -100"
+"angle" "180"
+}
+{
+"classname" "monster_jorg"
+"origin" "104 672 -100"
+"angle" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "104 560 -103"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-40 672 -103"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "75"
+"origin" "104 672 60"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "0"
+"dmg" "15"
+"origin" "-100 560 -60"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "0"
+"dmg" "15"
+"origin" "-100 780 -60"
+}
+round pris-0 base1 0 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "3"
+"origin" "-392 844 -40"
+}
+round pris-1 base1 1 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "4"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "3"
+"origin" "-392 844 -40"
+}
+round pris-2 base1 2 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "8"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "3"
+"origin" "-392 844 -40"
+}
+round pris-3 base1 3 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "16"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "3"
+"origin" "-392 844 -40"
+}
+round pris-4 base1 0 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "12"
+"origin" "-392 844 -40"
+}
+round pris-5 base1 1 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "20"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "12"
+"origin" "-392 844 -40"
+}
+round pris-6 base1 2 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "4"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "200"
+"origin" "-392 844 -40"
+}
+round pris-7 base1 3 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "0"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "200"
+"origin" "-392 844 -40"
+}
+round pris-8 base1 0 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "8"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "200"
+"origin" "-392 844 -40"
+}
+round pris-9 base1 1 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "32"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "30"
+"origin" "-392 844 -40"
+}
+round pris-10 base1 2 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "1"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "40"
+"origin" "-392 844 -40"
+}
+round pris-11 base1 3 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "misc_insane"
+"origin" "-392 840 -104"
+"angle" "0"
+"spawnflags" "12"
+"targetname" "m"
+"target" "c1"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "target_laser"
+"spawnflags" "1"
+"angle" "-2"
+"dmg" "9"
+"origin" "-392 844 -40"
+}
+round chick-4 base1 1 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_chick"
+"origin" "-392 840 -104"
+"angle" "0"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}
+round medic-4 base1 3 1200
+{
+"classname" "worldspawn"
+}
+{
+"classname" "info_player_start"
+"origin" "-232 840 -104"
+"angle" "180"
+}
+{
+"classname" "monster_medic"
+"origin" "-392 840 -104"
+"angle" "0"
+"targetname" "m"
+"spawnflags" "1"
+"item" "item_health"
+}
+{
+"classname" "path_corner"
+"targetname" "c1"
+"target" "c2"
+"origin" "-392 900 -104"
+}
+{
+"classname" "path_corner"
+"targetname" "c2"
+"target" "c1"
+"origin" "-300 800 -104"
+"wait" "1"
+}
+{
+"classname" "point_combat"
+"targetname" "p1"
+"origin" "-300 800 -104"
+"spawnflags" "1"
+}
+{
+"classname" "target_speaker"
+"targetname" "gone"
+"noise" "world/klaxon2"
+"origin" "-392 840 -104"
+}

@@ -1,0 +1,117 @@
+A monster that walks or flies into something deadly can be removed by its own step. The code that made the step went on
+with the emptied entity: it gave it a goal, a time to think and a place in the water. It now stops there.
+
+--- a/game/g_ai.c
++++ b/game/g_ai.c
+@@ -109,6 +109,8 @@
+ 
+ 	if (dist)
+ 		M_walkmove (self, self->s.angles[YAW], dist);
++	if (!self->inuse)
++		return;
+ 
+ 	if (self->monsterinfo.aiflags & AI_STAND_GROUND)
+ 	{
+@@ -163,6 +165,8 @@
+ void ai_walk (edict_t *self, float dist)
+ {
+ 	M_MoveToGoal (self, dist);
++	if (!self->inuse)
++		return;
+ 
+ 	// check for noticing a player
+ 	if (FindTarget (self))
+@@ -219,6 +223,8 @@
+ {
+ 	if (dist)
+ 		M_walkmove (self, self->s.angles[YAW], dist);
++	if (!self->inuse)
++		return;
+ 
+ 	if (FindTarget (self))
+ 		return;
+@@ -948,7 +954,7 @@
+ 
+ 		M_MoveToGoal (self, dist);
+ 
+-		if (!FindTarget (self))
++		if (!self->inuse || !FindTarget (self))
+ 			return;
+ 	}
+ 
+@@ -966,6 +972,8 @@
+ //		if (self.aiflags & AI_LOST_SIGHT)
+ //			dprint("regained sight\n");
+ 		M_MoveToGoal (self, dist);
++		if (!self->inuse || !self->enemy)
++			return;
+ 		self->monsterinfo.aiflags &= ~AI_LOST_SIGHT;
+ 		VectorCopy (self->enemy->s.origin, self->monsterinfo.last_sighting);
+ 		self->monsterinfo.trail_time = level.time;
+@@ -982,6 +990,8 @@
+ 	if ((self->monsterinfo.search_time) && (level.time > (self->monsterinfo.search_time + 20)))
+ 	{
+ 		M_MoveToGoal (self, dist);
++		if (!self->inuse)
++			return;
+ 		self->monsterinfo.search_time = 0;
+ //		dprint("search timeout\n");
+ 		return;
+@@ -1117,6 +1127,6 @@
+ 
+ 	G_FreeEdict(tempgoal);
+ 
+-	if (self)
++	if (self->inuse)
+ 		self->goalentity = save;
+ }
+--- a/game/g_monster.c
++++ b/game/g_monster.c
+@@ -411,6 +411,9 @@
+ 		else
+ 			move->frame[index].aifunc (self, 0);
+ 
++	if (!self->inuse)
++		return;
++
+ 	if (move->frame[index].thinkfunc)
+ 		move->frame[index].thinkfunc (self);
+ }
+@@ -419,6 +422,8 @@
+ void monster_think (edict_t *self)
+ {
+ 	M_MoveFrame (self);
++	if (!self->inuse)
++		return;
+ 	if (self->linkcount != self->monsterinfo.linkcount)
+ 	{
+ 		self->monsterinfo.linkcount = self->linkcount;
+@@ -677,6 +682,8 @@
+ 		if (self->groundentity)
+ 			if (!M_walkmove (self, 0, 0))
+ 				gi.dprintf ("%s in solid at %s\n", self->classname, vtos(self->s.origin));
++		if (!self->inuse)
++			return;
+ 	}
+ 	
+ 	if (!self->yaw_speed)
+@@ -700,6 +707,8 @@
+ {
+ 	if (!M_walkmove (self, 0, 0))
+ 		gi.dprintf ("%s in solid at %s\n", self->classname, vtos(self->s.origin));
++	if (!self->inuse)
++		return;
+ 
+ 	if (!self->yaw_speed)
+ 		self->yaw_speed = 10;
+--- a/game/m_move.c
++++ b/game/m_move.c
+@@ -377,7 +377,7 @@
+ 	}
+ 	gi.linkentity (ent);
+ 	G_TouchTriggers (ent);
+-	return false;
++	return !ent->inuse;
+ }
+ 
+ /*

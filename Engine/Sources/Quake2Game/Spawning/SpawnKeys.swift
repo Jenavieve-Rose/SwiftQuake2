@@ -6,7 +6,7 @@
 /// ```swift
 /// if world.spawnKeys.lip == 0 { world.spawnKeys.lip = 8 }
 /// ```
-public struct SpawnKeys: Sendable {
+public struct SpawnKeys: Sendable, Codable {
     /// The map that comes next, which only the first entity says (`nextmap`).
     public var nextMap: String?
 

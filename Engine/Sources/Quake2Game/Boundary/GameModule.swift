@@ -119,4 +119,57 @@ public protocol GameModule: Sendable {
     /// - Parameter engine: What the game can ask of the server.
     /// - Throws: `EngineError` if the level can't go on.
     mutating func runServerCommand(in engine: inout some GameEngine) throws(EngineError)
+
+    // MARK: Saved games
+
+    /// What a saved game keeps for all levels.
+    associatedtype SessionSave: Codable & Sendable
+
+    /// A level as it is kept.
+    associatedtype LevelSave: Codable & Sendable
+
+    /// Returns what all levels share: the objectives and the players (`WriteGame`).
+    ///
+    /// - Parameters:
+    ///   - isAutosave: `true` if the players have only just come to the level.
+    ///   - engine: What the game can ask of the server.
+    /// - Returns: The state.
+    mutating func savedSession(isAutosave: Bool, in engine: inout some GameEngine) -> SessionSave
+
+    /// Returns everything in the level (`WriteLevel`).
+    ///
+    /// - Parameter engine: What the game can ask of the server.
+    /// - Returns: The level.
+    func savedLevel(in engine: inout some GameEngine) -> LevelSave
+
+    /// Returns whether a saved game can be put back, which the server asks before it ends the game that runs.
+    ///
+    /// - Parameters:
+    ///   - session: What all levels share.
+    ///   - playerCount: How many players the saved game's settings allow.
+    /// - Returns: `true` if it can.
+    func accepts(_ session: SessionSave, playerCount: Int) -> Bool
+
+    /// Returns whether a level can be put back.
+    ///
+    /// - Parameters:
+    ///   - level: The level.
+    ///   - session: What it shares with the other levels of its saved game, or `nil` for the game that runs.
+    /// - Returns: `true` if it can.
+    func accepts(_ level: LevelSave, with session: SessionSave?) -> Bool
+
+    /// Puts back what all levels share, once the game has started (`ReadGame`).
+    ///
+    /// - Parameters:
+    ///   - session: The state, which ``accepts(_:playerCount:)`` has passed.
+    ///   - engine: What the game can ask of the server.
+    mutating func restore(_ session: SessionSave, in engine: inout some GameEngine)
+
+    /// Puts a level back in place of the one that was just made from the same map (`ReadLevel`).
+    ///
+    /// - Parameters:
+    ///   - level: The level, which ``accepts(_:with:)`` has passed.
+    ///   - isReturn: `true` if the players come back from another level, `false` if a saved game is loaded.
+    ///   - engine: What the game can ask of the server.
+    mutating func restore(_ level: LevelSave, isReturn: Bool, in engine: inout some GameEngine)
 }

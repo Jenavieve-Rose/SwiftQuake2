@@ -1,0 +1,13 @@
+An actor who is hit by a player has four lines to say, but only the first three are drawn from.
+
+--- a/game/m_actor.c
++++ b/game/m_actor.c
+@@ -252,7 +252,7 @@
+ 		else
+ 			self->monsterinfo.currentmove = &actor_move_taunt;
+ 		name = actor_names[(self - g_edicts)%MAX_ACTOR_NAMES];
+-		gi.cprintf (other, PRINT_CHAT, "%s: %s!\n", name, messages[rand()%3]);
++		gi.cprintf (other, PRINT_CHAT, "%s: %s!\n", name, messages[rand()%4]);
+ 		return;
+ 	}
+ 

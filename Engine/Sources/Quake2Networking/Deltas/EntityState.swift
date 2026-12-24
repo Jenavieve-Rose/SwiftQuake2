@@ -9,7 +9,7 @@
 ///     state.origin = SIMD3(128, 0, 24)
 /// }
 /// ```
-public struct EntityState: Sendable, Hashable {
+public struct EntityState: Sendable, Hashable, Codable {
     /// Which entity it is.
     public var number: EntityNumber
 
@@ -68,7 +68,7 @@ public struct EntityState: Sendable, Hashable {
 /// ```swift
 /// state.event = .footstep
 /// ```
-public struct EntityEvent: RawRepresentable, Sendable, Hashable {
+public struct EntityEvent: RawRepresentable, Sendable, Hashable, Codable {
     /// The event as id's number.
     ///
     /// One without a name does nothing.

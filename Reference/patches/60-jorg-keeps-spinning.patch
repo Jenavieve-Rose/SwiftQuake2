@@ -1,0 +1,36 @@
+Any hit silences the turning guns of Jorg, although he goes on firing when he doesn't show the pain. The sound now ends
+only when he begins to show it.
+
+--- a/game/m_boss31.c
++++ b/game/m_boss31.c
+@@ -418,8 +418,6 @@
+ 
+ 	if (self->health < (self->max_health / 2))
+ 			self->s.skinnum = 1;
+-	
+-	self->s.sound = 0;
+ 
+ 	if (level.time < self->pain_debounce_time)
+ 			return;
+@@ -455,11 +453,13 @@
+ 	if (damage <= 50)
+ 	{
+ 		gi.sound (self, CHAN_VOICE, sound_pain1, 1, ATTN_NORM,0);
++		self->s.sound = 0;
+ 		self->monsterinfo.currentmove = &jorg_move_pain1;
+ 	}
+ 	else if (damage <= 100)
+ 	{
+ 		gi.sound (self, CHAN_VOICE, sound_pain2, 1, ATTN_NORM,0);
++		self->s.sound = 0;
+ 		self->monsterinfo.currentmove = &jorg_move_pain2;
+ 	}
+ 	else
+@@ -467,6 +467,7 @@
+ 		if (random() <= 0.3)
+ 		{
+ 			gi.sound (self, CHAN_VOICE, sound_pain3, 1, ATTN_NORM,0);
++			self->s.sound = 0;
+ 			self->monsterinfo.currentmove = &jorg_move_pain3;
+ 		}
+ 	}

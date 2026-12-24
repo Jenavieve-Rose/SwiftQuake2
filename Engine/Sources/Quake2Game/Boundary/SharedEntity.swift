@@ -87,7 +87,7 @@ public struct SharedEntity: Sendable {
 /// ```swift
 /// world[door].solidity = .brushModel
 /// ```
-public enum Solidity: Int32, Sendable {
+public enum Solidity: Int32, Sendable, Codable {
     /// Nothing: other things pass through (`SOLID_NOT`).
     case none
 
@@ -106,7 +106,7 @@ public enum Solidity: Int32, Sendable {
 /// ```swift
 /// world[corpse].flags.insert(.deadMonster)
 /// ```
-public struct ServerFlags: OptionSet, Sendable, Hashable {
+public struct ServerFlags: OptionSet, Sendable, Hashable, Codable {
     /// The flags as id's number.
     public let rawValue: Int32
 

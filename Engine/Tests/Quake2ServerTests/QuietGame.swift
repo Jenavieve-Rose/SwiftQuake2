@@ -13,7 +13,7 @@ import Quake2Networking
 /// ```swift
 /// #expect(room.server.game?.beginCount == 1)
 /// ```
-struct QuietGame: GameModule {
+struct QuietGame: UnsavedGame {
     /// How often a player has entered a map.
     var beginCount = 0
 

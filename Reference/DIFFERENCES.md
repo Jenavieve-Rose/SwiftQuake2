@@ -52,6 +52,22 @@ Each is a diff in `patches`, applied to a copy. id's folders are never changed, 
 | `42-nearest-two-starts` | Bug B-8.11: the second nearest start was forgotten | Both of the nearest are left out |
 | `43-grenade-below-zero` | Bug B-8.12: a count of -1 | It stops at 0 |
 | `44-scores-at-death` | Bug B-8.14: death closed an open scoreboard | Death always shows it |
+| `45-attack-without-an-enemy` | Bug B-9.2: monsters that aim at an enemy who is gone | They skip the attack, and the program goes on |
+| `46-prisoner-without-an-attack` | Bug B-9.1: a prisoner who is told to attack | He does nothing, and the program goes on |
+| `47-monster-removed-by-its-step` | Bug B-9.3: a monster that dies by its own step | Its functions stop there |
+| `48-turret-driver-without-a-turret` | Bug B-9.4: a driver without a turret, and an actor's corner touched by somebody without a goal | The driver is left out, and the program goes on |
+| `49-diagonal-of-a-chase` | Bug B-9.7: 215 degrees for 225 | Monsters go straight in all four diagonals |
+| `50-reach-of-a-floater` | Bug B-9.5: sparks without a reach | They hurt within 80 units and in sight |
+| `51-full-health-of-a-soldier` | Bug B-9.8: a full health of 0 | Wounded soldiers show it |
+| `52-four-slips-of-the-makron` | Bug B-9.9: how the Makron flinches, walks, fires and is named | As id meant it |
+| `53-fourth-line-of-an-actor` | Bug B-9.10: a line that is never said | All four are |
+| `54-corpses-that-think` | Bugs B-9.12 and B-9.13: dead infantry, mutants and hovers | They lie still, and flies don't keep a medic away |
+| `55-medic-who-breaks-off` | Bug B-9.14: a body that stays with a medic who has turned away | It is free again |
+| `56-no-room-to-revive` | Bug B-9.15: revived inside somebody else | The medic leaves the body, for 5 seconds at least |
+| `57-keys-left-for-later` | Bug B-9.17: the keys of the map's last entity | None |
+| `58-shot-of-a-player-who-left` | Bug B-9.26: a killer without a class name | The program goes on |
+| `59-eyes-of-another-monster` | Bug B-9.22: one variable for whether a monster sees its enemy | A monster that follows a sound doesn't act by what another saw |
+| `60-jorg-keeps-spinning` | Bug B-9.27: any hit silences Jorg's guns | Only one that he feels does |
 
 ## Differences without a patch
 
@@ -69,7 +85,9 @@ Each is a diff in `patches`, applied to a copy. id's folders are never changed, 
 | `refkeys` runs id's `keys.c` with a stand-in for the rest of the client, which only writes down what it is asked to do | The real client needs a window and a renderer | None on the keys. What the client then does isn't shown |
 | `refassets` runs the loaders of both renderers without a window, with a stand-in for OpenGL's headers | The sky pictures' loader is only in `ref_gl` | None on what the loaders read. What OpenGL then does isn't shown |
 | `refgame` sets off, touches, hits and picks up things with a scripted player (`game_script.c`), and writes down what the game library knows (`game_state.c`) | So that the world could be compared before the players' own code was ported, in Phase 7 | None on what the game then does |
-| `refplay base1`, `frags` and the five others play id's own game with scripted clients and a scripted operator (`play_script.c`), without monsters until Phase 9 | A capture has to be the same every time | None on what the game then does. The operator moves players about, so that they meet more of the game |
+| `refplay base1`, `frags` and the five others play id's own game with scripted clients and a scripted operator (`play_script.c`), without monsters, as they were recorded before Phase 9 | A capture has to be the same every time | None on what the game then does. The operator moves players about, so that they meet more of the game |
+| `refplay arena`, `brawl`, `tour` and the five hunts play id's game with its monsters, and an operator who brings the player to them, hurts them and sets them off (`hunt_script.c`) | A capture has to be the same every time | None on what the game then does. Each round of a battle has a process of its own |
+| A capture compares the last monster to see a player only while the game can still read it | id's pointer stays behind, and may point at a place that somebody else has since | None: the game doesn't look at it either |
 | `refplay` writes in a temporary folder of its own | `gamemap` loads the levels that an earlier run left in the game's folder | None: each run begins without saved levels |
 | `refcollision` calls the collision and movement code without a server or a client, and puts doors and monsters into the player's way as `cl_pred.c` does | Only so can the queries be seeded | None on what the functions answer |
 | `refcollision` doesn't ask whether a box in a single leaf can be seen by its node | id's code would then look at leaf 0. The server asks only about a box in many leafs | None: the game never asks |

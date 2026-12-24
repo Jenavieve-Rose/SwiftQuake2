@@ -116,6 +116,12 @@ public protocol GameRules: Sendable {
         engine: inout some GameEngine
     ) throws(EngineError)
 
+    /// Returns how a monster behaves that the pack brings.
+    ///
+    /// - Parameter kind: Which monster, a number that the pack gave it.
+    /// - Returns: The type with its functions, or `nil` if there is no such monster.
+    func monster(_ kind: AddedAction) -> (any Monster.Type)?
+
     /// Lets an entity die.
     ///
     /// - Parameters:

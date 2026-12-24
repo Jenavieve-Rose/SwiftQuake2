@@ -94,6 +94,14 @@ enum ServerVariables {
         VariableReference("public", default: "0"),
     ]
 
+    /// The settings that a saved game keeps: those that only a new game takes over (`SV_WriteServerFile`).
+    ///
+    /// id's file held every variable of that kind, and set whatever it found when it was read (bug B-9.19). The game's
+    /// folder isn't among them, since a saved game lies in it.
+    static let savedNames = [
+        "skill", "deathmatch", "coop", "maxclients", "maxentities", "cheats", "sv_airaccelerate",
+    ]
+
     /// Creates the variables in id's order, which is that of the server's info string.
     ///
     /// - Parameter variables: The console's variables.

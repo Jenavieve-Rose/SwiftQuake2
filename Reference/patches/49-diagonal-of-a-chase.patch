@@ -1,0 +1,14 @@
+Of the four diagonals that a monster tries on its way to its goal, the one to the southwest is typed as 215 degrees
+instead of 225.
+
+--- a/game/m_move.c
++++ b/game/m_move.c
+@@ -434,7 +434,7 @@
+ 		if (d[1] == 0)
+ 			tdir = d[2] == 90 ? 45 : 315;
+ 		else
+-			tdir = d[2] == 90 ? 135 : 215;
++			tdir = d[2] == 90 ? 135 : 225;
+ 			
+ 		if (tdir != turnaround && SV_StepDirection(actor, tdir, dist))
+ 			return;

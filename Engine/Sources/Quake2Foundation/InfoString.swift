@@ -204,3 +204,26 @@ public enum InfoStringError: Error, Hashable, Sendable {
         }
     }
 }
+
+extension InfoString: Codable {
+    /// Reads an info string from a saved game, where it is one text.
+    ///
+    /// - Parameter decoder: Where it comes from.
+    /// - Throws: `DecodingError` if the text is longer than id's buffer, or holds what players can't send.
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        self.init(text: try container.decode(String.self))
+        guard bytes.count < Self.maximumLength, isValid else {
+            throw DecodingError.dataCorruptedError(in: container, debugDescription: "bad info string")
+        }
+    }
+
+    /// Writes the info string to a saved game, as one text.
+    ///
+    /// - Parameter encoder: Where it goes.
+    /// - Throws: `EncodingError` if it can't be written.
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(text)
+    }
+}

@@ -7,7 +7,7 @@
 /// ```swift
 /// world[item].touch = .item
 /// ```
-public enum TouchAction: Sendable, Hashable {
+public enum TouchAction: Sendable, Hashable, Codable {
     /// A platform goes up with a player (`Touch_Plat_Center`).
     case platformTrigger
 
@@ -80,6 +80,9 @@ public enum TouchAction: Sendable, Hashable {
     /// An actor goes on to its next place (`target_actor_touch`).
     case actorCorner
 
+    /// A mutant that jumps at its enemy (`mutant_jump_touch`).
+    case mutantJump
+
     /// An action that a mission pack brings.
     case added(AddedAction)
 }
@@ -89,7 +92,7 @@ public enum TouchAction: Sendable, Hashable {
 /// ```swift
 /// world[door].use = .door
 /// ```
-public enum UseAction: Sendable, Hashable {
+public enum UseAction: Sendable, Hashable, Codable {
     /// A platform becomes an ordinary one (`Use_Plat`).
     case platform
 
@@ -222,6 +225,18 @@ public enum UseAction: Sendable, Hashable {
     /// A clock starts (`func_clock_use`).
     case clock
 
+    /// A monster gets angry at the player who set it off (`monster_use`).
+    case monster
+
+    /// A hidden monster appears (`monster_triggered_spawn_use`).
+    case monsterAppear
+
+    /// An actor begins its path (`actor_use`).
+    case actor
+
+    /// The Makron that stands out of reach goes away (`Use_Boss3`).
+    case bossStand
+
     /// An action that a mission pack brings.
     case added(AddedAction)
 }
@@ -231,7 +246,7 @@ public enum UseAction: Sendable, Hashable {
 /// ```swift
 /// world[door].blocked = .door
 /// ```
-public enum BlockedAction: Sendable, Hashable {
+public enum BlockedAction: Sendable, Hashable, Codable {
     /// A platform turns back (`plat_blocked`).
     case platform
 
@@ -259,7 +274,7 @@ public enum BlockedAction: Sendable, Hashable {
 /// ```swift
 /// world[door].mover.ending = .doorAtTop
 /// ```
-public enum MoveEnding: Sendable, Hashable {
+public enum MoveEnding: Sendable, Hashable, Codable {
     /// A platform is up (`plat_hit_top`).
     case platformAtTop
 

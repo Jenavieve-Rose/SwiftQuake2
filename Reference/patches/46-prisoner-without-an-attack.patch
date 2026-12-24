@@ -1,0 +1,18 @@
+A monster that has neither an attack nor a blow is told to attack when its enemy is within 80 units, and the game calls
+a function that isn't there. A prisoner who holds ground gets there as soon as something makes him angry, and the game
+ends. He now does nothing.
+
+--- a/game/g_ai.c
++++ b/game/g_ai.c
+@@ -636,8 +636,10 @@
+ 			return false;
+ 		if (self->monsterinfo.melee)
+ 			self->monsterinfo.attack_state = AS_MELEE;
++		else if (self->monsterinfo.attack)
++			self->monsterinfo.attack_state = AS_MISSILE;
+ 		else
+-			self->monsterinfo.attack_state = AS_MISSILE;
++			return false;
+ 		return true;
+ 	}
+ 	

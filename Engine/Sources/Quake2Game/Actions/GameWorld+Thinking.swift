@@ -28,6 +28,9 @@ extension GameWorld {
             .buttonReturn, .doorGoDown, .doorMatchSpeeds, .doorSpawnTrigger, .trainFind, .trainNext, .elevatorFind,
             .timerFire, .secretDoorSlide, .secretDoorReturn, .secretDoorClose, .turretStart, .turretAim:
             try thinkAsMover(number, action, in: &engine)
+        case .monster, .monsterStart, .monsterAppear, .fliesArrive, .fliesLeave, .driverStart, .driver, .bossExplode,
+            .icarusFall, .makronTorso, .makronAppear, .bossStand:
+            try thinkAsMonster(number, action, in: &engine)
         case .triggerReady: self[number].nextThink = 0
         case .explosionExplode: try fireExplosion(number, in: &engine)
         case .crossLevelCheck: try checkCrossLevel(number, in: &engine)
@@ -45,6 +48,33 @@ extension GameWorld {
         case .gibSettle, .viewThing, .objectRelease, .barrelExplode, .animate, .commanderBodyFall, .commanderBodyDrop,
             .satelliteDishTurn, .clockCount, .bombTilt, .nameStart, .addStarts:
             try thinkAsScenery(number, action, in: &engine)
+        }
+    }
+
+    /// Lets a monster, or what is left of one, do what it does next.
+    ///
+    /// - Parameters:
+    ///   - number: The monster.
+    ///   - action: What it does.
+    ///   - engine: What the game can ask of the server.
+    /// - Throws: `EngineError` if the level can't go on.
+    private mutating func thinkAsMonster(
+        _ number: EntityNumber, _ action: ThinkAction, in engine: inout some GameEngine
+    ) throws(EngineError) {
+        switch action {
+        case .monster: try thinkAsMonster(number, in: &engine)
+        case .monsterStart(let motion): try startMonster(number, motion, in: &engine)
+        case .monsterAppear: try showHiddenMonster(number, in: &engine)
+        case .fliesArrive: bringFlies(to: number, in: &engine)
+        case .fliesLeave: sendFliesAway(from: number, in: &engine)
+        case .driverStart: seatDriver(number, in: &engine)
+        case .driver: try aim(asDriver: number, in: &engine)
+        case .bossExplode: try explodeBoss(number, in: &engine)
+        case .icarusFall: Icarus.fall(number, world: &self, engine: &engine)
+        case .makronTorso: Makron.twitchTorso(number, world: &self, engine: &engine)
+        case .makronAppear: try Makron.appear(number, world: &self, engine: &engine)
+        case .bossStand: showNextStance(of: number, in: &engine)
+        default: assertionFailure("\(action) has no handler")
         }
     }
 
@@ -80,8 +110,8 @@ extension GameWorld {
         case .secretDoorReturn:
             try startMove(of: number, to: self[number].firstPosition, then: .secretDoorHalfway, in: &engine)
         case .secretDoorClose: try startMove(of: number, to: .zero, then: .secretDoorClosed, in: &engine)
-        case .turretStart: startTurret(number, in: &engine)
-        case .turretAim: aimTurret(number, in: &engine)
+        case .turretStart: try startTurret(number, in: &engine)
+        case .turretAim: try aimTurret(number, in: &engine)
         default: assertionFailure("\(action) has no handler")
         }
     }

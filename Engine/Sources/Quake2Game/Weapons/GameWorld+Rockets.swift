@@ -37,7 +37,7 @@ extension GameWorld {
         self[rocket].damageRadius = radius
         engine[rocket].state.sound = engine.soundIndex(named: "weapons/rockfly.wav")
         self[rocket].className = "rocket"
-        letMonsterDodge(shotOf: number, in: engine)
+        try letMonsterDodge(shotOf: number, from: start, along: direction, speed: speed, in: &engine)
         engine.link(rocket)
     }
 

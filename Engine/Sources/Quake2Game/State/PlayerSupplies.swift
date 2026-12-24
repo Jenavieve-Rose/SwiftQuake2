@@ -6,7 +6,7 @@
 /// ```swift
 /// limits.raise(to: AmmunitionLimits(bullets: 250, shells: 150, cells: 250, slugs: 75))
 /// ```
-public struct AmmunitionLimits: Sendable, Hashable {
+public struct AmmunitionLimits: Sendable, Hashable, Codable {
     /// The most bullets.
     public var bullets: Int32
 
@@ -64,7 +64,7 @@ public struct AmmunitionLimits: Sendable, Hashable {
 /// ```swift
 /// world[player: number]?.harm.blood += 10
 /// ```
-public struct FrameHarm: Sendable, Hashable {
+public struct FrameHarm: Sendable, Hashable, Codable {
     /// What the armour took (`damage_armor`).
     public var armor: Int32 = 0
 
@@ -89,7 +89,7 @@ public struct FrameHarm: Sendable, Hashable {
 /// ```swift
 /// let shells = world.items.index(named: "Shells")
 /// ```
-public struct ItemIndex: RawRepresentable, Sendable, Hashable {
+public struct ItemIndex: RawRepresentable, Sendable, Hashable, Codable {
     /// The place, where 0 is no item.
     public let rawValue: UInt8
 

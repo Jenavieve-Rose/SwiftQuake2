@@ -40,14 +40,18 @@ extension GameEngine {
         send(.centerPrint(text), toPlayer: player, isReliable: true)
     }
 
-    /// Plays a sound file on an entity's free channel (`gi.sound` with `CHAN_AUTO`).
+    /// Plays a sound file as an entity's (`gi.sound`).
     ///
     /// - Parameters:
     ///   - name: The file in the folder `sound`.
     ///   - entity: The entity.
     ///   - channel: Which of the entity's sounds it replaces.
-    mutating func play(_ name: String, of entity: EntityNumber, on channel: SoundChannel = .automatic) {
-        play(SoundRequest(soundIndex(named: name), of: entity, on: channel))
+    ///   - attenuation: How fast it fades with the distance: 1 as usual, 2 for monsters that have nothing to do, 0 to
+    ///     be heard everywhere.
+    mutating func play(
+        _ name: String, of entity: EntityNumber, on channel: SoundChannel = .automatic, attenuation: Float = 1
+    ) {
+        play(SoundRequest(soundIndex(named: name), of: entity, on: channel, attenuation: attenuation))
     }
 
     /// Copies an entity's place in the map and links it there.

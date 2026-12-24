@@ -187,7 +187,7 @@ struct PlayedRun {
         if kind == .wet, generator.number(below: 40) == 0 { drownSomeone(on: server, using: &generator) }
         if kind == .guests, step == 600 { try await server.run(.gameMap, CommandLine("gamemap \"jail3$security\"")) }
         if kind != .chat, generator.number(below: kind == .together ? 8 : 30) == 0 {
-            moveSomeone(on: server, using: &generator)
+            Self.moveSomeone(of: players, on: server, using: &generator)
         }
         guard kind == .alone else { return }
         // A player alone who dies loads a saved game, which comes in Phase 9, so the operator begins the map again.

@@ -180,6 +180,16 @@ public struct ServerEngine: GameEngine, Sendable {
     /// - Returns: `true` if it is.
     public func isLinked(_ number: EntityNumber) -> Bool { world.isLinked(number) }
 
+    /// The entities that others can touch or notice, in the order in which a search finds them.
+    ///
+    /// - Complexity: O(*n*), where *n* is the number of such entities.
+    public var linkOrder: [EntityNumber] { world.linkOrder }
+
+    /// Puts entities of a saved game into the world as they were, in place of all that are there.
+    ///
+    /// - Parameter order: The entities, as ``linkOrder`` gave them.
+    public mutating func restoreLinks(_ order: [EntityNumber]) { world.restoreLinks(order) }
+
     /// Gives an entity a model; one of the map's own, such as `*3`, also gives it its box and links it (`setmodel`).
     ///
     /// - Parameters:

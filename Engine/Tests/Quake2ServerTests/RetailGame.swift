@@ -5,10 +5,10 @@ import Quake2Collision
 import Quake2Commands
 import Quake2FileSystem
 import Quake2Foundation
-import Quake2Game
 import Quake2Networking
 import Quake2TestSupport
 
+@testable import Quake2Game
 @testable import Quake2Server
 
 /// A new game on one of id's maps, whose every frame can be compared with the reference's.
@@ -42,13 +42,18 @@ final class RetailGame {
     ///   - mode: The skill of a game for one, 3 for a co-operative game or 4 for a deathmatch.
     ///   - rules: The value of `dmflags`, or `nil` for the server's own.
     ///   - text: The text that stands for the map's own, or `nil`.
+    ///   - hasMonsters: Whether the map has its monsters.
     /// - Throws: An error if the map doesn't start.
-    init(_ map: String, mode: Int, rules: Int? = nil, text: String? = nil) async throws {
+    init(
+        _ map: String, mode: Int, rules: Int? = nil, text: String? = nil, hasMonsters: Bool = false
+    ) async throws {
         folder = try TemporaryFolder()
         try folder.write("", to: "readme.txt")
         let stage = try RetailData.installed.get().staged()
         let files = try GameFileSystem(GameFolders(data: stage.url, writeRoot: folder.url))
-        server = GameServer(files: files, transport: ScriptedTransport()) { OwnTextGame(text: text) }
+        server = GameServer(files: files, transport: ScriptedTransport()) {
+            OwnTextGame(text: text, hasMonsters: hasMonsters)
+        }
         var settings = [
             "deathmatch": mode == 4 ? "1" : "0", "coop": mode == 3 ? "1" : "0", "skill": mode < 3 ? "\(mode)" : "1",
             "maxclients": mode < 3 ? "1" : "4", "sv_audiblesounds": "0",
@@ -126,6 +131,16 @@ struct OwnTextGame: GameModule {
     /// The text that stands for the map's own, or `nil`.
     let text: String?
 
+    /// Creates the game.
+    ///
+    /// - Parameters:
+    ///   - text: The text that stands for each map's own, or `nil`.
+    ///   - hasMonsters: Whether maps have their monsters.
+    init(text: String?, hasMonsters: Bool = true) {
+        self.text = text
+        base.world.hasMonsters = hasMonsters
+    }
+
     mutating func start(in engine: inout some GameEngine) throws(EngineError) { try base.start(in: &engine) }
 
     mutating func shutDown(in engine: inout some GameEngine) { base.shutDown(in: &engine) }
@@ -170,5 +185,25 @@ struct OwnTextGame: GameModule {
 
     mutating func runServerCommand(in engine: inout some GameEngine) throws(EngineError) {
         try base.runServerCommand(in: &engine)
+    }
+
+    mutating func savedSession(isAutosave: Bool, in engine: inout some GameEngine) -> SavedSession {
+        base.savedSession(isAutosave: isAutosave, in: &engine)
+    }
+
+    func savedLevel(in engine: inout some GameEngine) -> SavedLevel { base.savedLevel(in: &engine) }
+
+    func accepts(_ session: SavedSession, playerCount: Int) -> Bool {
+        base.accepts(session, playerCount: playerCount)
+    }
+
+    func accepts(_ level: SavedLevel, with session: SavedSession?) -> Bool { base.accepts(level, with: session) }
+
+    mutating func restore(_ session: SavedSession, in engine: inout some GameEngine) {
+        base.restore(session, in: &engine)
+    }
+
+    mutating func restore(_ level: SavedLevel, isReturn: Bool, in engine: inout some GameEngine) {
+        base.restore(level, isReturn: isReturn, in: &engine)
     }
 }

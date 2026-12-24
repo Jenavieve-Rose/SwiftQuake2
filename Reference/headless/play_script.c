@@ -9,6 +9,7 @@
 #undef false
 
 #include "../server/server.h"
+#include "game_script.h"
 #include "play_script.h"
 #include "reference.h"
 #include "seeded_digest.h"
@@ -41,9 +42,23 @@ static const char *const said[] = {
     "say a long text that goes on and on, far beyond what fits into one line of the screen, so that the game has to cut it off somewhere after a hundred and fifty characters, which is here",
 };
 
+char *own_entities;
+const struct game_script *play_functions;
+static void (*spawn_entities)(char *map, char *text, char *spawn_point);
+
+static void spawn_own_entities(char *map, char *text, char *spawn_point)
+{
+    spawn_entities(map, own_entities ? own_entities : text, spawn_point);
+}
+
 void find_played_game(void *functions)
 {
+    game_export_t *game = functions;
+
     find_state();
+    play_functions = dlsym(reference_game_library, "reference_game_script");
+    spawn_entities = game->SpawnEntities;
+    game->SpawnEntities = spawn_own_entities;
     *(unsigned *)dlsym(reference_game_library, "reference_game_rand_state") = 1;
     *reference_game_calls = 0;
 }
@@ -76,6 +91,8 @@ const char *draw_command(int kind, int number, int step)
 {
     int choice, chance = kind == PLAY_CHAT ? 6 : 10;
 
+    if (kind >= PLAY_HUNT)
+        return draw_hunter_command(kind, step);
     if (kind == PLAY_ARMOURY) {
         int round = step / ROUND, moment = step % ROUND;
 
@@ -156,6 +173,17 @@ static edict_t *nearest_player(const edict_t *self)
 
 static short turn(double radians) { return (short)(int)(radians * (32768 / M_PI)); }
 
+void aim_at(const float *point, usercmd_t *next)
+{
+    edict_t *self = EDICT_NUM(1);
+    double x = (double)point[0] - self->s.origin[0];
+    double y = (double)point[1] - self->s.origin[1];
+    double z = (double)point[2] - self->s.origin[2];
+
+    next->angles[PITCH] = turn(-atan2(z, sqrt(x * x + y * y))) - self->client->ps.pmove.delta_angles[PITCH];
+    next->angles[YAW] = turn(atan2(y, x)) - self->client->ps.pmove.delta_angles[YAW];
+}
+
 /* Turns the movement to the nearest player. */
 static void aim(int number, usercmd_t *next)
 {
@@ -178,6 +206,10 @@ static void aim(int number, usercmd_t *next)
 
 void draw_move(int kind, int number, int step, play_habit_t *habit, usercmd_t *next)
 {
+    if (kind >= PLAY_HUNT) {
+        draw_hunter_move(kind, step, habit, next);
+        return;
+    }
     if (kind == PLAY_ARMOURY) {
         int round = step / ROUND, moment = step % ROUND;
 
@@ -225,8 +257,8 @@ void draw_move(int kind, int number, int step, play_habit_t *habit, usercmd_t *n
 
 /* ---- The operator ---- */
 
-/* Puts a player into the middle of any entity, whose triggers, items and doors then work. */
-static void move_someone(void)
+/* Whose triggers, items and doors then work. */
+void move_someone(void)
 {
     int slot = number_below((int)maxclients->value), entity = 1 + number_below(ge->num_edicts - 1), axis;
     edict_t *player = EDICT_NUM(slot + 1), *place = EDICT_NUM(entity);
@@ -319,6 +351,10 @@ void operate_game(int kind, int step, const char *map)
 {
     static int dead_steps;
 
+    if (kind >= PLAY_HUNT) {
+        operate_hunt(kind, step, map);
+        return;
+    }
     if (step == 1) {
         dead_steps = 0;
         if (kind == PLAY_ARMOURY)

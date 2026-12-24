@@ -43,12 +43,21 @@ extension PlayedRun {
                 if distance < nearest?.distance ?? .infinity { nearest = (engine[other].state.origin, distance) }
             }
             guard let nearest, let offsets = engine[player: player]?.state.movement.angleOffsets else { continue }
-            let away = SIMD3<Double>(nearest.origin) - SIMD3<Double>(origin)
-            let pitch = Self.turn(-atan2(away.z, (away.x * away.x + away.y * away.y).squareRoot()))
-            let yaw = Self.turn(atan2(away.y, away.x))
-            aims[client] = SIMD2(pitch &- offsets.x, yaw &- offsets.y)
+            aims[client] = Self.angles(from: origin, to: nearest.origin) &- SIMD2(offsets.x, offsets.y)
         }
         return aims
+    }
+
+    /// Returns the angles that turn a player to a point (`aim_at`), before the server's own turns are taken off.
+    ///
+    /// - Parameters:
+    ///   - origin: Where the player is.
+    ///   - point: The point.
+    /// - Returns: How far up and how far left the player turns.
+    static func angles(from origin: SIMD3<Float>, to point: SIMD3<Float>) -> SIMD2<Int16> {
+        let away = SIMD3<Double>(point) - SIMD3<Double>(origin)
+        return SIMD2(
+            turn(-atan2(away.z, (away.x * away.x + away.y * away.y).squareRoot())), turn(atan2(away.y, away.x)))
     }
 
     /// Returns an angle as a client sends it.
@@ -62,9 +71,12 @@ extension PlayedRun {
     /// Puts a player into the middle of any entity, whose triggers, items and doors then work (`move_someone`).
     ///
     /// - Parameters:
+    ///   - players: How many players there are.
     ///   - server: The server.
     ///   - generator: The source of the numbers.
-    func moveSomeone(on server: GameServer<BaseGame>, using generator: inout SeededGenerator) {
+    static func moveSomeone(
+        of players: Int, on server: GameServer<some GameModule>, using generator: inout SeededGenerator
+    ) {
         let slot = generator.number(below: players)
         let index = 1 + generator.number(below: server.engine.entityCount - 1)
         guard server.engine.clients[slot].phase == .spawned, let player = EntityNumber(slot + 1),

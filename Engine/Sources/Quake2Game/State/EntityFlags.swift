@@ -6,7 +6,7 @@
 /// ```swift
 /// world[gib].flags.insert(.ignoresKnockback)
 /// ```
-public struct EntityFlags: OptionSet, Sendable, Hashable {
+public struct EntityFlags: OptionSet, Sendable, Hashable, Codable {
     /// The flags as id's number.
     public let rawValue: UInt32
 
@@ -65,7 +65,7 @@ public struct EntityFlags: OptionSet, Sendable, Hashable {
 /// ```swift
 /// world[gib].movement = .toss
 /// ```
-public enum MovementKind: Int32, Sendable {
+public enum MovementKind: Int32, Sendable, Codable {
     /// It never moves (`MOVETYPE_NONE`).
     case none
 
@@ -102,7 +102,7 @@ public enum MovementKind: Int32, Sendable {
 /// ```swift
 /// guard world[target].vulnerability != .none else { return }
 /// ```
-public enum Vulnerability: Int32, Sendable {
+public enum Vulnerability: Int32, Sendable, Codable {
     /// They don't (`DAMAGE_NO`).
     case none
 
@@ -118,7 +118,7 @@ public enum Vulnerability: Int32, Sendable {
 /// ```swift
 /// world[body].life = .dead
 /// ```
-public enum LifeState: Int32, Sendable {
+public enum LifeState: Int32, Sendable, Codable {
     /// It is alive (`DEAD_NO`).
     case alive
 

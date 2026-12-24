@@ -62,7 +62,7 @@ struct ScriptedClient {
     private var commands = [UserCommand](repeating: UserCommand(), count: 3)
 
     /// What a player of id's own game goes on doing.
-    private var habit = PlayerHabit()
+    private(set) var habit = PlayerHabit()
 
     /// The packets that have come.
     var inbox: [Arrival] = []

@@ -64,12 +64,22 @@ extension GameWorld {
 
     /// Ends the level: shows the players the result, or goes on to the next level at once (`BeginIntermission`).
     ///
+    /// The name comes from the map's file and goes into a console command, so one that would run more than that command is
+    /// refused (bug B-9.24).
+    ///
     /// - Parameters:
     ///   - map: The next map. A `*` in it begins a new unit.
     ///   - engine: What the game can ask of the server.
     /// - Throws: `EngineError` if the level can't go on.
     mutating func beginIntermission(to map: String, in engine: inout some GameEngine) throws(EngineError) {
         guard level.intermissionStart == 0 else { return }
+        var map = map
+        if !map.isMapCommand {
+            engine.log("The name of the next map is refused, because it could run commands.\n")
+            // A deathmatch has to end all the same, and begins again where it is.
+            guard engine.isDeathmatch else { return }
+            map = level.mapName
+        }
         session.isAutosaved = false
         try reviveDeadPlayers(in: &engine)
         level.intermissionStart = level.time

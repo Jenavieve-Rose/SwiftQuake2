@@ -1,0 +1,46 @@
+The Makron: an "else" belongs to the wrong "if", so hits above 150 never make him flinch, and those from 111 to 150 get
+a second chance; he walks with the steps of his run; each shot of his blaster is announced as the first; and he has no
+class name, so the monsters that he hits by accident turn on him.
+
+--- a/game/m_boss32.c
++++ b/game/m_boss32.c
+@@ -199,7 +199,7 @@
+ 	ai_walk, 6,	NULL,
+ 	ai_walk, 12,	NULL
+ };
+-mmove_t	makron_move_walk = {FRAME_walk204, FRAME_walk213, makron_frames_run, NULL};
++mmove_t	makron_move_walk = {FRAME_walk204, FRAME_walk213, makron_frames_walk, NULL};
+ 
+ void makron_walk (edict_t *self)
+ {
+@@ -557,7 +557,7 @@
+ 
+ 	AngleVectors (dir, forward, NULL, NULL);
+ 
+-	monster_fire_blaster (self, start, forward, 15, 1000, MZ2_MAKRON_BLASTER_1, EF_BLASTER);
++	monster_fire_blaster (self, start, forward, 15, 1000, flash_number, EF_BLASTER);
+ }	
+ 
+ 
+@@ -593,11 +593,13 @@
+ 	else
+ 	{
+ 		if (damage <= 150)
++		{
+ 			if (random() <= 0.45)
+ 			{
+ 				gi.sound (self, CHAN_VOICE, sound_pain6, 1, ATTN_NONE,0);
+ 				self->monsterinfo.currentmove = &makron_move_pain6;
+ 			}
++		}
+ 		else
+ 			if (random() <= 0.35)
+ 			{
+@@ -915,6 +917,7 @@
+ 	edict_t	*ent;
+ 
+ 	ent = G_Spawn ();
++	ent->classname = "monster_makron";
+ 	ent->nextthink = level.time + 0.8;
+ 	ent->think = MakronSpawn;
+ 	ent->target = self->target;

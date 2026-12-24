@@ -1,0 +1,80 @@
+A turret's driver reads the turret that it names, its team, and later the turret that it had, without a look at whether
+there is one. A driver who has no turret is now left out, with a message, and one whose turret was removed sits idle.
+He never walks, so he has no place to fight from either. An actor who comes to the end of his way in the middle of a
+fight reads the next place on it, which may not be there.
+
+--- a/game/g_turret.c
++++ b/game/g_turret.c
+@@ -279,18 +279,22 @@
+ {
+ 	edict_t	*ent;
+ 
+-	// level the gun
+-	self->target_ent->move_angles[0] = 0;
+-
+ 	// remove the driver from the end of them team chain
+-	for (ent = self->target_ent->teammaster; ent->teamchain != self; ent = ent->teamchain)
++	for (ent = self->teammaster; ent && ent->teamchain != self; ent = ent->teamchain)
+ 		;
+-	ent->teamchain = NULL;
++	if (ent)
++		ent->teamchain = NULL;
++	if (self->teammaster)
++		self->teammaster->owner = NULL;
+ 	self->teammaster = NULL;
+ 	self->flags &= ~FL_TEAMSLAVE;
+ 
+-	self->target_ent->owner = NULL;
+-	self->target_ent->teammaster->owner = NULL;
++	if (self->target_ent)
++	{
++		// level the gun
++		self->target_ent->move_angles[0] = 0;
++		self->target_ent->owner = NULL;
++	}
+ 
+ 	infantry_die (self, inflictor, attacker, damage);
+ }
+@@ -304,6 +308,9 @@
+ 	float	reaction_time;
+ 
+ 	self->nextthink = level.time + FRAMETIME;
++
++	if (!self->target_ent)
++		return;
+ 
+ 	if (self->enemy && (!self->enemy->inuse || self->enemy->health <= 0))
+ 		self->enemy = NULL;
+@@ -360,6 +367,13 @@
+ 	self->nextthink = level.time + FRAMETIME;
+ 
+ 	self->target_ent = G_PickTarget (self->target);
++	if (!self->target_ent || !self->target_ent->teammaster)
++	{
++		gi.dprintf ("%s at %s has no turret\n", self->classname, vtos(self->s.origin));
++		level.total_monsters--;
++		G_FreeEdict (self);
++		return;
++	}
+ 	self->target_ent->owner = self;
+ 	self->target_ent->teammaster->owner = self;
+ 	VectorCopy (self->target_ent->s.angles, self->s.angles);
+@@ -417,6 +431,7 @@
+ 	self->clipmask = MASK_MONSTERSOLID;
+ 	VectorCopy (self->s.origin, self->s.old_origin);
+ 	self->monsterinfo.aiflags |= AI_STAND_GROUND|AI_DUCKED;
++	self->combattarget = NULL;
+ 
+ 	if (st.item)
+ 	{
+--- a/game/m_actor.c
++++ b/game/m_actor.c
+@@ -575,7 +575,7 @@
+ 		other->monsterinfo.pausetime = level.time + 100000000;
+ 		other->monsterinfo.stand (other);
+ 	}
+-	else if (other->movetarget == other->goalentity)
++	else if (other->movetarget && other->movetarget == other->goalentity)
+ 	{
+ 		VectorSubtract (other->movetarget->s.origin, other->s.origin, v);
+ 		other->ideal_yaw = vectoyaw (v);

@@ -17,7 +17,7 @@ struct RetailGameTests {
     /// With `SWIFTQUAKE2_PART=2/4` only the second of every four maps, so that several processes can share them.
     ///
     /// - Returns: Their names, or none if there is no capture yet.
-    nonisolated private static func maps() -> [String] {
+    nonisolated static func maps() -> [String] {
         let rows = (try? Fixture(named: "reference-levels.tsv").rows) ?? []
         let names = Set(rows.map { $0[0] }).sorted()
         let part = ProcessInfo.processInfo.environment["SWIFTQUAKE2_PART"]?.split(separator: "/").compactMap { Int($0) }
@@ -26,16 +26,16 @@ struct RetailGameTests {
     }
 
     @Test("T7.1: base1 as it begins at each skill and in each mode, bit for bit")
-    func firstMap() async throws { try await compareLevels(of: "base1") }
+    func firstMap() async throws { try await RetailComparison.levels(of: "base1") }
 
     @Test("T7.1: every map as it begins, bit for bit", .tags(.long), arguments: maps())
-    func everyMap(map: String) async throws { try await compareLevels(of: map) }
+    func everyMap(map: String) async throws { try await RetailComparison.levels(of: map) }
 
     @Test("T7.2: a player uses, touches and hurts what is in base1, bit for bit")
-    func firstDeeds() async throws { try await compareDeeds(on: "base1") }
+    func firstDeeds() async throws { try await RetailComparison.deeds(on: "base1") }
 
     @Test("T7.2: a player uses, touches and hurts what is in every map, bit for bit", .tags(.long), arguments: maps())
-    func everyDeed(map: String) async throws { try await compareDeeds(on: map) }
+    func everyDeed(map: String) async throws { try await RetailComparison.deeds(on: map) }
 
     @Test("T7.2: rooms with every class and keys drawn by a seed, bit for bit", arguments: 0..<24)
     func rooms(index: Int) async throws {
@@ -49,31 +49,11 @@ struct RetailGameTests {
         let mode = try #require(Int(words[1]))
         let game = try await RetailGame("base1", mode: mode, text: String(part[end...]))
         let rows = try Fixture(named: "reference-rooms.tsv").rows.filter { $0[0] == words[0] }
-        try await compareDeeds(in: game, named: String(words[0]), seed: UInt64(0x7200 + index), with: rows)
+        try await RetailComparison.deeds(in: game, named: String(words[0]), seed: UInt64(0x7200 + index), with: rows)
     }
 
     @Test("T7.3: 1,000 frames, bit for bit", arguments: ["base1", "fact1", "jail1"])
-    func frames(map: String) async throws {
-        let rows = try Fixture(named: "reference-frames-\(map).tsv").rows
-        #expect(rows.count == 1000)
-        let game = try await RetailGame(map, mode: 1)
-        try await game.startRecording()
-        var listing = ""
-        defer { RetailGame.save(listing, as: "frames-\(map)") }
-        for (index, row) in rows.enumerated() {
-            let sent = try await game.runFrame()
-            var reader = GameStateReader(label: "\(map)/\(index + 1)", isListing: RetailGame.isListing)
-            let world = game.world
-            reader.read(world, in: game.server.engine)
-            reader.readSent(sent)
-            listing += reader.listing ?? ""
-            let columns = [
-                "\(index + 1)", "\(game.server.engine.entityCount)", "\(reader.usedCount)",
-                "\(world.random.callCount)", reader.digest.text,
-            ]
-            if !RetailGame.isListing { try #require(columns == row, "frame \(index + 1)") }
-        }
-    }
+    func frames(map: String) async throws { try await RetailComparison.frames(on: map) }
 
     @Test("T7.4: 3,000 seeded hits in each mode, bit for bit", arguments: 0..<6)
     func hits(rule: Int) async throws {
@@ -131,77 +111,4 @@ struct RetailGameTests {
 
     /// A place on the floor of that map.
     private static let floor = SIMD3<Float>(-392, 840, -104)
-
-    /// Starts a map in every mode, and compares all that the game knows.
-    ///
-    /// - Parameter map: The map's name.
-    /// - Throws: An error if the map doesn't start.
-    private func compareLevels(of map: String) async throws {
-        let rows = try Fixture(named: "reference-levels.tsv").rows.filter { $0[0] == map }
-        #expect(rows.count == 5)
-        var listing = ""
-        for (mode, row) in rows.enumerated() {
-            let game = try await RetailGame(map, mode: mode)
-            var reader = GameStateReader(label: "\(map)/\(mode)", isListing: RetailGame.isListing)
-            let world = game.world
-            reader.read(world, in: game.server.engine)
-            reader.readConfigStrings(of: game.server.engine)
-            listing += reader.listing ?? ""
-            let columns = [
-                map, "\(mode)", "\(game.server.engine.entityCount)", "\(reader.usedCount)",
-                "\(world.random.callCount)", reader.digest.text,
-            ]
-            #expect(columns == row)
-        }
-        RetailGame.save(listing, as: "levels-\(map)")
-    }
-
-    /// Compares what a player does in a map.
-    ///
-    /// - Parameter map: The map's name.
-    /// - Throws: An error if the level ends.
-    private func compareDeeds(on map: String) async throws {
-        let rows = try Fixture(named: "reference-deeds.tsv").rows.filter { $0[0] == map }
-        let game = try await RetailGame(map, mode: map.hasPrefix("q2dm") ? 4 : 1)
-        try await compareDeeds(in: game, named: map, seed: 0x7100, with: rows)
-    }
-
-    /// Puts a player into a level, who does something to three entities in each frame.
-    ///
-    /// - Parameters:
-    ///   - game: The game with the level.
-    ///   - map: The name in the capture.
-    ///   - seed: What the deeds are drawn from.
-    ///   - rows: The capture, a row for each hundred frames.
-    /// - Throws: An error if the level ends.
-    private func compareDeeds(
-        in game: RetailGame, named map: String, seed: UInt64, with rows: [[String]]
-    ) async throws {
-        #expect(rows.count == 5)
-        try game.change { world, engine in world.beginScript(at: nil, in: &engine) }
-        try await game.startRecording()
-        var generator = SeededGenerator(seed: seed)
-        var listing = ""
-        defer { RetailGame.save(listing, as: "deeds-\(map)") }
-        for row in rows {
-            let last = try #require(Int(row[1]))
-            var reader = GameStateReader(isListing: RetailGame.isListing)
-            for frame in (last - 99)...last {
-                for _ in 0..<3 {
-                    let entity = generator.number(below: game.server.engine.entityCount)
-                    let deed = try #require(ScriptedDeed(rawValue: generator.number(below: 3)))
-                    let isNear = generator.number(below: 2) == 1
-                    try game.change { world, engine in
-                        try world.perform(deed, on: entity, isNear: isNear, in: &engine)
-                    }
-                }
-                reader.label = "\(map)/\(frame)"
-                try await game.addFrame(to: &reader)
-            }
-            listing += reader.listing ?? ""
-            let slots = "\(game.server.engine.entityCount)"
-            let columns = [map, "\(last)", slots, "\(game.world.random.callCount)", reader.digest.text]
-            if !RetailGame.isListing { try #require(columns == row) }
-        }
-    }
 }

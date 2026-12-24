@@ -11,9 +11,9 @@
 /// state.origin = SIMD3(1024, -512, 193)  // 128, -64 and 24.125 units
 /// state.gravity = 800
 /// ```
-public struct MovementState: Sendable, Hashable {
+public struct MovementState: Sendable, Hashable, Codable {
     /// How the player moves (`pmtype_t`).
-    public enum Kind: UInt8, Sendable {
+    public enum Kind: UInt8, Sendable, Codable {
         /// Walks, jumps and swims.
         case normal = 0
 
@@ -36,7 +36,7 @@ public struct MovementState: Sendable, Hashable {
     }
 
     /// What else there is to know about the player (`PMF_`).
-    public struct Flags: OptionSet, Sendable, Hashable {
+    public struct Flags: OptionSet, Sendable, Hashable, Codable {
         /// The flags as id's bits.
         public let rawValue: UInt8
 

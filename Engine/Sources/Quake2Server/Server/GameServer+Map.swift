@@ -60,14 +60,21 @@ extension GameServer {
     /// - Parameters:
     ///   - text: The level, as ``MapString`` describes it. If it is too long, only a message comes (bug B-6.3).
     ///   - isAttractLoop: `true` if only this Mac may join, to watch.
+    ///   - isLoad: `true` if a saved game is loaded, whose players are there already.
     /// - Throws: `EngineError` if the level can't be played.
-    func changeLevel(to text: String, isAttractLoop: Bool) async throws(EngineError) {
+    func changeLevel(
+        to text: String, isAttractLoop: Bool, isLoad: Bool = false
+    ) async throws(EngineError) {
         let map = MapString(text)
         guard map.fits else {
             engine.log("The name of the map is too long.\n")
             return
         }
-        if engine.phase == .dead { try startNewGame() }
+        guard text.isMapCommand else {
+            engine.log("The name of the map is refused, because it could run commands.\n")
+            return
+        }
+        if engine.phase == .dead, !isLoad { try startNewGame() }
         self.isAttractLoop = isAttractLoop
         engine.variables.set("nextserver", to: map.nextLevel.map { "gamemap \"\($0)\"" } ?? "")
         if engine.variables[ServerVariables.cooperative], map.level.isEqualIgnoringASCIICase(to: "victory.pcx") {
@@ -76,7 +83,7 @@ extension GameServer {
         ask(.showLoading)
         broadcastCommand("changing\n")
         if map.phase == .playing { try await sendClientMessages() }
-        try startLevel(map.level, spawnPoint: map.spawnPoint, as: map.phase)
+        try startLevel(map.level, spawnPoint: map.spawnPoint, as: map.phase, isLoad: isLoad)
         if map.phase == .playing { ask(.deferCommands) }
         broadcastCommand("reconnect\n")
     }
@@ -110,12 +117,14 @@ extension GameServer {
             return
         }
         engine.phase = .dead
-        try await changeLevel(to: name, isAttractLoop: false)
+        wipe(SaveName.current)
+        try await runGameMapCommand(line)
     }
 
     /// Goes to the next map of a game (`SV_GameMap_f`).
     ///
-    /// Phase 9 adds the files that keep the levels already visited.
+    /// The level that the players leave is kept, so that they can come back to it. A star in front of the map starts a
+    /// new unit, and then all levels kept so far go. Once the new level runs, the server saves by itself.
     ///
     /// - Parameter line: The command.
     /// - Throws: `EngineError` if the level can't be played.
@@ -125,6 +134,13 @@ extension GameServer {
             return
         }
         engine.logForDevelopers("SV_GameMap(\(line[1]))\n")
+        if line[1].hasPrefix("*") {
+            wipe(SaveName.current)
+        } else if engine.phase == .playing {
+            keepLevelForReturn()
+        }
         try await changeLevel(to: line[1], isAttractLoop: false)
+        mapCommand = line[1]
+        autosave()
     }
 }

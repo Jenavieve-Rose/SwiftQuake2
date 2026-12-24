@@ -81,6 +81,23 @@ public struct WritableLocation: Sendable {
         }
     }
 
+    /// Returns the names of everything in a folder, in the order of the alphabet.
+    ///
+    /// - Parameter path: The folder.
+    /// - Returns: The names, or none if there is no such folder.
+    /// - Throws: ``WriteError/disk(path:reason:)`` if it can't be read, or a symbolic link is in the way.
+    public func names(in path: WritablePath) throws(WriteError) -> [String] {
+        do {
+            try FileDescriptor.open(filePath(path.components), .readOnly, options: [.directory, .noLinks]).close()
+            let place = folder.location(of: path.components).path(percentEncoded: false)
+            return try FileManager.default.contentsOfDirectory(atPath: place).sorted()
+        } catch Errno.noSuchFileOrDirectory {
+            return []
+        } catch {
+            throw failure(path, error)
+        }
+    }
+
     /// Gives a file another name, in place of any file that has it.
     ///
     /// - Parameters:

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // server_t's configstrings and their use in id's server/sv_init.c and sv_game.c.
+import Foundation
 import Quake2Foundation
 public import Quake2Networking
 
@@ -69,5 +70,34 @@ public struct ConfigStrings: Sendable, Hashable {
         let start = index.rawValue * Self.slotSize
         bytes.replaceSubrange(start..<start + new.count, with: new)
         return new.count - 1 == text.unicodeScalars.count
+    }
+}
+
+extension ConfigStrings: Codable {
+    /// Reads the texts from a saved game, where each place is a piece of data without the zeros at its end.
+    ///
+    /// - Parameter decoder: Where they come from.
+    /// - Throws: `DecodingError` if there are too few or too many places, or one is too long.
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let places = try container.decode([Data].self)
+        // The last byte of all has to be a zero, where the last text ends.
+        guard places.count == ConfigStringIndex.count, places.allSatisfy({ $0.count <= Self.slotSize }),
+            places.last?.count != Self.slotSize
+        else { throw DecodingError.dataCorruptedError(in: container, debugDescription: "bad config strings") }
+        bytes = places.flatMap { $0 + [UInt8](repeating: 0, count: Self.slotSize - $0.count) }
+    }
+
+    /// Writes the texts to a saved game.
+    ///
+    /// - Parameter encoder: Where they go.
+    /// - Throws: `EncodingError` if they can't be written.
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(
+            stride(from: 0, to: bytes.count, by: Self.slotSize).map { start in
+                let place = bytes[start..<start + Self.slotSize]
+                return Data(place[..<((place.lastIndex { $0 != 0 } ?? start - 1) + 1)])
+            })
     }
 }

@@ -184,18 +184,4 @@ extension GameWorld {
         let middle = (start + end) * 0.5
         engine.send(.temporaryEntity(bubbles), to: .withinSight(of: middle), isReliable: false)
     }
-
-    /// Lets a monster dodge a shot that takes a while to arrive (`check_dodge`).
-    ///
-    /// The monsters themselves come with Phase 9. Until then only the random number is taken, on which later ones
-    /// depend.
-    ///
-    /// - Parameters:
-    ///   - number: Who fires. Only the shots of players are dodged.
-    ///   - engine: What the game can ask of the server.
-    mutating func letMonsterDodge(shotOf number: EntityNumber, in engine: borrowing some GameEngine) {
-        // In an easy game monsters dodge only one shot of four.
-        guard isPlayer(number), engine.value(of: "skill") == 0 else { return }
-        _ = random.next()
-    }
 }

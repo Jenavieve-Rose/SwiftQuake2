@@ -106,10 +106,13 @@ extension GameWorld {
                 try kill(target, by: hit, damage: damage, in: &engine)
                 return
             }
-            // Monsters get angry here; their part comes with them in Phase 9.
-            if let action = self[target].pain, !(isPlayer && self[target].flags.contains(.godMode)) {
-                try feelPain(target, by: hit, damage: damage, action, in: &engine)
-            }
+        }
+        if isMonster {
+            try provoke(target, by: hit, damage: damage, in: &engine)
+        } else if damage != 0, let action = self[target].pain,
+            !(isPlayer && self[target].flags.contains(.godMode))
+        {
+            try feelPain(target, by: hit, damage: damage, action, in: &engine)
         }
         harm.blood = damage
         harm.knockback = hit.knockback
@@ -209,6 +212,14 @@ extension GameWorld {
         if isLivingMonster, !self[target].monster.flags.contains(.isFriend) {
             level.killedMonsterCount += 1
             if engine.isCooperative, let attacker = hit.attacker { self[player: attacker]?.visit.score += 1 }
+            // A medic doesn't revive the monsters that it has killed itself.
+            if let attacker = hit.attacker, self[attacker].className == "monster_medic" {
+                engine[target].owner = engine.reference(to: attacker)
+            }
+        }
+        if isLivingMonster, ![.push, .stop, .none].contains(self[target].movement) {
+            self[target].touch = nil
+            try leaveBehind(by: target, in: &engine)
         }
         // id's code called a function that wasn't there if something without an end was killed.
         guard let action = self[target].death else { return }

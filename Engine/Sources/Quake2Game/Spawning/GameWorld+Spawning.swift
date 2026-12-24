@@ -62,6 +62,8 @@ extension GameWorld {
             try callSpawn(number, in: &engine)
         }
         engine.log("\(leftOutCount) entities inhibited\n")
+        // What the map said about its last entity isn't meant for one that is made later (bug B-9.17).
+        spawnKeys = SpawnKeys()
         findTeams(in: &engine)
         try placeTrail(in: &engine)
     }

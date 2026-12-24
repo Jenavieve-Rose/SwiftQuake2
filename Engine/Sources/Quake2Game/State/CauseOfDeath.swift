@@ -6,7 +6,7 @@
 /// ```swift
 /// try world.hurt(target, by: .crush, amount: 10, in: &engine)
 /// ```
-public struct CauseOfDeath: RawRepresentable, Sendable, Hashable {
+public struct CauseOfDeath: RawRepresentable, Sendable, Hashable, Codable {
     /// id's number for it.
     public var rawValue: Int32
 

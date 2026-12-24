@@ -54,13 +54,31 @@ captures=$root/Reference/build/captures
 mkdir -p $captures
 checked=0
 
-# capture PHASE FIXTURE PROGRAM ARGUMENTS...: makes one capture three times and checks it. The word LIBRARY
+# Captures don't depend on each other either: this many are made and checked at a time.
+at_once=5
+checking=()
+
+# finish: waits for the oldest capture that is still being checked, and ends the script if it failed.
+finish() {
+    wait $checking[1] || { print -u2 'parity.sh: FAILED: see above'; exit 1 }
+    shift checking
+}
+
+# capture PHASE FIXTURE PROGRAM ARGUMENTS...: starts the check of one capture beside the others.
+capture() {
+    [[ -z $only_phase || $only_phase == $1 ]] || return 0
+    (( $#checking < at_once )) || finish
+    check "$@" &
+    checking+=($!)
+    (( checked += 1 ))
+}
+
+# check PHASE FIXTURE PROGRAM ARGUMENTS...: makes one capture three times and checks it. The word LIBRARY
 # in the arguments stands for the base game's library from the same build as the program, and SCRIPTED for the
 # scripted game's.
-capture() {
+check() {
     local phase=$1 fixture=$2 program=$3
     shift 3
-    [[ -z $only_phase || $only_phase == $phase ]] || return 0
     local name=$phase-${fixture:t:r} run variant
     local processes=()
     # The three runs don't depend on each other, so they go side by side.
@@ -91,7 +109,6 @@ capture() {
         cmp $fixture $captures/$name.first.tsv
         print "parity.sh: $name: matches"
     fi
-    (( checked += 1 ))
 }
 
 capture 0 Engine/Tests/Quake2TestSupportTests/Fixtures/reference-server-base1.tsv \
@@ -151,5 +168,23 @@ for map in base1 fact1 jail1; do
     capture 7 $server/reference-frames-$map.tsv refgame frames $staged LIBRARY $map 1000
 done
 
+# Phase 9's captures are id's game with its monsters. SWIFTQUAKE2_ROUND picks the battle of a brawl.
+for run in fact1 jail5 city2 lab strike tour; do
+    capture 9 $server/reference-hunted-$run.tsv refplay $run $staged LIBRARY
+done
+capture 9 $server/reference-arena.tsv refplay arena $staged LIBRARY $root/$server/arena.txt
+for round in troops heavy air mixed; do
+    SWIFTQUAKE2_ROUND=$round capture 9 $server/reference-brawl-$round.tsv \
+        refplay brawl $staged LIBRARY $root/$server/brawl.txt
+done
+for verb in levels deeds; do
+    capture 9 $server/reference-monster-$verb.tsv refgame with-monsters $verb $staged LIBRARY
+done
+for map in base1 fact1 jail1; do
+    capture 9 $server/reference-monster-frames-$map.tsv \
+        refgame with-monsters frames $staged LIBRARY $map 1000
+done
+
+while (( $#checking )); do finish; done
 (( checked )) || { print -u2 "parity.sh: phase $only_phase has no captures"; exit 1 }
 print "parity.sh: $checked captures checked"

@@ -34,6 +34,20 @@ extension GameServer {
         try startGame()
     }
 
+    /// Returns how many players there can be.
+    ///
+    /// - Parameters:
+    ///   - number: How many the operator wants.
+    ///   - isDeathmatch: `true` in a deathmatch.
+    ///   - isCooperative: `true` in a cooperative game.
+    /// - Returns: The number, which is 1 in a game for one.
+    static func playerLimit(wanted number: Int32, isDeathmatch: Bool, isCooperative: Bool) -> Int {
+        let wanted = Int(number)
+        if isDeathmatch { return wanted <= 1 ? 8 : min(wanted, MessageLimits.playerCount) }
+        guard isCooperative else { return 1 }
+        return 2...4 ~= wanted ? wanted : 4
+    }
+
     /// Brings the kind of game and the number of players into agreement.
     ///
     /// - Returns: How many can play. A fraction doesn't count (bug B-6.18).
@@ -45,15 +59,10 @@ extension GameServer {
         if engine.variables[ServerVariables.isDedicated], !engine.variables[ServerVariables.cooperative] {
             engine.variables.replace("deathmatch", with: "1", flags: gameRules)
         }
-        let wanted = Int(engine.variables[ServerVariables.playerLimit])
-        let limit: Int
-        if engine.variables[ServerVariables.deathmatch] {
-            limit = wanted <= 1 ? 8 : min(wanted, MessageLimits.playerCount)
-        } else if engine.variables[ServerVariables.cooperative] {
-            limit = 2...4 ~= wanted ? wanted : 4
-        } else {
-            limit = 1
-        }
+        let limit = Self.playerLimit(
+            wanted: engine.variables[ServerVariables.playerLimit],
+            isDeathmatch: engine.variables[ServerVariables.deathmatch],
+            isCooperative: engine.variables[ServerVariables.cooperative])
         if limit == 1 || engine.variables["maxclients"]?.value != Float(limit) {
             engine.variables.replace("maxclients", with: "\(limit)", flags: gameRules)
         }
@@ -106,8 +115,11 @@ extension GameServer {
     ///   - name: The map's name, or that of a film, a picture or a demo.
     ///   - spawnPoint: The place where the players arrive, or an empty string.
     ///   - phase: What kind of level it is.
+    ///   - isLoad: `true` if a saved game is loaded.
     /// - Throws: `EngineError` if there is no such map, or the game can't play it.
-    func startLevel(_ name: String, spawnPoint: String, as phase: ServerPhase) throws(EngineError) {
+    func startLevel(
+        _ name: String, spawnPoint: String, as phase: ServerPhase, isLoad: Bool
+    ) throws(EngineError) {
         if isAttractLoop { engine.variables.set("paused", to: "0") }
         engine.log("------- Server Initialization -------\n")
         engine.logForDevelopers("SpawnServer: \(name)\n")
@@ -136,6 +148,7 @@ extension GameServer {
         for _ in 0..<2 { try callGame { (game, engine) throws(EngineError) in try game.runFrame(in: &engine) } }
         engine.phase = phase
         makeBaselines()
+        try takeUpLevel(isLoad: isLoad)
         engine.variables.replace("mapname", with: name, flags: [.serverInfo, .writeProtected])
         engine.log("-------------------------------------\n")
     }

@@ -69,7 +69,7 @@ public final class GameServer<Game: GameModule> {
     let transport: any DatagramTransport
 
     /// Makes the game anew for each start, as retail loaded its library again.
-    private let makeGame: @Sendable () -> Game
+    let makeGame: @Sendable () -> Game
 
     /// The running game, or `nil`.
     var game: Game?
@@ -110,6 +110,9 @@ public final class GameServer<Game: GameModule> {
 
     /// The game's time in milliseconds (`sv.time`).
     var levelTime: Int32 = 0
+
+    /// What stood behind the command that led to the level, for the saved game (`mapcmd`).
+    var mapCommand = ""
 
     /// A Boolean value that indicates whether only this Mac may join, to watch a demo (`sv.attractloop`).
     var isAttractLoop = false

@@ -28,3 +28,30 @@ public struct EntityReference: Sendable, Hashable {
         self.generation = generation
     }
 }
+
+extension EntityReference: Codable {
+    /// How many entities there can be, by which ``generation`` is multiplied in a saved game.
+    private static let places = UInt64(MessageLimits.entityCount)
+
+    /// Reads a reference from a saved game, where it is one number.
+    ///
+    /// - Parameter decoder: Where it comes from.
+    /// - Throws: `DecodingError` if the number is too large.
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let (generation, place) = try container.decode(UInt64.self).quotientAndRemainder(dividingBy: Self.places)
+        guard let generation = UInt32(exactly: generation), let number = EntityNumber(Int(place)) else {
+            throw DecodingError.dataCorruptedError(in: container, debugDescription: "bad reference to an entity")
+        }
+        self.init(number: number, generation: generation)
+    }
+
+    /// Writes the reference to a saved game, as one number.
+    ///
+    /// - Parameter encoder: Where it goes.
+    /// - Throws: `EncodingError` if it can't be written.
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(UInt64(generation) * Self.places + UInt64(number.index))
+    }
+}

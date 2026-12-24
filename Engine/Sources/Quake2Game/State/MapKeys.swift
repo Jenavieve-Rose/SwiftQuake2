@@ -9,7 +9,7 @@
 /// world[button].keys.target = "door1"
 /// world[door].keys.name = "door1"
 /// ```
-public struct MapKeys: Sendable, Hashable {
+public struct MapKeys: Sendable, Hashable, Codable {
     /// The brush model or model file (`model`).
     public var model: String?
 

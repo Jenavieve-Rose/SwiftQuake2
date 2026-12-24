@@ -6,7 +6,7 @@
 /// ```swift
 /// world[door].nextThink = world.level.time(after: 3)
 /// ```
-public struct LevelState: Sendable {
+public struct LevelState: Sendable, Codable {
     /// How many seconds a frame lasts (`FRAMETIME`).
     public static let frameTime = 0.1
 
@@ -55,6 +55,9 @@ public struct LevelState: Sendable {
     /// The player that monsters look for in this frame (`sight_client`).
     public var sightClient: EntityReference?
 
+    /// The monster that saw a player last, for the others that see it (`sight_entity`).
+    public var alarm = MonsterAlarm()
+
     /// The picture for the health (`pic_health`).
     public var healthPicture: UInt8 = 0
 
@@ -101,7 +104,7 @@ public struct LevelState: Sendable {
 /// ```swift
 /// world.level.noise = HeardNoise(source: source, frame: world.level.frameNumber)
 /// ```
-public struct HeardNoise: Sendable, Hashable {
+public struct HeardNoise: Sendable, Hashable, Codable {
     /// The entity that marks where the noise was, or `nil` if there hasn't been one.
     public var source: EntityReference?
 
@@ -119,12 +122,35 @@ public struct HeardNoise: Sendable, Hashable {
     }
 }
 
+/// A monster that has seen a player, and when.
+///
+/// ```swift
+/// level.alarm = MonsterAlarm(source: engine.reference(to: guardsman), frame: level.frameNumber)
+/// ```
+public struct MonsterAlarm: Sendable, Hashable, Codable {
+    /// The monster (`sight_entity`), or `nil` if none has seen anyone.
+    public var source: EntityReference?
+
+    /// The frame in which it saw the player (`sight_entity_framenum`).
+    public var frame: Int32
+
+    /// Creates an alarm.
+    ///
+    /// - Parameters:
+    ///   - source: The monster, or `nil`.
+    ///   - frame: The frame.
+    public init(source: EntityReference? = nil, frame: Int32 = 0) {
+        self.source = source
+        self.frame = frame
+    }
+}
+
 /// What the game knows from its first map to its last (`game_locals_t`).
 ///
 /// ```swift
 /// world.session.crossLevelFlags |= 1
 /// ```
-public struct SessionState: Sendable {
+public struct SessionState: Sendable, Codable {
     /// The bits of ``crossLevelFlags`` that triggers of one map set for another (`SFL_CROSS_TRIGGER_MASK`).
     public static let crossTriggerMask: Int32 = 0xFF
 

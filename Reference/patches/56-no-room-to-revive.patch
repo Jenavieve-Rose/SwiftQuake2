@@ -1,0 +1,56 @@
+A medic revives a body whatever stands there by then, itself included, and the two can never leave each other. A
+monster's box is now noted when it starts, and a body that has no room for it is left alone for five seconds.
+
+--- a/game/g_local.h
++++ b/game/g_local.h
+@@ -440,6 +440,9 @@
+ 	vec3_t		last_sighting;
+ 	int			attack_state;
+ 	int			lefty;
++	vec3_t		living_mins;
++	vec3_t		living_maxs;
++	float		revive_time;
+ 	float		idle_time;
+ 	int			linkcount;
+ 
+--- a/game/g_monster.c
++++ b/game/g_monster.c
+@@ -567,6 +567,8 @@
+ 	self->use = monster_use;
+ 	self->max_health = self->health;
+ 	self->clipmask = MASK_MONSTERSOLID;
++	VectorCopy (self->mins, self->monsterinfo.living_mins);
++	VectorCopy (self->maxs, self->monsterinfo.living_maxs);
+ 
+ 	self->s.skinnum = 0;
+ 	self->deadflag = DEAD_NO;
+--- a/game/m_medic.c
++++ b/game/m_medic.c
+@@ -57,6 +57,8 @@
+ 		if (ent->monsterinfo.aiflags & AI_GOOD_GUY)
+ 			continue;
+ 		if (ent->owner)
++			continue;
++		if (ent->monsterinfo.revive_time > level.time)
+ 			continue;
+ 		if (ent->health > 0)
+ 			continue;
+@@ -615,8 +617,16 @@
+ 		gi.sound (self->enemy, CHAN_AUTO, sound_hook_hit, 1, ATTN_NORM, 0);
+ 		self->enemy->monsterinfo.aiflags |= AI_RESURRECTING;
+ 	}
+-	else if (self->s.frame == FRAME_attack50)
+-	{
++	else if (self->s.frame == FRAME_attack50 && (self->monsterinfo.aiflags & AI_MEDIC))
++	{
++		tr = gi.trace (self->enemy->s.origin, self->enemy->monsterinfo.living_mins, self->enemy->monsterinfo.living_maxs, self->enemy->s.origin, self->enemy, MASK_MONSTERSOLID);
++		if (tr.startsolid)
++		{
++			self->enemy->monsterinfo.revive_time = level.time + 5;
++			M_LeavePatient (self);
++			return;
++		}
++
+ 		self->enemy->spawnflags = 0;
+ 		self->enemy->monsterinfo.aiflags = 0;
+ 		self->enemy->target = NULL;

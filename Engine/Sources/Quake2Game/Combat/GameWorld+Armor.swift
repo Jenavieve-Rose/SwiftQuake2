@@ -69,14 +69,14 @@ extension GameWorld {
         return taken
     }
 
-    /// Returns whether a point is in front of an entity, where the power screen protects.
+    /// Returns whether a point is in front of an entity, where it looks and its power screen protects (`infront`).
     ///
     /// - Parameters:
     ///   - point: The point.
     ///   - number: The entity.
     ///   - engine: What the game can ask of the server.
     /// - Returns: `true` if it is within about 70 degrees of where the entity looks.
-    private func isInFront(
+    func isInFront(
         _ point: SIMD3<Float>, of number: EntityNumber, in engine: borrowing some GameEngine
     ) -> Bool {
         let state = engine[number].state

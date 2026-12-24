@@ -1,0 +1,15 @@
+The keys of a map's last entity stay behind, and everything that appears later in the level is made with them: a
+monster that a medic revives would carry the item that the last entity names. They are now cleared once the map's
+entities are made. No retail map of the base game ends with such an entity.
+
+--- a/game/g_spawn.c
++++ b/game/g_spawn.c
+@@ -637,6 +637,8 @@
+ 	}
+ #endif
+ 
++	memset (&st, 0, sizeof(st));
++
+ 	G_FindTeams ();
+ 
+ 	PlayerTrail_Init ();

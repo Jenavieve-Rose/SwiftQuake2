@@ -15,6 +15,9 @@ struct PlayerHabit {
 
     /// Whether the client looks at the nearest other player.
     var aims = false
+
+    /// The monster that the client looks at, as an entity's number, or 0.
+    var target = 0
 }
 
 /// What the clients do in a step when they play id's own game.
@@ -48,6 +51,9 @@ struct PlayerScript {
 
         /// Players begin a map of another unit together, die and go to the next.
         case guests
+
+        /// A player among monsters does what a ``HunterScript`` says.
+        case hunted
     }
 
     /// The kind.
@@ -58,6 +64,29 @@ struct PlayerScript {
 
     /// The up and left angle that turns each client to the nearest other player, by the clients' numbers.
     let aims: [Int: SIMD2<Int16>]
+
+    /// What the player does among monsters, or `nil` without them.
+    var hunter: HunterScript?
+
+    /// Creates the script of a step without monsters.
+    ///
+    /// - Parameters:
+    ///   - kind: The kind.
+    ///   - step: The step, from 1.
+    ///   - aims: The up and left angle that turns each client to the nearest other player.
+    init(kind: Kind, step: Int, aims: [Int: SIMD2<Int16>]) {
+        self.kind = kind
+        self.step = step
+        self.aims = aims
+    }
+
+    /// Creates the script of a step among monsters.
+    ///
+    /// - Parameter hunter: What the player does.
+    init(hunter: HunterScript) {
+        self.init(kind: .hunted, step: hunter.step, aims: [:])
+        self.hunter = hunter
+    }
 
     /// How many steps each weapon gets in the armoury.
     static let round = 80
@@ -122,6 +151,7 @@ struct PlayerScript {
     ///   - generator: The source of the numbers.
     /// - Returns: The command, or `nil` for none in this step.
     func command(of number: Int, using generator: inout SeededGenerator) -> String? {
+        if let hunter { return hunter.command(using: &generator) }
         if kind == .armoury { return armouryCommand(of: number) }
         if kind == .guests, step == 570 { return "kill" }
         guard generator.number(below: kind == .chat ? 6 : 10) == 0 else { return nil }
@@ -160,6 +190,7 @@ struct PlayerScript {
     ///   - generator: The source of the numbers.
     /// - Returns: The movement.
     func move(of number: Int, habit: inout PlayerHabit, using generator: inout SeededGenerator) -> UserCommand {
+        if let hunter { return hunter.move(habit: &habit, using: &generator) }
         if kind == .armoury { return armouryMove(of: number) }
         if habit.steps <= 0 { habit = drawHabit(using: &generator) } else { habit.steps -= 1 }
         var next = habit.move

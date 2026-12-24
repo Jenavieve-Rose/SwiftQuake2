@@ -1,0 +1,15 @@
+A player can leave a level while a grenade of theirs still rolls. When the players return, ten seconds pass before
+anyone comes in, and the player's place is empty, without a class name. If the grenade then kills a monster, the
+comparison of the killer's name reads address 0. The name is now looked at only if there is one.
+
+--- a/game/g_combat.c
++++ b/game/g_combat.c
+@@ -105,7 +105,7 @@
+ 			if (coop->value && attacker->client)
+ 				attacker->client->resp.score++;
+ 			// medics won't heal monsters that they kill themselves
+-			if (strcmp(attacker->classname, "monster_medic") == 0)
++			if (attacker->classname && strcmp(attacker->classname, "monster_medic") == 0)
+ 				targ->owner = attacker;
+ 		}
+ 	}

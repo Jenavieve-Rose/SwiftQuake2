@@ -234,4 +234,55 @@ static void hit(const struct scripted_hit *hit)
              hit->knockback, hit->options, hit->cause);
 }
 
-const struct game_script reference_game_script = {begin, do_deed, handle_item, item_count, place_targets, hit};
+/* ---- Among monsters ---- */
+
+static void heal(int entity)
+{
+    edict_t *self = &g_edicts[entity];
+
+    if (self->inuse && self->health > 0 && self->health < 100)
+        self->health = 100;
+}
+
+static void weaken(int entity, int share)
+{
+    edict_t *self = &g_edicts[entity];
+    int left = self->health * share / 100;
+
+    if (self->health > 0)
+        self->health = left > 1 ? left : 1;
+}
+
+static void strike(int entity, int attacker, int damage)
+{
+    edict_t *self = &g_edicts[entity], *other = &g_edicts[attacker];
+    vec3_t direction;
+
+    if (!self->inuse || !other->inuse || !self->takedamage)
+        return;
+    VectorSubtract(self->s.origin, other->s.origin, direction);
+    T_Damage(self, other, other, direction, self->s.origin, vec3_origin, damage, damage, 0, MOD_SHOTGUN);
+}
+
+static void set_off(int entity, int player)
+{
+    edict_t *self = &g_edicts[entity];
+
+    if (self->inuse && self->use)
+        self->use(self, &g_edicts[player], &g_edicts[player]);
+}
+
+static int leave(const char *map, int player)
+{
+    edict_t *exit = NULL;
+
+    while ((exit = G_Find(exit, FOFS(classname), "target_changelevel")))
+        if (exit->map && strstr(exit->map, map) && exit->use) {
+            exit->use(exit, &g_edicts[player], &g_edicts[player]);
+            return true;
+        }
+    return false;
+}
+
+const struct game_script reference_game_script = {begin, do_deed, handle_item, item_count, place_targets, hit, heal,
+                                                  weaken, strike, set_off, leave};

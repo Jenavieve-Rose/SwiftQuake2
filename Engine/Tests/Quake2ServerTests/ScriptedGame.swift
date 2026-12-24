@@ -15,7 +15,7 @@ import Quake2Networking
 /// ```swift
 /// let server = GameServer(files: files, transport: transport) { ScriptedGame() }
 /// ```
-struct ScriptedGame: GameModule {
+struct ScriptedGame: UnsavedGame {
     /// How many things the crowd has.
     static let crowdCount = 48
 

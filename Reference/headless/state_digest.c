@@ -10,10 +10,10 @@
 #include "seeded_digest.h"
 #include "state_digest.h"
 
-int tells_players;
+int tells_players, tells_monsters;
 
-static entity_state_function *tell_entity, *tell_player;
-static level_state_function *tell_level;
+static entity_state_function *tell_entity, *tell_player, *tell_monster;
+static level_state_function *tell_level, *tell_alarm;
 
 /* Finds what the game library tells, each time it is loaded. */
 void find_state(void)
@@ -21,7 +21,9 @@ void find_state(void)
     tell_entity = (entity_state_function *)dlsym(reference_game_library, "reference_entity_state");
     tell_player = (entity_state_function *)dlsym(reference_game_library, "reference_player_state");
     tell_level = (level_state_function *)dlsym(reference_game_library, "reference_level_state");
-    if (!tell_entity || !tell_player || !tell_level)
+    tell_monster = (entity_state_function *)dlsym(reference_game_library, "reference_monster_state");
+    tell_alarm = (level_state_function *)dlsym(reference_game_library, "reference_alarm_state");
+    if (!tell_entity || !tell_player || !tell_level || !tell_monster || !tell_alarm)
         Sys_Error("the game library doesn't tell its state");
 }
 
@@ -103,6 +105,8 @@ int read_state(const char *label)
     if (writes_each)
         printf("%s level", label);
     tell_level(&reader);
+    if (tells_monsters)
+        tell_alarm(&reader);
     if (writes_each)
         printf("\n");
     for (index = 0; index < ge->num_edicts; index++) {
@@ -118,6 +122,8 @@ int read_state(const char *label)
         tell_entity(index, &reader);
         if (tells_players)
             tell_player(index, &reader);
+        if (tells_monsters)
+            tell_monster(index, &reader);
         if (writes_each)
             printf("\n");
     }

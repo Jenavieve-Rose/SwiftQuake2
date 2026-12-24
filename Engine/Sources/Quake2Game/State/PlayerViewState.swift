@@ -8,7 +8,7 @@
 /// ```swift
 /// world[player: number]?.view.kickAngles.x = -3
 /// ```
-public struct PlayerViewState: Sendable, Hashable {
+public struct PlayerViewState: Sendable, Hashable, Codable {
     /// How far a shot turns the view (`kick_angles`).
     public var kickAngles = SIMD3<Float>.zero
 
@@ -56,7 +56,7 @@ public struct PlayerViewState: Sendable, Hashable {
 /// ```swift
 /// if record.animation.priority < .wave { startGesture() }
 /// ```
-public enum AnimationPriority: Int32, Sendable, Comparable {
+public enum AnimationPriority: Int32, Sendable, Comparable, Codable {
     /// Standing or running (`ANIM_BASIC`).
     case basic = 0
 
@@ -96,7 +96,7 @@ public enum AnimationPriority: Int32, Sendable, Comparable {
 /// ```swift
 /// world[player: number]?.animation = PlayerAnimation(until: 71, .death)
 /// ```
-public struct PlayerAnimation: Sendable, Hashable {
+public struct PlayerAnimation: Sendable, Hashable, Codable {
     /// The last frame of it, or the first one if it runs backwards (`anim_end`).
     public var end: Int32
 
@@ -127,7 +127,7 @@ public struct PlayerAnimation: Sendable, Hashable {
 /// ```swift
 /// world[player: number]?.panels = .scores
 /// ```
-public struct PlayerPanels: OptionSet, Sendable, Hashable {
+public struct PlayerPanels: OptionSet, Sendable, Hashable, Codable {
     /// The panels as bits, which only the port uses.
     public let rawValue: UInt8
 

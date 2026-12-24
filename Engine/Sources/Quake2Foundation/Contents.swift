@@ -6,7 +6,7 @@
 /// ```swift
 /// let isSwimmable = !leaf.contents.isDisjoint(with: [.water, .slime, .lava])
 /// ```
-public struct Contents: OptionSet, Sendable, Hashable {
+public struct Contents: OptionSet, Sendable, Hashable, Codable {
     /// The set as id's bits.
     public let rawValue: Int32
 

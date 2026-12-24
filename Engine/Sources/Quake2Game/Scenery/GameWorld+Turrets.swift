@@ -43,7 +43,8 @@ extension GameWorld {
     /// - Parameters:
     ///   - number: The gun.
     ///   - engine: What the game can ask of the server.
-    mutating func startTurret(_ number: EntityNumber, in engine: inout some GameEngine) {
+    /// - Throws: `EngineError` if the level can't go on.
+    mutating func startTurret(_ number: EntityNumber, in engine: inout some GameEngine) throws(EngineError) {
         let origin = engine[number].state.origin
         if let target = self[number].keys.target {
             if let muzzle = pickTarget(named: target, in: &engine) {
@@ -55,17 +56,16 @@ extension GameWorld {
         }
         if let leader = engine.entity(self[number].teamLeader) { self[leader].damage = self[number].damage }
         self[number].think = .turretAim
-        aimTurret(number, in: &engine)
+        try aimTurret(number, in: &engine)
     }
 
     /// Turns a turret towards where it should aim (`turret_breach_think`).
     ///
-    /// Its driver, who sits on it and fires it, comes with the monsters in Phase 9.
-    ///
     /// - Parameters:
     ///   - number: The gun.
     ///   - engine: What the game can ask of the server.
-    mutating func aimTurret(_ number: EntityNumber, in engine: inout some GameEngine) {
+    /// - Throws: `EngineError` if the level can't go on.
+    mutating func aimTurret(_ number: EntityNumber, in engine: inout some GameEngine) throws(EngineError) {
         self[number].aimAngles = limitedAim(of: number)
         let current = Self.wholeTurns(removedFrom: engine[number].state.angles)
         var way = self[number].aimAngles - current
@@ -83,6 +83,7 @@ extension GameWorld {
             self[part].angularVelocity.y = self[number].angularVelocity.y
             next = engine.entity(self[part].nextInTeam)
         }
+        if let driver = engine.entity(engine[number].owner) { try moveDriver(driver, with: number, in: &engine) }
     }
 
     /// Returns where a turret should aim, as far as it can turn.
@@ -112,7 +113,7 @@ extension GameWorld {
     ///
     /// - Parameter angles: The angles, of which the last isn't changed.
     /// - Returns: The angles without whole turns.
-    private static func wholeTurns(removedFrom angles: SIMD3<Float>) -> SIMD3<Float> {
+    static func wholeTurns(removedFrom angles: SIMD3<Float>) -> SIMD3<Float> {
         var result = angles
         for axis in 0..<2 {
             // An angle too big for a step of 360 to change would never end.

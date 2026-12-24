@@ -7,11 +7,14 @@
  *     refgame deeds <data folder> <game library>
  *     refgame items <data folder> <game library>
  *     refgame hits <data folder> <game library>
+ *     refgame with-monsters levels|frames|deeds ...
  *
  * levels starts every map of the base game at each skill, in a co-operative game and in a deathmatch, and writes a row
  * for each. frames runs one map and writes a row for each frame. Every map begins with a new game, whose random numbers
  * begin anew. deeds puts a player into each map, who uses, touches and hurts what is there. items lets a player take, use
  * and drop every item, and hits deals seeded damage; both have an empty map.
+ *
+ * with-monsters in front of a verb leaves the monsters in the maps.
  *
  * With SWIFTQUAKE2_EACH=1 every value of every entity is written after each row, to find the first that differs.
  */
@@ -376,7 +379,14 @@ static void each_map(void (*visit)(char *name))
 int main(int argc, char **argv)
 {
     extern cvar_t *host_speeds;
-    const char *verb = argc > 3 ? argv[1] : "";
+    const char *verb;
+
+    if (argc > 1 && !strcmp(argv[1], "with-monsters")) {
+        tells_monsters = true;
+        argc--;
+        argv++;
+    }
+    verb = argc > 3 ? argv[1] : "";
 
     if (argc != (!strcmp(verb, "frames") ? 6 : !strcmp(verb, "rooms") ? 5 : 4)) {
         fprintf(stderr, "usage: refgame levels|deeds|items|hits <data folder> <game library>\n"
@@ -394,11 +404,12 @@ int main(int argc, char **argv)
     host_speeds = Cvar_Get("host_speeds", "0", 0);
     developer = Cvar_Get("developer", "0", 0);
     dedicated = Cvar_Get("dedicated", "0", CVAR_NOSET);
-    Cvar_Get("reference_monsters", "0", 0);
+    Cvar_Get("reference_monsters", tells_monsters ? "1" : "0", 0);
     Cvar_Get("reference_players", "0", 0);
     Netchan_Init();
     SV_Init();
-    printf("# id's game without monsters and the players' own frames: a digest of all that it knows\n");
+    printf("# id's game without %sthe players' own frames: a digest of all that it knows\n",
+           tells_monsters ? "" : "monsters and ");
     if (!strcmp(verb, "levels")) {
         printf("map\tmode\tslots\tused\trandom\tdigest\n");
         each_map(visit_map);

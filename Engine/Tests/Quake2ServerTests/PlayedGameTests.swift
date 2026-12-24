@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import Quake2FileSystem
-import Quake2Game
 import Quake2TestSupport
 import Testing
 
+@testable import Quake2Game
 @testable import Quake2Server
 
 /// The base game with clients who join, move, shoot and type, without monsters (design doc, D-24).
@@ -43,7 +43,12 @@ struct PlayedGameTests {
         let stage = try RetailData.installed.get().staged()
         let files = try GameFileSystem(GameFolders(data: stage.url, writeRoot: folder.url))
         let transport = ScriptedTransport()
-        let server = GameServer(files: files, transport: transport) { BaseGame() }
+        // Phase 8's reference has no monsters.
+        let server = GameServer(files: files, transport: transport) {
+            var game = BaseGame()
+            game.world.hasMonsters = false
+            return game
+        }
         try await run.play(on: server, transport: transport) { index, row in
             if PacketListing.shared == nil { try #require(row == expected[index]) }
         }

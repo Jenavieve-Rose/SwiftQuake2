@@ -143,4 +143,63 @@ public struct BaseGame: GameModule {
     public mutating func runServerCommand(in engine: inout some GameEngine) throws(EngineError) {
         world.runServerCommand(in: &engine)
     }
+
+    // MARK: Saved games
+
+    /// Returns what all levels share.
+    ///
+    /// - Parameters:
+    ///   - isAutosave: `true` if the players have only just come to the level.
+    ///   - engine: What the game can ask of the server.
+    /// - Returns: The state.
+    public mutating func savedSession(isAutosave: Bool, in engine: inout some GameEngine) -> SavedSession {
+        world.savedSession(isAutosave: isAutosave, in: &engine)
+    }
+
+    /// Returns everything in the level.
+    ///
+    /// - Parameter engine: What the game can ask of the server.
+    /// - Returns: The level.
+    public func savedLevel(in engine: inout some GameEngine) -> SavedLevel {
+        world.savedLevel(in: &engine)
+    }
+
+    /// Returns whether a saved game can be put back.
+    ///
+    /// - Parameters:
+    ///   - session: What all levels share.
+    ///   - playerCount: How many players the saved game's settings allow.
+    /// - Returns: `true` if it can.
+    public func accepts(_ session: SavedSession, playerCount: Int) -> Bool {
+        world.accepts(session, playerCount: playerCount)
+    }
+
+    /// Returns whether a level can be put back.
+    ///
+    /// - Parameters:
+    ///   - level: The level.
+    ///   - session: What it shares with the other levels of its saved game, or `nil` for the game that runs.
+    /// - Returns: `true` if it can.
+    public func accepts(_ level: SavedLevel, with session: SavedSession?) -> Bool {
+        world.accepts(level, with: session?.session ?? world.session)
+    }
+
+    /// Puts back what all levels share, once the game has started.
+    ///
+    /// - Parameters:
+    ///   - session: The state.
+    ///   - engine: What the game can ask of the server.
+    public mutating func restore(_ session: SavedSession, in engine: inout some GameEngine) {
+        world.restore(session, in: &engine)
+    }
+
+    /// Puts a level back in place of the one that was just made from the same map.
+    ///
+    /// - Parameters:
+    ///   - level: The level.
+    ///   - isReturn: `true` if the players come back from another level, `false` if a saved game is loaded.
+    ///   - engine: What the game can ask of the server.
+    public mutating func restore(_ level: SavedLevel, isReturn: Bool, in engine: inout some GameEngine) {
+        world.restore(level, isReturn: isReturn, in: &engine)
+    }
 }

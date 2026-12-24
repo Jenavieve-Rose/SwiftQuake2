@@ -6,6 +6,9 @@
 /* Whether the digest has all that the game keeps of its players, and not only what items and hits change. */
 extern int tells_players;
 
+/* Whether the digest has what the monsters keep to themselves. */
+extern int tells_monsters;
+
 /* Finds the game library's functions, each time it is loaded. */
 void find_state(void);
 

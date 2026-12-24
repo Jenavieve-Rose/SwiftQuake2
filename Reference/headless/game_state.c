@@ -5,7 +5,7 @@
  *
  * Another entity is told by its number, or -1 for none and for one that has left the game: id's pointers go on
  * pointing at the empty place. Of a function only is told whether there is one; what it does shows in the values.
- * Fields that only players, monsters or saved games use are left out until their phases.
+ * Fields that only players or monsters use have functions of their own.
  */
 #include "../game/g_local.h"
 #include "game_state.h"
@@ -329,6 +329,44 @@ void reference_player_state(int index, const struct state_reader *reader)
     for (message = 0; message < 10; message++)
         number("flood_when", client->flood_when[message]);
     integer("flood_whenhead", client->flood_whenhead);
+}
+
+/* What only monsters use, for the runs that have them. A move is told by its first and last frame. */
+void reference_monster_state(int index, const struct state_reader *reader)
+{
+    const edict_t *self = &g_edicts[index];
+    const monsterinfo_t *info = &self->monsterinfo;
+
+    out = reader;
+    integer("light_level", self->light_level);
+    number("show_hostile", self->show_hostile);
+    integer("move.first", info->currentmove ? info->currentmove->firstframe : -1);
+    integer("move.last", info->currentmove ? info->currentmove->lastframe : -1);
+    integer("nextframe", info->nextframe);
+    number("scale", info->scale);
+    number("idle_time", info->idle_time);
+    vector("saved_goal", info->saved_goal);
+    number("search_time", info->search_time);
+    number("trail_time", info->trail_time);
+    vector("last_sighting", info->last_sighting);
+    integer("attack_state", info->attack_state);
+    integer("lefty", info->lefty);
+    number("attack_finished", info->attack_finished);
+    integer("monster.linkcount", info->linkcount);
+}
+
+/* Whom the monsters see and hear. */
+void reference_alarm_state(const struct state_reader *reader)
+{
+    out = reader;
+    entity("sight_client", level.sight_client);
+    /* The game doesn't read an older one, which can point at whatever has the place by now. */
+    entity("sight_entity", level.sight_entity_framenum >= level.framenum - 1 ? level.sight_entity : NULL);
+    integer("sight_entity_framenum", level.sight_entity_framenum);
+    entity("sound_entity", level.sound_entity);
+    integer("sound_entity_framenum", level.sound_entity_framenum);
+    entity("sound2_entity", level.sound2_entity);
+    integer("sound2_entity_framenum", level.sound2_entity_framenum);
 }
 
 void reference_level_state(const struct state_reader *reader)

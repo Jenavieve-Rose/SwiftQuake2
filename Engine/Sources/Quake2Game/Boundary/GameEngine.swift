@@ -65,6 +65,18 @@ public protocol GameEngine {
     /// - Returns: `true` if it is.
     func isLinked(_ number: EntityNumber) -> Bool
 
+    /// The entities that others can touch or notice, in the order in which ``entities(in:of:limit:)`` finds them.
+    ///
+    /// - Complexity: O(*n*), where *n* is the number of such entities.
+    var linkOrder: [EntityNumber] { get }
+
+    /// Puts entities of a saved game into the world as they were, in place of all that are there.
+    ///
+    /// Unlike ``link(_:)`` it works nothing out anew.
+    ///
+    /// - Parameter order: The entities, as ``linkOrder`` gave them.
+    mutating func restoreLinks(_ order: [EntityNumber])
+
     /// Gives an entity a model; one of the map's own, such as `*3`, also gives it its box and links it (`setmodel`).
     ///
     /// - Parameters:

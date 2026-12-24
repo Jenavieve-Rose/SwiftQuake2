@@ -33,6 +33,10 @@ extension GameWorld {
         case .key: try useKeyTrigger(number, activator: activator, in: &engine)
         case .counter: try useCounter(number, activator: activator, in: &engine)
         case .hurt: switchHurtField(number, in: &engine)
+        case .monster: try callMonster(number, activator: activator, in: &engine)
+        case .monsterAppear: callHiddenMonster(number, activator: activator, in: engine)
+        case .actor: try startActor(number, in: &engine)
+        case .bossStand: removeBoss(number, in: &engine)
         case .added(let action):
             let rules = rules
             try rules.use(number, by: other, activator: activator, action, world: &self, engine: &engine)

@@ -27,6 +27,16 @@ struct game_script {
     /* Puts a monster and a thing beside the player, and hits. */
     void (*place_targets)(void);
     void (*hit)(const struct scripted_hit *hit);
+    /* Gives a player or a monster that lives the usual health of a player. */
+    void (*heal)(int entity);
+    /* Leaves a share of an entity's health, in hundredths, but at least 1. */
+    void (*weaken)(int entity, int share);
+    /* Hurts an entity as a shotgun of someone else would. */
+    void (*strike)(int entity, int attacker, int damage);
+    /* Sets off an entity, as a player would who pushes a button. */
+    void (*set_off)(int entity, int player);
+    /* Sets off the exit to a map, and returns whether there is one. */
+    int (*leave)(const char *map, int player);
 };
 
 #endif

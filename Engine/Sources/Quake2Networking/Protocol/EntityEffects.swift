@@ -6,7 +6,7 @@
 /// ```swift
 /// state.effects = [.rocket]
 /// ```
-public struct EntityEffects: OptionSet, Sendable, Hashable {
+public struct EntityEffects: OptionSet, Sendable, Hashable, Codable {
     /// The set as id's bits.
     public let rawValue: UInt32
 

@@ -109,6 +109,17 @@ public struct WritablePath: Hashable, Sendable {
         WritablePath(["save", try single(save), try single(file)], in: game)
     }
 
+    /// Returns the path of a saved game's folder.
+    ///
+    /// - Parameters:
+    ///   - save: The folder's name, such as `save1` or `current`.
+    ///   - game: The game.
+    /// - Returns: The path.
+    /// - Throws: ``WriteError/unsafePath(_:)`` if it isn't a single name.
+    public static func saveFolder(named save: String, in game: GameFolder) throws(WriteError) -> WritablePath {
+        WritablePath(["save", try single(save)], in: game)
+    }
+
     /// Returns the path of a file that a server sends.
     ///
     /// Only what id's client asks for by itself may come: maps, models, skins, sounds, pictures and textures, each in

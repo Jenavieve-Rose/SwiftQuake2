@@ -13,7 +13,7 @@ public import Quake2Networking
 /// world[crate].health = 10
 /// world[crate].death = .barrel
 /// ```
-public struct GameEntity: Sendable {
+public struct GameEntity: Sendable, Codable {
     // MARK: What it is
 
     /// The name of its kind, such as `func_door` (`classname`).

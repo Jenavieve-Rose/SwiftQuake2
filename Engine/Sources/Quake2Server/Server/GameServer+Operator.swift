@@ -7,7 +7,7 @@ import Quake2Networking
 
 /// The commands that whoever runs the server can type.
 ///
-/// The host registers them with its console. Phase 9 adds `save` and `load`, Phase 17 `heartbeat` and `setmaster`.
+/// The host registers them with its console. Phase 17 adds `heartbeat` and `setmaster`.
 ///
 /// ```swift
 /// for command in OperatorCommand.allCases { interpreter.register(command.rawValue, handler: .server(command)) }
@@ -21,6 +21,12 @@ public enum OperatorCommand: String, CaseIterable, Sendable {
 
     /// Shows a demo or a film.
     case demoMap = "demomap"
+
+    /// Saves the game.
+    case save
+
+    /// Goes on with a saved game.
+    case load
 
     /// Throws a player out.
     case kick
@@ -62,6 +68,8 @@ extension GameServer {
         case .map: try await runMapCommand(line)
         case .gameMap: try await runGameMapCommand(line)
         case .demoMap: try await changeLevel(to: line[1], isAttractLoop: true)
+        case .save: saveGame(line)
+        case .load: try await loadGame(line)
         case .kick: try kick(line)
         case .status: printStatus()
         case .serverInfo:

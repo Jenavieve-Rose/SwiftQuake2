@@ -24,8 +24,8 @@ final class GameRoom {
     /// The server.
     let server: GameServer<BaseGame>
 
-    /// The folder with the map.
-    private let folder: TemporaryFolder
+    /// The folder with the map, in `data`, and with what the server writes, in `own`.
+    let folder: TemporaryFolder
 
     /// The host's clock.
     private var clock: Int32 = 0

@@ -1,0 +1,28 @@
+A soldier's full health is noted when the monster starts, before the health is set, so it is 0. A soldier therefore
+never shows the wounded skin, and a medic puts dead soldiers behind all others.
+
+--- a/game/m_soldier.c
++++ b/game/m_soldier.c
+@@ -1259,6 +1259,7 @@
+ 
+ 	self->s.skinnum = 0;
+ 	self->health = 20;
++	self->max_health = self->health;
+ 	self->gib_health = -30;
+ }
+ 
+@@ -1280,6 +1281,7 @@
+ 
+ 	self->s.skinnum = 2;
+ 	self->health = 30;
++	self->max_health = self->health;
+ 	self->gib_health = -30;
+ }
+ 
+@@ -1301,5 +1303,6 @@
+ 
+ 	self->s.skinnum = 4;
+ 	self->health = 40;
++	self->max_health = self->health;
+ 	self->gib_health = -30;
+ }

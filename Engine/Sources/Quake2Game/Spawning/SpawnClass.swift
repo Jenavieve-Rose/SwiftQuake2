@@ -331,7 +331,7 @@ public enum SpawnClass: String, Sendable, CaseIterable {
     /// The driver of a turret (`SP_turret_driver`).
     case turretDriver = "turret_driver"
 
-    /// Whether it is a monster, an actor or a turret's driver, which come with Phase 9.
+    /// Whether it is a monster, an actor or a turret's driver.
     public var isMonster: Bool {
         switch self {
         case .monsterCommanderBody: false

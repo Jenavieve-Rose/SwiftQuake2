@@ -4,15 +4,20 @@
  *
  *     refplay alone|crowd|lossy|wild|together <data folder> <scripted game library>
  *     refplay base1|frags|armoury|partners|chat|wet|guests <data folder> <base game library>
+ *     refplay fact1|jail5|city2|lab|strike|tour <data folder> <base game library>
+ *     refplay arena|brawl <data folder> <base game library> <file of rounds>
  *
  * The runs of the second line play id's own game without monsters, with the clients of play_script.c, and each row
- * stands for all that the game knows as well. SWIFTQUAKE2_STEP=N lists every value after that step.
+ * stands for all that the game knows as well. SWIFTQUAKE2_STEP=N lists every value after that step. The third and
+ * the fourth have monsters (hunt_script.c). A file of rounds has entities that stand for a map's own; each round is a
+ * run by itself and begins with the line "round NAME MAP SKILL STEPS". SWIFTQUAKE2_ROUND names the only one to play.
  *
  * The clients join, answer the sign-on, move, type commands, fall silent and leave. Each row stands for every packet
  * that the server sent in 100 steps of 50 ms, and for every entity after each of them. The steps come from SplitMix64, which the Swift tests have too.
  * SWIFTQUAKE2_EACH=1 in the environment writes a row for every packet, with its bytes,
  * and one for every step, with the clients' next random number.
  */
+#include <sys/wait.h>
 #include <unistd.h>
 #include "../server/server.h"
 #include "play_script.h"
@@ -42,6 +47,8 @@ typedef struct {
     const char *spot[3], *next_spot[3];
     int movers, portals, areas;
     int kind; /* PLAY_SCRIPTED, or what play_script.c does */
+    int skill;
+    const char *label; /* what the rows are called, or NULL for the map's name */
 } scenario_t;
 
 static const scenario_t scenarios[] = {
@@ -57,6 +64,14 @@ static const scenario_t scenarios[] = {
     {"chat", "q2dm1", NULL, 8, 1, 2000, 0, 0, 0x8600, {0}, {0}, 0, 0, 0, PLAY_CHAT},
     {"wet", "fact2", NULL, 3, 1, 3000, 0, 0, 0x8700, {0}, {0}, 0, 0, 0, PLAY_WET},
     {"guests", "security$jail3", NULL, 3, 2, 1200, 0, 0, 0x8800, {0}, {0}, 0, 0, 0, PLAY_GUESTS},
+    {"fact1", "fact1", NULL, 1, 0, 6000, 0, 0, 0x9210, {0}, {0}, 0, 0, 0, PLAY_HUNT, 1},
+    {"jail5", "jail5", NULL, 1, 0, 6000, 0, 0, 0x9220, {0}, {0}, 0, 0, 0, PLAY_HUNT, 2},
+    {"city2", "city2", NULL, 1, 0, 6000, 0, 0, 0x9230, {0}, {0}, 0, 0, 0, PLAY_HUNT, 3},
+    {"lab", "lab", NULL, 1, 0, 6000, 0, 0, 0x9240, {0}, {0}, 0, 0, 0, PLAY_HUNT, 0},
+    {"strike", "strike", NULL, 1, 0, 6000, 0, 0, 0x9250, {0}, {0}, 0, 0, 0, PLAY_HUNT, 1},
+    {"tour", "base1", NULL, 1, 0, 4400, 0, 0, 0x9600, {0}, {0}, 0, 0, 0, PLAY_TOUR, 1},
+    {"arena", NULL, NULL, 1, 0, 0, 0, 0, 0x9100, {0}, {0}, 0, 0, 0, PLAY_ARENA},
+    {"brawl", NULL, NULL, 1, 0, 0, 0, 0, 0x9300, {0}, {0}, 0, 0, 0, PLAY_BRAWL},
 };
 
 typedef struct {
@@ -509,6 +524,8 @@ static void run_scenario(void)
     Cvar_Set("deathmatch", play->mode == 1 ? "1" : "0");
     Cvar_Set("coop", play->mode == 2 ? "1" : "0");
     Cvar_Set("maxclients", va("%i", play->players));
+    if (play->kind >= PLAY_HUNT)
+        Cvar_Set("skill", va("%i", play->skill));
     Cvar_SetValue("movers", play->movers);
     Cvar_SetValue("portals", play->portals);
     Cvar_SetValue("areas", play->areas);
@@ -522,6 +539,8 @@ static void run_scenario(void)
     begin_digest();
     for (step = 1; step <= play->steps; step++) {
         current_step = step;
+        if (play->kind == PLAY_TOUR)
+            Cbuf_Execute(); /* the game's own gamemap */
         operate(step);
         for (index = 0; index < play->players; index++)
             step_player(&players[index]);
@@ -542,10 +561,55 @@ static void run_scenario(void)
             continue;
         for (index = joined = 0; index < play->players; index++)
             joined += svs.clients[index].state == cs_spawned;
-        printf("%s\t%i\t%i\t%i\t%i\t%i\t", play->map, play->players, step, joined, packet_count, byte_count);
+        printf("%s\t%i\t%i\t%i\t%i\t%i\t", play->label ? play->label : play->kind == PLAY_TOUR ? sv.name : play->map, play->players, step, joined, packet_count, byte_count);
         write_digest();
         packet_count = byte_count = 0;
         begin_digest();
+    }
+}
+
+/* Plays each round of a file. Its text stands behind the line that says which map and how long. */
+static void run_rounds(const char *path)
+{
+    const char *only = getenv("SWIFTQUAKE2_ROUND");
+    static char text[1 << 20];
+    FILE *file = fopen(path, "rb");
+    char *round, *next;
+    scenario_t own = *play;
+    pid_t child;
+    int status;
+
+    if (!file)
+        Sys_Error("no file %s", path);
+    text[fread(text, 1, sizeof(text) - 1, file)] = 0;
+    fclose(file);
+    for (round = strstr(text, "round "); round; round = next) {
+        char name[64], map[64];
+
+        next = strstr(round, "\nround ");
+        if (next)
+            *next++ = 0;
+        if (sscanf(round, "round %63s %63s %i %i", name, map, &own.skill, &own.steps) != 4)
+            Sys_Error("a round without a name, a map, a skill or a length");
+        own.seed++;
+        if (only && strcmp(only, name))
+            continue;
+        own.map = map;
+        own.label = name;
+        own_entities = strchr(round, '\n') + 1;
+        play = &own;
+        /* Nothing of a round, such as the clock or the engine's random numbers, may reach the next. */
+        fflush(stdout);
+        child = fork();
+        if (child < 0)
+            Sys_Error("no process for a round");
+        if (!child) {
+            run_scenario();
+            fflush(stdout);
+            _exit(0);
+        }
+        if (waitpid(child, &status, 0) != child || status)
+            Sys_Error("round %s ended badly", name);
     }
 }
 
@@ -579,12 +643,14 @@ int main(int argc, char **argv)
     extern cvar_t *host_speeds;
     int index, count = sizeof(scenarios) / sizeof(scenarios[0]);
 
-    for (index = 0; argc == 4 && index < count; index++)
+    for (index = 0; argc >= 4 && index < count; index++)
         if (!strcmp(argv[1], scenarios[index].name))
             play = &scenarios[index];
-    if (!play) {
+    if (!play || argc != (play->kind == PLAY_ARENA || play->kind == PLAY_BRAWL ? 5 : 4)) {
         fprintf(stderr, "usage: refplay alone|crowd|lossy|wild|together <data folder> <scripted game library>\n"
-                        "       refplay base1|frags|armoury|partners|chat|wet|guests <data folder> <base game library>\n");
+                        "       refplay base1|frags|armoury|partners|chat|wet|guests <data folder> <base game library>\n"
+                        "       refplay fact1|jail5|city2|lab|strike|tour <data folder> <base game library>\n"
+                        "       refplay arena|brawl <data folder> <base game library> <file of rounds>\n");
         return 2;
     }
     writes_each = getenv("SWIFTQUAKE2_EACH") != NULL;
@@ -593,6 +659,7 @@ int main(int argc, char **argv)
     if (play->kind) {
         reference_game_loaded = find_played_game;
         tells_players = true;
+        tells_monsters = play->kind >= PLAY_HUNT;
     }
     if (!getenv("SWIFTQUAKE2_CONSOLE"))
         reference_console = to_nowhere;
@@ -602,14 +669,17 @@ int main(int argc, char **argv)
     developer = Cvar_Get("developer", "0", 0);
     dedicated = Cvar_Get("dedicated", "0", CVAR_NOSET);
     if (play->kind)
-        Cvar_Get("reference_monsters", "0", 0);
+        Cvar_Get("reference_monsters", play->kind >= PLAY_HUNT ? "1" : "0", 0);
     Netchan_Init();
     SV_Init();
     reference_next_packet = next_packet;
     reference_take_packet = take_packet;
     printf("# id's server with the scripted game and scripted clients: what it sent in 100 steps of 50 ms, and its entities after each\n"
            "map\tplayers\tstep\tspawned\tpackets\tbytes\tdigest\n");
-    run_scenario();
+    if (argc == 5)
+        run_rounds(argv[4]);
+    else
+        run_scenario();
     remove_what_was_written();
     return 0;
 }

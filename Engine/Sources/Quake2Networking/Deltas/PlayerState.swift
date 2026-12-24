@@ -9,7 +9,7 @@ public import Quake2Collision
 /// state.fieldOfView = 90
 /// state.statistics[1] = 100  // the health
 /// ```
-public struct PlayerState: Sendable, Hashable {
+public struct PlayerState: Sendable, Hashable, Codable {
     /// How the player moves, which the client carries on by itself.
     public var movement = MovementState()
 

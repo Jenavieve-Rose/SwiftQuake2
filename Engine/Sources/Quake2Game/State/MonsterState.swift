@@ -1,19 +1,66 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// monsterinfo_t and AI_ of id's game/g_local.h.
+// monsterinfo_t and AS_ of id's game/g_local.h.
+public import Quake2Foundation
 
 /// What a monster remembers from frame to frame (`monsterinfo_t`).
 ///
-/// Exploding boxes use ``flags`` too, since they are pushed like monsters. Phase 9 adds the rest with the monsters.
+/// ``kind`` says which ``Monster`` it is, and ``move`` which of that monster's moves it makes. The rest is what the
+/// shared part of the monsters' minds keeps: whom it has seen, where, and when it may attack again. Exploding boxes use
+/// ``flags`` too, since they are pushed like monsters.
 ///
 /// ```swift
 /// world[box].monster.flags = .staysOnLevel
 /// ```
-public struct MonsterState: Sendable, Hashable {
-    /// What it is doing and how.
+public struct MonsterState: Sendable, Hashable, Codable {
+    /// Which monster it is, or `nil` for everything that isn't one.
+    public var kind: MonsterKind?
+
+    /// The move that it makes (`currentmove`).
+    public var move: MoveName?
+
+    /// The picture of the move that it shows next, or 0 for the one that follows (`nextframe`).
+    public var nextFrame: UInt16 = 0
+
+    /// How much larger its steps are than its tables say (`scale`).
+    public var scale: Float = 0
+
+    /// What it is doing and how (`aiflags`).
     public var flags: MonsterFlags = []
 
-    /// Until when it stands still (`pausetime`).
+    /// Until when it stands still, ducks or keeps firing (`pausetime`).
     public var pauseEnd: Float = 0
+
+    /// When it is next heard while it has nothing to do (`idle_time`).
+    public var nextIdleSound: Float = 0
+
+    /// When it may attack from afar again (`attack_finished`).
+    public var nextAttack: Float = 0
+
+    /// How it goes for its enemy (`attack_state`).
+    public var attackStyle = AttackStyle.undecided
+
+    /// Whether it goes around its enemy to the left (`lefty`).
+    public var circlesLeft = false
+
+    /// Until when other monsters near it notice a player from behind as well (`show_hostile`).
+    ///
+    /// id keeps the time in whole seconds, so that the alarm often ends a little early. ``raiseAlarm(at:)`` sets it.
+    public private(set) var alarmEnd: Int32 = 0
+
+    /// Where it last saw its enemy, or the place on the trail for which it is making (`last_sighting`).
+    public var lastSighting = SIMD3<Float>.zero
+
+    /// Where it wanted to go before it had to go around a corner (`saved_goal`).
+    public var savedGoal = SIMD3<Float>.zero
+
+    /// Until when it surely goes on searching, or 0 once it has given up (`search_time`).
+    public var searchEnd: Float = 0
+
+    /// When its enemy was at ``lastSighting`` (`trail_time`).
+    public var trailTime: Float = 0
+
+    /// How often it had been linked when it last looked for the ground (`linkcount`).
+    public var linkCount = 0
 
     /// Which power armour it has (`power_armor_type`).
     public var powerArmor = PowerArmor.none
@@ -21,84 +68,60 @@ public struct MonsterState: Sendable, Hashable {
     /// How much is left of its power armour (`power_armor_power`).
     public var powerArmorCharge: Int32 = 0
 
+    /// Its box when it appeared, for which a medic needs room to bring it back to life (bug B-9.15).
+    public var livingBox = BoundingBox.point
+
+    /// When a medic may try again to bring it back to life (bug B-9.15).
+    public var nextRevival: Float = 0
+
     /// Creates a monster that remembers nothing.
     public init() {}
+
+    /// Lets the monsters near this one wake up for a second.
+    ///
+    /// - Parameter time: The level's time in seconds.
+    public mutating func raiseAlarm(at time: Float) {
+        alarmEnd = Int32(truncatingLikeX86: Double(time + 1))
+    }
 }
 
-/// What a monster is doing and how (`aiflags`).
+/// How a monster goes for its enemy (`AS_`).
 ///
 /// ```swift
-/// world[guardsman].monster.flags.insert(.standsGround)
+/// world[tank].monster.attackStyle = .missile
 /// ```
-public struct MonsterFlags: OptionSet, Sendable, Hashable {
-    /// The flags as id's number.
-    public let rawValue: Int32
+public enum AttackStyle: Int32, Sendable, Codable {
+    /// It hasn't decided yet.
+    case undecided
 
-    /// Creates flags from id's number.
+    /// It runs straight at the enemy (`AS_STRAIGHT`).
+    case straight
+
+    /// It goes around the enemy (`AS_SLIDING`).
+    case sliding
+
+    /// It turns to the enemy and hits (`AS_MELEE`).
+    case melee
+
+    /// It turns to the enemy and shoots (`AS_MISSILE`).
+    case missile
+}
+
+/// The name of a monster's move, which is id's name for the table (`mmove_t`).
+///
+/// Only the ``Monster`` whose move it is knows what the name means. Saved games hold the name.
+///
+/// ```swift
+/// world[number].monster.move  // berserk_move_run1
+/// ```
+public struct MoveName: RawRepresentable, Sendable, Hashable, Codable {
+    /// id's name.
+    public let rawValue: String
+
+    /// Creates a name.
     ///
-    /// - Parameter rawValue: The number.
-    public init(rawValue: Int32) {
+    /// - Parameter rawValue: id's name.
+    public init(rawValue: String) {
         self.rawValue = rawValue
     }
-
-    /// It stays where it is and shoots (`AI_STAND_GROUND`).
-    public static let standsGround = MonsterFlags(rawValue: 1)
-
-    /// It stays where it is for now (`AI_TEMP_STAND_GROUND`).
-    public static let standsGroundForNow = MonsterFlags(rawValue: 2)
-
-    /// It goes to where it heard something (`AI_SOUND_TARGET`).
-    public static let followsSound = MonsterFlags(rawValue: 4)
-
-    /// It has lost sight of its enemy (`AI_LOST_SIGHT`).
-    public static let hasLostSight = MonsterFlags(rawValue: 8)
-
-    /// It goes to where it last saw its enemy (`AI_PURSUIT_LAST_SEEN`).
-    public static let goesToLastSighting = MonsterFlags(rawValue: 0x10)
-
-    /// It follows its enemy's trail (`AI_PURSUE_NEXT`).
-    public static let followsTrail = MonsterFlags(rawValue: 0x20)
-
-    /// It goes around a corner (`AI_PURSUE_TEMP`).
-    public static let goesAroundCorner = MonsterFlags(rawValue: 0x40)
-
-    /// It keeps its picture (`AI_HOLD_FRAME`).
-    public static let holdsFrame = MonsterFlags(rawValue: 0x80)
-
-    /// It is on the players' side (`AI_GOOD_GUY`).
-    public static let isFriend = MonsterFlags(rawValue: 0x100)
-
-    /// It goes on hitting the dead (`AI_BRUTAL`).
-    public static let isBrutal = MonsterFlags(rawValue: 0x200)
-
-    /// It can't climb steps (`AI_NOSTEP`).
-    public static let staysOnLevel = MonsterFlags(rawValue: 0x400)
-
-    /// It ducks (`AI_DUCKED`).
-    public static let isDucking = MonsterFlags(rawValue: 0x800)
-
-    /// It runs to the place where it wants to fight (`AI_COMBAT_POINT`).
-    public static let runsToCombatPoint = MonsterFlags(rawValue: 0x1000)
-
-    /// It heals others (`AI_MEDIC`).
-    public static let isMedic = MonsterFlags(rawValue: 0x2000)
-
-    /// It is being brought back to life (`AI_RESURRECTING`).
-    public static let isBeingRevived = MonsterFlags(rawValue: 0x4000)
-}
-
-/// The kinds of power armour (`POWER_ARMOR_`).
-///
-/// ```swift
-/// let kind = world.powerArmor(of: player)
-/// ```
-public enum PowerArmor: Int32, Sendable {
-    /// None, or it is off (`POWER_ARMOR_NONE`).
-    case none
-
-    /// The screen, which protects only from the front (`POWER_ARMOR_SCREEN`).
-    case screen
-
-    /// The shield, which protects from all sides (`POWER_ARMOR_SHIELD`).
-    case shield
 }

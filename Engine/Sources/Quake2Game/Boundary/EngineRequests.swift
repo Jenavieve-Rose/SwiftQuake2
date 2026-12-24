@@ -10,7 +10,7 @@ public import Quake2Networking
 /// engine[player: player] = SharedPlayer()
 /// engine[player: player]?.state.fieldOfView = 90
 /// ```
-public struct SharedPlayer: Sendable, Hashable {
+public struct SharedPlayer: Sendable, Hashable, Codable {
     /// What the player's machine is told of the player.
     public var state = PlayerState()
 

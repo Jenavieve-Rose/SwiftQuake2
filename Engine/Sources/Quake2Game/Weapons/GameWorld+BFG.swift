@@ -35,7 +35,7 @@ extension GameWorld {
         engine[ball].state.sound = engine.soundIndex(named: "weapons/bfg__l1a.wav")
         self[ball].teamLeader = engine.reference(to: ball)
         planNextFrame(.bfgBurn, for: ball)
-        letMonsterDodge(shotOf: number, in: engine)
+        try letMonsterDodge(shotOf: number, from: start, along: direction, speed: speed, in: &engine)
         engine.link(ball)
     }
 

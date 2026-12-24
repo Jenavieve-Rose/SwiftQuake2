@@ -7,7 +7,7 @@
 /// var pulse = HurtPulse(time: level.time)
 /// pulse.victims.append(engine.reference(to: player))
 /// ```
-public struct HurtPulse: Sendable, Hashable {
+public struct HurtPulse: Sendable, Hashable, Codable {
     /// The level's time when it went off.
     public let time: Float
 

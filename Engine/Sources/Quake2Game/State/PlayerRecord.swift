@@ -11,7 +11,7 @@ public import Quake2Foundation
 /// ```swift
 /// world[player: number]?.belongings.powerCubes |= 1
 /// ```
-public struct PlayerRecord: Sendable {
+public struct PlayerRecord: Sendable, Codable {
     /// What the player carries, which lasts from map to map (`pers`).
     public var belongings = Belongings()
 
@@ -120,7 +120,7 @@ public struct PlayerRecord: Sendable {
 /// ```swift
 /// world[player: number]?.visit.score += 1
 /// ```
-public struct PlayerVisit: Sendable {
+public struct PlayerVisit: Sendable, Codable {
     /// What a player of a co-operative game carries after coming back to life (`coop_respawn`).
     public var respawnBelongings = Belongings()
 
@@ -147,7 +147,7 @@ public struct PlayerVisit: Sendable {
 /// ```swift
 /// world[player: number]?.belongings.limits.shells = 150
 /// ```
-public struct Belongings: Sendable {
+public struct Belongings: Sendable, Codable {
     /// The player's settings, as the player's machine sent them (`userinfo`).
     public var userInfo = InfoString()
 

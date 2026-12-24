@@ -118,6 +118,11 @@ struct AreaTree: Sendable {
         }
     }
 
+    /// Every entity, in the order in which a search finds them.
+    ///
+    /// - Complexity: O(*n*), where *n* is the number of entities.
+    var all: [EntityNumber] { nodes.flatMap { $0.solids + $0.triggers } }
+
     /// Calls a function with each list that a box can reach into, in id's order (`SV_AreaEdicts_r`).
     ///
     /// - Parameters:

@@ -39,6 +39,9 @@ public struct GameWorld: Sendable {
     /// What the map says about the entity that was made last (`st`).
     public var spawnKeys = SpawnKeys()
 
+    /// What the monster that decided last knows of its enemy (`enemy_vis`, `enemy_range` and `enemy_yaw`).
+    var enemyView = EnemyView()
+
     /// The sound of wind on which a player flies (`windsound`).
     var windSound = SoundIndex.none
 
@@ -61,6 +64,11 @@ public struct GameWorld: Sendable {
     ///
     /// Only the comparisons of Phase 7 turn it off, whose reference leaves that part out too (design doc, D-24).
     var runsPlayers = true
+
+    /// Whether the monsters of a map are there.
+    ///
+    /// Only the comparisons of Phase 7 turn it off, whose reference leaves them out too (design doc, D-24).
+    var hasMonsters = true
 
     /// The model of a small lump of meat, which lies down when it lands (`sm_meat_index`).
     public var smallMeatModel = ModelIndex.none

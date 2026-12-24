@@ -62,7 +62,7 @@ struct PlayerBugTests {
             entities: [GameRoom.start()], settings: ["coop": cooperative, "maxclients": cooperative == "1" ? "4" : "1"])
         let player = try room.enter(settings: #"\name\Zoe\skin\female/athena\hand\2\fov\100"#)
         try room.kill(player)
-        try await room.server.run(.gameMap, CommandLine("gamemap room"))
+        try await room.server.run(.gameMap, CommandLine("gamemap *room"))
         try room.enter()
         let belongings = try #require(room.world[player: player]?.belongings)
         #expect(belongings.name == "Zoe")

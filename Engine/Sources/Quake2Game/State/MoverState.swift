@@ -8,9 +8,9 @@ public import Quake2Networking
 /// world[door].mover.endOrigin = opened
 /// world[door].mover.speed = 100
 /// ```
-public struct MoverState: Sendable {
+public struct MoverState: Sendable, Codable {
     /// Where the mover is in its cycle.
-    public enum Phase: Int32, Sendable {
+    public enum Phase: Int32, Sendable, Codable {
         /// At the end of its way (`STATE_TOP`).
         case top
 

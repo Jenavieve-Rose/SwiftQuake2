@@ -10,7 +10,7 @@
 /// var random = GameRandom()
 /// let damage = 5 + random.next() % 10
 /// ```
-public struct GameRandom: Sendable, Hashable {
+public struct GameRandom: Sendable, Hashable, Codable {
     /// The largest number that ``next()`` returns (`RAND_MAX`).
     public static let maximum: Int32 = 0x7FFF
 

@@ -22,7 +22,7 @@ struct PlayerLifeTests {
             world[player].flags.insert(.noTarget)
             world[player: player]?.visit.score = 5
         }
-        try await room.server.run(.gameMap, CommandLine("gamemap room"))
+        try await room.server.run(.gameMap, CommandLine("gamemap *room"))
         try room.enter()
         #expect(room.world[player].health == 37)
         #expect(room.world[player].flags.contains(.noTarget))

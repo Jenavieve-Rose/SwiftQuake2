@@ -6,7 +6,7 @@
 /// ```swift
 /// state.renderFlags = [.beam, .translucent]
 /// ```
-public struct RenderFlags: OptionSet, Sendable, Hashable {
+public struct RenderFlags: OptionSet, Sendable, Hashable, Codable {
     /// The set as id's bits.
     public let rawValue: UInt32
 
@@ -74,7 +74,7 @@ public struct RenderFlags: OptionSet, Sendable, Hashable {
 /// ```swift
 /// state.viewFlags = [.underWater]
 /// ```
-public struct ViewFlags: OptionSet, Sendable, Hashable {
+public struct ViewFlags: OptionSet, Sendable, Hashable, Codable {
     /// The set as id's bits.
     public let rawValue: UInt8
 

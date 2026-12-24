@@ -9,7 +9,7 @@
 /// let player = BoundingBox(from: SIMD3(-16, -16, -24), to: SIMD3(16, 16, 32))
 /// let place = player.offset(by: origin)
 /// ```
-public struct BoundingBox: Sendable, Hashable {
+public struct BoundingBox: Sendable, Hashable, Codable {
     /// The corner with the smallest coordinates.
     public var minimum: SIMD3<Float>
 

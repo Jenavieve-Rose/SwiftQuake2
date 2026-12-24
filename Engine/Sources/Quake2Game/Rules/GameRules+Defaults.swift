@@ -17,6 +17,12 @@ extension GameRules {
         _ number: EntityNumber, _ className: String, world: inout GameWorld, engine: inout some GameEngine
     ) throws(EngineError) -> Bool { false }
 
+    /// Knows no monster.
+    ///
+    /// - Parameter kind: Which monster.
+    /// - Returns: `nil`.
+    public func monster(_ kind: AddedAction) -> (any Monster.Type)? { nil }
+
     /// Does nothing.
     ///
     /// - Parameters:

@@ -38,7 +38,8 @@ extension GameWorld {
         case .gib: touchGib(number, contact: contact, in: &engine)
         case .pathCorner: try touchPathCorner(number, by: other, in: &engine)
         case .combatPoint: try touchCombatPoint(number, by: other, in: &engine)
-        case .actorCorner: break  // Only actors notice it, which come with the monsters in Phase 9.
+        case .actorCorner: try touchActorCorner(number, by: other, in: &engine)
+        case .mutantJump: try Mutant.land(number, on: other, world: &self, engine: &engine)
         case .objectCrush: try touchObject(number, by: other, contact: contact, in: &engine)
         case .barrelPush: try pushBarrel(number, by: other, in: &engine)
         case .bombExplode: try explodeBomb(number, in: &engine)
@@ -90,6 +91,7 @@ extension GameWorld {
         _ number: EntityNumber, by hit: Hit, damage: Int32, _ action: PainAction, in engine: inout some GameEngine
     ) throws(EngineError) {
         switch action {
+        case .monster: try monster(number)?.feelPain(number, by: hit, damage: damage, world: &self, engine: &engine)
         case .player: break  // It is shown at the end of the frame, by showHarm.
         case .added(let action):
             let rules = rules
@@ -118,6 +120,7 @@ extension GameWorld {
             try openSecretDoor(number, in: &engine)
         case .explosive: try breakExplosive(number, by: hit.inflictor, attacker: hit.attacker, in: &engine)
         case .barrel: lightBarrel(number, by: hit.attacker, in: &engine)
+        case .monster: try monster(number)?.die(number, by: hit, damage: damage, world: &self, engine: &engine)
         case .player: try killPlayer(number, by: hit, damage: damage, in: &engine)
         case .body: try hitBody(number, damage: damage, in: &engine)
         case .deadSoldier: try tearDeadSoldier(number, damage: damage, in: &engine)

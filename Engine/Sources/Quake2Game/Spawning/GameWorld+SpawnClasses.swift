@@ -15,8 +15,11 @@ extension GameWorld {
         _ number: EntityNumber, _ kind: SpawnClass, in engine: inout some GameEngine
     ) throws(EngineError) {
         if kind.isMonster {
-            // The monsters come with Phase 9. Until then they are left out, as the reference does for its captures.
-            free(number, in: &engine)
+            if engine.isDeathmatch || !hasMonsters {
+                free(number, in: &engine)
+            } else {
+                try spawnMonster(number, kind, in: &engine)
+            }
         } else if kind.rawValue.hasPrefix("func_") {
             try spawnBrushEntity(number, kind, in: &engine)
         } else if kind.rawValue.hasPrefix("trigger_") {

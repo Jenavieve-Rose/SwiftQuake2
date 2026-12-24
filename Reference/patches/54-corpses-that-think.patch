@@ -1,0 +1,78 @@
+Dead infantry and mutants keep their time to think, so the end of their death runs again in every frame until flies
+come, and for ever in water, and a medic passes over them. They now lie still, and a medic also takes a body with
+flies, which then leave it. A dead hover isn't marked as dead while it falls.
+
+--- a/game/g_local.h
++++ b/game/g_local.h
+@@ -693,6 +693,7 @@
+ void M_CatagorizePosition (edict_t *ent);
+ qboolean M_CheckAttack (edict_t *self);
+ void M_FlyCheck (edict_t *self);
++qboolean M_HasFlies (edict_t *self);
+ void M_CheckGround (edict_t *ent);
+ 
+ //
+--- a/game/g_monster.c
++++ b/game/g_monster.c
+@@ -118,6 +118,11 @@
+ 	self->s.sound = gi.soundindex ("infantry/inflies1.wav");
+ 	self->think = M_FliesOff;
+ 	self->nextthink = level.time + 60;
++}
++
++qboolean M_HasFlies (edict_t *self)
++{
++	return self->think == M_FliesOn || self->think == M_FliesOff;
+ }
+ 
+ void M_FlyCheck (edict_t *self)
+--- a/game/m_hover.c
++++ b/game/m_hover.c
+@@ -535,6 +535,7 @@
+ 	VectorSet (self->mins, -16, -16, -24);
+ 	VectorSet (self->maxs, 16, 16, -8);
+ 	self->movetype = MOVETYPE_TOSS;
++	self->svflags |= SVF_DEADMONSTER;
+ 	self->think = hover_deadthink;
+ 	self->nextthink = level.time + FRAMETIME;
+ 	self->timestamp = level.time + 15;
+--- a/game/m_infantry.c
++++ b/game/m_infantry.c
+@@ -307,6 +307,7 @@
+ 	VectorSet (self->maxs, 16, 16, -8);
+ 	self->movetype = MOVETYPE_TOSS;
+ 	self->svflags |= SVF_DEADMONSTER;
++	self->nextthink = 0;
+ 	gi.linkentity (self);
+ 
+ 	M_FlyCheck (self);
+--- a/game/m_medic.c
++++ b/game/m_medic.c
+@@ -60,7 +60,7 @@
+ 			continue;
+ 		if (ent->health > 0)
+ 			continue;
+-		if (ent->nextthink)
++		if (ent->nextthink && !M_HasFlies (ent))
+ 			continue;
+ 		if (!visible(self, ent))
+ 			continue;
+@@ -621,6 +621,8 @@
+ 		self->enemy->combattarget = NULL;
+ 		self->enemy->deathtarget = NULL;
+ 		self->enemy->owner = self;
++		self->enemy->s.effects &= ~EF_FLIES;
++		self->enemy->s.sound = 0;
+ 		ED_CallSpawn (self->enemy);
+ 		self->enemy->owner = NULL;
+ 		if (self->enemy->think)
+--- a/game/m_mutant.c
++++ b/game/m_mutant.c
+@@ -537,6 +537,7 @@
+ 	VectorSet (self->maxs, 16, 16, -8);
+ 	self->movetype = MOVETYPE_TOSS;
+ 	self->svflags |= SVF_DEADMONSTER;
++	self->nextthink = 0;
+ 	gi.linkentity (self);
+ 
+ 	M_FlyCheck (self);

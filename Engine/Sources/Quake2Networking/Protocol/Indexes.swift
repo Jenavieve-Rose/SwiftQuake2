@@ -40,12 +40,35 @@ public struct EntityNumber: Sendable, Hashable, Comparable {
     }
 }
 
+extension EntityNumber: Codable {
+    /// Reads a number from a saved game.
+    ///
+    /// - Parameter decoder: Where it comes from.
+    /// - Throws: `DecodingError` if there can't be such an entity.
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        guard let number = EntityNumber(try container.decode(Int.self)) else {
+            throw DecodingError.dataCorruptedError(in: container, debugDescription: "bad entity number")
+        }
+        self = number
+    }
+
+    /// Writes the number to a saved game.
+    ///
+    /// - Parameter encoder: Where it goes.
+    /// - Throws: `EncodingError` if it can't be written.
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(index)
+    }
+}
+
 /// The place of a model in the server's list, from 1, the map, to 255.
 ///
 /// ```swift
 /// state.model = .none  // nothing to see
 /// ```
-public struct ModelIndex: RawRepresentable, Sendable, Hashable {
+public struct ModelIndex: RawRepresentable, Sendable, Hashable, Codable {
     /// The place, or 0 for no model.
     public let rawValue: UInt8
 
@@ -71,7 +94,7 @@ public struct ModelIndex: RawRepresentable, Sendable, Hashable {
 /// ```swift
 /// state.sound = .none  // silence
 /// ```
-public struct SoundIndex: RawRepresentable, Sendable, Hashable {
+public struct SoundIndex: RawRepresentable, Sendable, Hashable, Codable {
     /// The place, or 0 for no sound.
     public let rawValue: UInt8
 

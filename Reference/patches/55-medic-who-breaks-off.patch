@@ -1,0 +1,87 @@
+A medic who is hurt while busy with a body turns on the attacker, but still counts as busy: the next check takes the
+attacker for the body, finds it alive, and forgets it, and the body stays reserved for ever. One who dies leaves the
+red glow on the body. A medic who breaks off now frees the body, and takes the glow away.
+
+--- a/game/g_combat.c
++++ b/game/g_combat.c
+@@ -294,6 +294,25 @@
+ 	return save;
+ }
+ 
++/*
++================
++M_LeavePatient
++
++Frees the body that a medic was about to revive, for another medic or for later.
++================
++*/
++void M_LeavePatient (edict_t *self)
++{
++	if (!(self->monsterinfo.aiflags & AI_MEDIC))
++		return;
++	self->monsterinfo.aiflags &= ~AI_MEDIC;
++	if (self->enemy && self->enemy->owner == self)
++	{
++		self->enemy->owner = NULL;
++		self->enemy->monsterinfo.aiflags &= ~AI_RESURRECTING;
++	}
++}
++
+ void M_ReactToDamage (edict_t *targ, edict_t *attacker)
+ {
+ 	if (!(attacker->client) && !(attacker->svflags & SVF_MONSTER))
+@@ -328,6 +347,7 @@
+ 			}
+ 			targ->oldenemy = targ->enemy;
+ 		}
++		M_LeavePatient (targ);
+ 		targ->enemy = attacker;
+ 		if (!(targ->monsterinfo.aiflags & AI_DUCKED))
+ 			FoundTarget (targ);
+@@ -343,6 +363,7 @@
+ 		 (strcmp(attacker->classname, "monster_makron") != 0) &&
+ 		 (strcmp(attacker->classname, "monster_jorg") != 0) )
+ 	{
++		M_LeavePatient (targ);
+ 		if (targ->enemy && targ->enemy->client)
+ 			targ->oldenemy = targ->enemy;
+ 		targ->enemy = attacker;
+@@ -352,6 +373,7 @@
+ 	// if they *meant* to shoot us, then shoot back
+ 	else if (attacker->enemy == targ)
+ 	{
++		M_LeavePatient (targ);
+ 		if (targ->enemy && targ->enemy->client)
+ 			targ->oldenemy = targ->enemy;
+ 		targ->enemy = attacker;
+@@ -361,6 +383,7 @@
+ 	// otherwise get mad at whoever they are mad at (help our buddy) unless it is us!
+ 	else if (attacker->enemy && attacker->enemy != targ)
+ 	{
++		M_LeavePatient (targ);
+ 		if (targ->enemy && targ->enemy->client)
+ 			targ->oldenemy = targ->enemy;
+ 		targ->enemy = attacker->enemy;
+--- a/game/g_local.h
++++ b/game/g_local.h
+@@ -694,6 +694,7 @@
+ qboolean M_CheckAttack (edict_t *self);
+ void M_FlyCheck (edict_t *self);
+ qboolean M_HasFlies (edict_t *self);
++void M_LeavePatient (edict_t *self);
+ void M_CheckGround (edict_t *ent);
+ 
+ //
+--- a/game/m_medic.c
++++ b/game/m_medic.c
+@@ -419,7 +419,10 @@
+ 
+ 	// if we had a pending patient, free him up for another medic
+ 	if ((self->enemy) && (self->enemy->owner == self))
++	{
+ 		self->enemy->owner = NULL;
++		self->enemy->monsterinfo.aiflags &= ~AI_RESURRECTING;
++	}
+ 
+ // check for gib
+ 	if (self->health <= self->gib_health)

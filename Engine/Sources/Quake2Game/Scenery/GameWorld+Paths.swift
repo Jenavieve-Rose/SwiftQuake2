@@ -82,26 +82,26 @@ extension GameWorld {
         self[other].goal = next.map { engine.reference(to: $0) }
         self[other].moveTarget = self[other].goal
         if self[number].wait != 0 {
-            rest(other, for: self[number].wait)
+            try rest(other, for: self[number].wait, in: &engine)
         } else if let next {
             self[other].idealYaw = (engine[next].state.origin - engine[other].state.origin).yaw
         } else {
-            rest(other, for: Self.endlessPause)
+            try rest(other, for: Self.endlessPause, in: &engine)
         }
     }
 
-    /// How long a monster rests that has nowhere to go.
-    private static let endlessPause: Float = 100_000_000
-
     /// Lets a monster stand still for a while.
-    ///
-    /// How it then looks comes with the monsters in Phase 9.
     ///
     /// - Parameters:
     ///   - number: The monster.
     ///   - time: The seconds.
-    private mutating func rest(_ number: EntityNumber, for time: Float) {
+    ///   - engine: What the game can ask of the server.
+    /// - Throws: `EngineError` if the level can't go on.
+    private mutating func rest(
+        _ number: EntityNumber, for time: Float, in engine: inout some GameEngine
+    ) throws(EngineError) {
         self[number].monster.pauseEnd = level.time + time
+        try monster(number)?.stand(number, world: &self, engine: &engine)
     }
 
     /// Sends a monster on that has come to where it should fight (`point_combat_touch`).
@@ -127,8 +127,8 @@ extension GameWorld {
             }
             self[number].keys.target = nil
         } else if self[number].spawnFlags & 1 != 0, self[other].flags.isDisjoint(with: [.swims, .flies]) {
-            rest(other, for: Self.endlessPause)
             self[other].monster.flags.insert(.standsGround)
+            try rest(other, for: Self.endlessPause, in: &engine)
         }
         if engine.entity(self[other].moveTarget) == number {
             self[other].keys.target = nil

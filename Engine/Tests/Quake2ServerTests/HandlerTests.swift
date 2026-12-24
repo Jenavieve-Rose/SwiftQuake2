@@ -14,16 +14,17 @@ import Testing
 @ServerActor
 struct HandlerTests {
     /// The actions of `use`.
-    private static let uses: [UseAction] = [
+    static let uses: [UseAction] = [
         .platform, .rotating, .button, .door, .train, .elevator, .timer, .conveyor, .secretDoor, .killBox, .trigger,
         .triggerEnable, .relay, .key, .counter, .hurt, .temporaryEntity, .speaker, .help, .secret, .goal, .explosion,
         .changeLevel, .splash, .spawner, .blaster, .crossLevelTrigger, .laser, .lightRamp, .earthquake, .item,
         .areaPortal, .light, .wall, .object, .explosive, .explosiveSpawn, .blackHole, .commanderBody, .ship, .bomb,
-        .satelliteDish, .display, .clock, .added(AddedAction(1)),
+        .satelliteDish, .display, .clock, .monster, .monsterAppear, .actor, .bossStand,
+        .added(AddedAction(1)),
     ]
 
     /// The actions of `think`.
-    private static let thoughts: [ThinkAction] = [
+    static let thoughts: [ThinkAction] = [
         .free, .fireDelayedTargets, .settleOnFloor, .moveBegin, .moveFinal, .moveDone, .moveAccelerating, .turnBegin,
         .turnFinal, .turnDone, .platformGoDown, .buttonReturn, .doorGoDown, .doorMatchSpeeds, .doorSpawnTrigger,
         .trainFind, .trainNext, .elevatorFind, .timerFire, .secretDoorSlide, .secretDoorReturn, .secretDoorClose,
@@ -31,18 +32,22 @@ struct HandlerTests {
         .itemDropToFloor, .itemRespawn, .itemMakeTouchable, .megaHealth, .gibSettle, .viewThing, .objectRelease,
         .barrelExplode, .animate(.blackHole), .animate(.easterTank), .animate(.easterChick),
         .animate(.secondEasterChick), .animate(.banner), .commanderBodyFall, .commanderBodyDrop, .satelliteDishTurn,
-        .clockCount, .bombTilt, .turretStart, .turretAim, .nameStart, .addStarts, .added(AddedAction(1)),
+        .clockCount, .bombTilt, .turretStart, .turretAim, .nameStart, .addStarts, .grenadeExplode, .bfgBurn,
+        .bfgFlash, .monster, .monsterStart(.walks), .monsterStart(.flies), .monsterStart(.swims), .monsterAppear,
+        .fliesArrive, .fliesLeave, .driverStart, .driver, .bossExplode, .icarusFall, .makronTorso, .makronAppear,
+        .bossStand, .added(AddedAction(1)),
     ]
 
     /// The actions of `touch`.
-    private static let touches: [TouchAction] = [
+    static let touches: [TouchAction] = [
         .platformTrigger, .rotatingHurt, .button, .doorTrigger, .doorMessage, .trigger, .push, .hurt, .gravity,
         .monsterJump, .item, .droppedItem, .gib, .pathCorner, .combatPoint, .objectCrush, .barrelPush, .bombExplode,
-        .teleporter, .blasterBolt, .actorCorner, .added(AddedAction(1)),
+        .teleporter, .blasterBolt, .actorCorner, .grenade, .rocket, .bfg,
+        .mutantJump, .added(AddedAction(1)),
     ]
 
     /// The actions of `endfunc`.
-    private static let endings: [MoveEnding] = [
+    static let endings: [MoveEnding] = [
         .platformAtTop, .platformAtBottom, .buttonPressed, .buttonReleased, .doorAtTop, .doorAtBottom, .trainAtCorner,
         .secretDoorAside, .secretDoorOpen, .secretDoorHalfway, .secretDoorClosed, .added(AddedAction(1)),
     ]
@@ -110,7 +115,8 @@ struct HandlerTests {
             }
         }
         let deaths: [DeathAction] = [
-            .free, .button, .door, .secretDoor, .explosive, .barrel, .deadSoldier, .added(AddedAction(1)),
+            .free, .button, .door, .secretDoor, .explosive, .barrel, .deadSoldier, .body, .player, .monster,
+            .added(AddedAction(1)),
         ]
         for action in deaths {
             let victim = try room.addVictim(health: 1)

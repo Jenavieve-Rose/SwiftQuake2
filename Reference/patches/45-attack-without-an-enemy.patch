@@ -1,0 +1,483 @@
+Flyers, floaters and others are removed when they die, and the monster that fought one goes on with its attack: it
+turns, shoots and strikes at an emptied place, which is the centre of the map, or at whatever took that place. Without
+an enemy it now makes no turn, shot or blow, and doesn't begin the attack again; the animation goes on to its end.
+
+--- a/game/g_ai.c
++++ b/game/g_ai.c
+@@ -195,9 +195,12 @@
+ {
+ 	vec3_t	v;
+ 
+-	VectorSubtract (self->enemy->s.origin, self->s.origin, v);
+-	self->ideal_yaw = vectoyaw(v);
+-	M_ChangeYaw (self);
++	if (self->enemy)
++	{
++		VectorSubtract (self->enemy->s.origin, self->s.origin, v);
++		self->ideal_yaw = vectoyaw(v);
++		M_ChangeYaw (self);
++	}
+ 
+ 	if (dist)
+ 		M_walkmove (self, self->s.angles[YAW], dist);
+@@ -781,7 +784,7 @@
+ 
+ 		if (self->monsterinfo.aiflags & AI_SOUND_TARGET)
+ 		{
+-			if ((level.time - self->enemy->teleport_time) > 5.0)
++			if (!self->enemy || (level.time - self->enemy->teleport_time) > 5.0)
+ 			{
+ 				if (self->goalentity == self->enemy)
+ 					if (self->movetarget)
+@@ -931,7 +934,7 @@
+ 		return;
+ 	}
+ 
+-	if (self->monsterinfo.aiflags & AI_SOUND_TARGET)
++	if ((self->monsterinfo.aiflags & AI_SOUND_TARGET) && self->enemy)
+ 	{
+ 		VectorSubtract (self->s.origin, self->enemy->s.origin, v);
+ 		if (VectorLength(v) < 64)
+--- a/game/g_monster.c
++++ b/game/g_monster.c
+@@ -443,7 +443,7 @@
+ 		return;
+ 	if (self->health <= 0)
+ 		return;
+-	if (activator->flags & FL_NOTARGET)
++	if (!activator || (activator->flags & FL_NOTARGET))
+ 		return;
+ 	if (!(activator->client) && !(activator->monsterinfo.aiflags & AI_GOOD_GUY))
+ 		return;
+@@ -485,7 +485,7 @@
+ 	// we have a one frame delay here so we don't telefrag the guy who activated us
+ 	self->think = monster_triggered_spawn;
+ 	self->nextthink = level.time + FRAMETIME;
+-	if (activator->client)
++	if (activator && activator->client)
+ 		self->enemy = activator;
+ 	self->use = monster_use;
+ }
+--- a/game/g_weapon.c
++++ b/game/g_weapon.c
+@@ -68,6 +68,9 @@
+ 	vec3_t		point;
+ 	float		range;
+ 	vec3_t		dir;
++
++	if (!self->enemy)
++		return false;
+ 
+ 	//see if enemy is in range
+ 	VectorSubtract (self->enemy->s.origin, self->s.origin, dir);
+--- a/game/m_boss2.c
++++ b/game/m_boss2.c
+@@ -58,6 +58,9 @@
+ 	vec3_t	start;
+ 	vec3_t	dir;
+ 	vec3_t	vec;
++
++	if (!self->enemy)
++		return;
+ 
+ 	AngleVectors (self->s.angles, forward, right, NULL);
+ 
+@@ -99,6 +102,9 @@
+ 	vec3_t	forward, right, target;
+ 	vec3_t	start;
+ 
++	if (!self->enemy)
++		return;
++
+ 	AngleVectors (self->s.angles, forward, right, NULL);
+ 	G_ProjectSource (self->s.origin, monster_flash_offset[MZ2_BOSS2_MACHINEGUN_R1], forward, right, start);
+ 
+@@ -115,6 +121,9 @@
+ 	vec3_t	forward, right, target;
+ 	vec3_t	start;
+ 	
++	if (!self->enemy)
++		return;
++
+ 	AngleVectors (self->s.angles, forward, right, NULL);
+ 	G_ProjectSource (self->s.origin, monster_flash_offset[MZ2_BOSS2_MACHINEGUN_L1], forward, right, start);
+ 
+@@ -457,7 +466,7 @@
+ 
+ void boss2_reattack_mg (edict_t *self)
+ {
+-	if ( infront(self, self->enemy) )
++	if ( self->enemy && infront(self, self->enemy) )
+ 		if (random() <= 0.7)
+ 			self->monsterinfo.currentmove = &boss2_move_attack_mg;
+ 		else
+--- a/game/m_boss31.c
++++ b/game/m_boss31.c
+@@ -393,7 +393,7 @@
+ 
+ void jorg_reattack1(edict_t *self)
+ {
+-	if (visible(self, self->enemy))
++	if (self->enemy && visible(self, self->enemy))
+ 		if (random() < 0.9)
+ 			self->monsterinfo.currentmove = &jorg_move_attack1;
+ 		else
+@@ -478,6 +478,9 @@
+ 	vec3_t	start;
+ 	vec3_t	dir;
+ 	vec3_t	vec;
++
++	if (!self->enemy)
++		return;
+ 
+ 	AngleVectors (self->s.angles, forward, right, NULL);
+ 	G_ProjectSource (self->s.origin, monster_flash_offset[MZ2_JORG_BFG_1], forward, right, start);
+@@ -503,6 +506,9 @@
+ 	vec3_t	forward, right, target;
+ 	vec3_t	start;
+ 
++	if (!self->enemy)
++		return;
++
+ 	AngleVectors (self->s.angles, forward, right, NULL);
+ 	G_ProjectSource (self->s.origin, monster_flash_offset[MZ2_JORG_MACHINEGUN_R1], forward, right, start);
+ 
+@@ -518,6 +524,9 @@
+ {
+ 	vec3_t	forward, right, target;
+ 	vec3_t	start;
++
++	if (!self->enemy)
++		return;
+ 
+ 	AngleVectors (self->s.angles, forward, right, NULL);
+ 	G_ProjectSource (self->s.origin, monster_flash_offset[MZ2_JORG_MACHINEGUN_L1], forward, right, start);
+--- a/game/m_boss32.c
++++ b/game/m_boss32.c
+@@ -414,6 +414,9 @@
+ 	vec3_t	dir;
+ 	vec3_t	vec;
+ 
++	if (!self->enemy)
++		return;
++
+ 	AngleVectors (self->s.angles, forward, right, NULL);
+ 	G_ProjectSource (self->s.origin, monster_flash_offset[MZ2_MAKRON_BFG], forward, right, start);
+ 
+@@ -493,6 +496,9 @@
+ 
+ void MakronSaveloc (edict_t *self)
+ {
++	if (!self->enemy)
++		return;
++
+ 	VectorCopy (self->enemy->s.origin, self->pos1);	//save for aiming the shot
+ 	self->pos1[2] += self->enemy->viewheight;
+ };
+@@ -503,6 +509,9 @@
+ 	vec3_t	start;
+ 	vec3_t	dir;
+ 	vec3_t	forward, right;
++
++	if (!self->enemy)
++		return;
+ 
+ 	AngleVectors (self->s.angles, forward, right, NULL);
+ 	G_ProjectSource (self->s.origin, monster_flash_offset[MZ2_MAKRON_RAILGUN_1], forward, right, start);
+--- a/game/m_chick.c
++++ b/game/m_chick.c
+@@ -455,6 +455,9 @@
+ 	vec3_t	dir;
+ 	vec3_t	vec;
+ 
++	if (!self->enemy)
++		return;
++
+ 	AngleVectors (self->s.angles, forward, right, NULL);
+ 	G_ProjectSource (self->s.origin, monster_flash_offset[MZ2_CHICK_ROCKET_1], forward, right, start);
+ 
+@@ -528,7 +531,7 @@
+ 
+ void chick_rerocket(edict_t *self)
+ {
+-	if (self->enemy->health > 0)
++	if (self->enemy && self->enemy->health > 0)
+ 	{
+ 		if (range (self, self->enemy) > RANGE_MELEE)
+ 			if ( visible (self, self->enemy) )
+@@ -572,7 +575,7 @@
+ 
+ void chick_reslash(edict_t *self)
+ {
+-	if (self->enemy->health > 0)
++	if (self->enemy && self->enemy->health > 0)
+ 	{
+ 		if (range (self, self->enemy) == RANGE_MELEE)
+ 			if (random() <= 0.9)
+--- a/game/m_float.c
++++ b/game/m_float.c
+@@ -65,6 +65,9 @@
+ 	vec3_t	dir;
+ 	int		effect;
+ 
++	if (!self->enemy)
++		return;
++
+ 	if ((self->s.frame == FRAME_attak104) || (self->s.frame == FRAME_attak107))
+ 		effect = EF_HYPERBLASTER;
+ 	else
+@@ -525,6 +528,9 @@
+ 	vec3_t	origin;
+ 	vec3_t	dir;
+ 	vec3_t	offset;
++
++	if (!self->enemy)
++		return;
+ 
+ 	VectorSubtract (self->enemy->s.origin, self->s.origin, dir);
+ 
+--- a/game/m_flyer.c
++++ b/game/m_flyer.c
+@@ -371,6 +371,9 @@
+ 	vec3_t	end;
+ 	vec3_t	dir;
+ 	int		effect;
++
++	if (!self->enemy)
++		return;
+ 
+ 	if ((self->s.frame == FRAME_attak204) || (self->s.frame == FRAME_attak207) || (self->s.frame == FRAME_attak210))
+ 		effect = EF_HYPERBLASTER;
+@@ -519,7 +522,7 @@
+ 
+ void flyer_check_melee(edict_t *self)
+ {
+-	if (range (self, self->enemy) == RANGE_MELEE)
++	if (self->enemy && range (self, self->enemy) == RANGE_MELEE)
+ 		if (random() <= 0.8)
+ 			self->monsterinfo.currentmove = &flyer_move_loop_melee;
+ 		else
+--- a/game/m_gunner.c
++++ b/game/m_gunner.c
+@@ -431,6 +431,9 @@
+ 	vec3_t	aim;
+ 	int		flash_number;
+ 
++	if (!self->enemy)
++		return;
++
+ 	flash_number = MZ2_GUNNER_MACHINEGUN_1 + (self->s.frame - FRAME_attak216);
+ 
+ 	AngleVectors (self->s.angles, forward, right, NULL);
+@@ -566,7 +569,7 @@
+ 
+ void gunner_refire_chain(edict_t *self)
+ {
+-	if (self->enemy->health > 0)
++	if (self->enemy && self->enemy->health > 0)
+ 		if ( visible (self, self->enemy) )
+ 			if (random() <= 0.5)
+ 			{
+--- a/game/m_hover.c
++++ b/game/m_hover.c
+@@ -420,7 +420,7 @@
+ 
+ void hover_reattack (edict_t *self)
+ {
+-	if (self->enemy->health > 0 )
++	if (self->enemy && self->enemy->health > 0 )
+ 		if (visible (self, self->enemy) )
+ 			if (random() <= 0.6)		
+ 			{
+@@ -438,6 +438,9 @@
+ 	vec3_t	end;
+ 	vec3_t	dir;
+ 	int		effect;
++
++	if (!self->enemy)
++		return;
+ 
+ 	if (self->s.frame == FRAME_attak104)
+ 		effect = EF_HYPERBLASTER;
+--- a/game/m_medic.c
++++ b/game/m_medic.c
+@@ -347,6 +347,9 @@
+ 	vec3_t	dir;
+ 	int		effect;
+ 
++	if (!self->enemy)
++		return;
++
+ 	if ((self->s.frame == FRAME_attack9) || (self->s.frame == FRAME_attack12))
+ 		effect = EF_BLASTER;
+ 	else if ((self->s.frame == FRAME_attack19) || (self->s.frame == FRAME_attack22) || (self->s.frame == FRAME_attack25) || (self->s.frame == FRAME_attack28))
+@@ -526,7 +529,7 @@
+ 
+ void medic_continue (edict_t *self)
+ {
+-	if (visible (self, self->enemy) )
++	if (self->enemy && visible (self, self->enemy) )
+ 		if (random() <= 0.95)
+ 			self->monsterinfo.currentmove = &medic_move_attackHyperBlaster;
+ }
+@@ -580,7 +583,7 @@
+ 	vec3_t	dir, angles;
+ 	float	distance;
+ 
+-	if (!self->enemy->inuse)
++	if (!self->enemy || !self->enemy->inuse)
+ 		return;
+ 
+ 	AngleVectors (self->s.angles, f, r, NULL);
+@@ -656,7 +659,8 @@
+ void medic_hook_retract (edict_t *self)
+ {
+ 	gi.sound (self, CHAN_WEAPON, sound_hook_retract, 1, ATTN_NORM, 0);
+-	self->enemy->monsterinfo.aiflags &= ~AI_RESURRECTING;
++	if (self->enemy)
++		self->enemy->monsterinfo.aiflags &= ~AI_RESURRECTING;
+ }
+ 
+ mframe_t medic_frames_attackCable [] =
+--- a/game/m_parasite.c
++++ b/game/m_parasite.c
+@@ -318,6 +318,9 @@
+ 	vec3_t	offset, start, f, r, end, dir;
+ 	trace_t	tr;
+ 	int damage;
++
++	if (!self->enemy)
++		return;
+ 
+ 	AngleVectors (self->s.angles, f, r, NULL);
+ 	VectorSet (offset, 24, 0, 6);
+--- a/game/m_soldier.c
++++ b/game/m_soldier.c
+@@ -469,6 +469,12 @@
+ 	float	r, u;
+ 	int		flash_index;
+ 
++	if (!self->enemy && flash_number != 5 && flash_number != 6)
++	{
++		self->monsterinfo.aiflags &= ~AI_HOLD_FRAME;
++		return;
++	}
++
+ 	if (self->s.skinnum < 2)
+ 		flash_index = blaster_flash[flash_number];
+ 	else if (self->s.skinnum < 4)
+@@ -535,7 +541,7 @@
+ 	if (self->s.skinnum > 1)
+ 		return;
+ 
+-	if (self->enemy->health <= 0)
++	if (!self->enemy || self->enemy->health <= 0)
+ 		return;
+ 
+ 	if ( ((skill->value == 3) && (random() < 0.5)) || (range(self, self->enemy) == RANGE_MELEE) )
+@@ -549,7 +555,7 @@
+ 	if (self->s.skinnum < 2)
+ 		return;
+ 
+-	if (self->enemy->health <= 0)
++	if (!self->enemy || self->enemy->health <= 0)
+ 		return;
+ 
+ 	if ( ((skill->value == 3) && (random() < 0.5)) || (range(self, self->enemy) == RANGE_MELEE) )
+@@ -585,7 +591,7 @@
+ 	if (self->s.skinnum > 1)
+ 		return;
+ 
+-	if (self->enemy->health <= 0)
++	if (!self->enemy || self->enemy->health <= 0)
+ 		return;
+ 
+ 	if ( ((skill->value == 3) && (random() < 0.5)) || (range(self, self->enemy) == RANGE_MELEE) )
+@@ -599,7 +605,7 @@
+ 	if (self->s.skinnum < 2)
+ 		return;
+ 
+-	if (self->enemy->health <= 0)
++	if (!self->enemy || self->enemy->health <= 0)
+ 		return;
+ 
+ 	if ( ((skill->value == 3) && (random() < 0.5)) || (range(self, self->enemy) == RANGE_MELEE) )
+@@ -710,7 +716,7 @@
+ 
+ void soldier_attack5_refire (edict_t *self)
+ {
+-	if (self->enemy->health <= 0)
++	if (!self->enemy || self->enemy->health <= 0)
+ 		return;
+ 
+ 	if ( ((skill->value == 3) && (random() < 0.5)) || (range(self, self->enemy) == RANGE_MELEE) )
+@@ -740,7 +746,7 @@
+ 
+ void soldier_attack6_refire (edict_t *self)
+ {
+-	if (self->enemy->health <= 0)
++	if (!self->enemy || self->enemy->health <= 0)
+ 		return;
+ 
+ 	if (range(self, self->enemy) < RANGE_MID)
+--- a/game/m_supertank.c
++++ b/game/m_supertank.c
+@@ -440,7 +440,7 @@
+ 
+ void supertank_reattack1(edict_t *self)
+ {
+-	if (visible(self, self->enemy))
++	if (self->enemy && visible(self, self->enemy))
+ 		if (random() < 0.9)
+ 			self->monsterinfo.currentmove = &supertank_move_attack1;
+ 		else
+@@ -498,6 +498,9 @@
+ 	vec3_t	dir;
+ 	vec3_t	vec;
+ 	int		flash_number;
++
++	if (!self->enemy)
++		return;
+ 
+ 	if (self->s.frame == FRAME_attak2_8)
+ 		flash_number = MZ2_SUPERTANK_ROCKET_1;
+--- a/game/m_tank.c
++++ b/game/m_tank.c
+@@ -336,6 +336,9 @@
+ 	vec3_t	dir;
+ 	int		flash_number;
+ 
++	if (!self->enemy)
++		return;
++
+ 	if (self->s.frame == FRAME_attak110)
+ 		flash_number = MZ2_TANK_BLASTER_1;
+ 	else if (self->s.frame == FRAME_attak113)
+@@ -366,6 +369,9 @@
+ 	vec3_t	vec;
+ 	int		flash_number;
+ 
++	if (!self->enemy)
++		return;
++
+ 	if (self->s.frame == FRAME_attak324)
+ 		flash_number = MZ2_TANK_ROCKET_1;
+ 	else if (self->s.frame == FRAME_attak327)
+@@ -466,7 +472,7 @@
+ 
+ void tank_reattack_blaster (edict_t *self)
+ {
+-	if (skill->value >= 2)
++	if (skill->value >= 2 && self->enemy)
+ 		if (visible (self, self->enemy))
+ 			if (self->enemy->health > 0)
+ 				if (random() <= 0.6)
+@@ -636,7 +642,7 @@
+ void tank_refire_rocket (edict_t *self)
+ {
+ 	// Only on hard or nightmare
+-	if ( skill->value >= 2 )
++	if ( skill->value >= 2 && self->enemy)
+ 		if (self->enemy->health > 0)
+ 			if (visible(self, self->enemy) )
+ 				if (random() <= 0.4)

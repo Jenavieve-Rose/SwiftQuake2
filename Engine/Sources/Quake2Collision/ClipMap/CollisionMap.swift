@@ -196,7 +196,8 @@ public struct CollisionMap: Sendable {
     ///   - clusters: The set.
     /// - Returns: `true` if there is such a leaf.
     public func isAnyLeaf(below node: Int?, in clusters: ClusterSet) -> Bool {
-        guard let node else { return false }
+        // A saved game could name a node that the map doesn't have.
+        guard let node, node < tree.nodes.count, node >= -leafs.count else { return false }
         var waiting = [node]
         while let number = waiting.popLast() {
             if number >= 0 {
